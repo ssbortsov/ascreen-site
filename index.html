@@ -13,7 +13,7 @@
    PICTURE: первый экран → «музеи и экспозиции» → «AV-интеграция» → фото сжимается в карточку портфолио
    COLOUR and TYPE: #FF1D2E, #FF5E6A, белый, #111; Inter 400/500
    LAYOUT: колонки привязаны к шапке: текст = «компания», клиент = кнопка ↓, превью = текст − 119 */
-:root{--ink:#111;--red:#FF1D2E;--pink:#FF5E6A;--g:20px;--k:calc(100vw / 1440);--out:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--p3:cubic-bezier(.215,.61,.355,1);--ct:calc(612 * var(--k));--cc:calc(967 * var(--k));--cl:calc(1131 * var(--k));--pw:calc(493 * var(--k));--ph:calc(282 * var(--k))}
+:root{--ink:#111;--red:#FF1D2E;--pink:#FF5E6A;--s1:#DEDED9;--s2:#CACACA;--g:20px;--k:calc(100vw / 1440);--out:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--p3:cubic-bezier(.215,.61,.355,1);--ct:calc(612 * var(--k));--cc:calc(967 * var(--k));--cl:calc(1131 * var(--k));--pw:calc(493 * var(--k));--ph:calc(282 * var(--k))}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#fff;color:var(--ink);font:500 14px/22px Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -42,8 +42,9 @@ html.loading,html.loading body{overflow:hidden}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
 .panel{position:absolute;top:0;bottom:0;overflow:hidden;will-change:left,width}
 .inner{position:absolute;top:0;bottom:0;right:0;color:#fff}
-.p-scene{background:#111}.p-red{background:var(--red)}.p-white{background:#fff}
-.p-pink .bg{position:absolute;inset:0;background:var(--pink)}
+.p-scene{background:#111}.p-red{background:var(--s1)}.p-white{background:#fff}
+.p-red .inner,.p-pink .inner{color:#111}
+.p-pink .bg{position:absolute;inset:0;background:var(--s2)}
 .media{position:absolute;left:0;right:0;overflow:hidden;background:#333}
 .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
 .p-scene .media{inset:0}
@@ -56,10 +57,10 @@ h1{position:absolute;left:var(--g);top:145px;margin:0;font:400 clamp(44px,6.95vw
 .more{position:absolute;left:var(--g);bottom:12px;white-space:nowrap}
 .more:hover{text-decoration:underline}
 .num{position:absolute;right:21px;bottom:12px}
-.sarr{position:absolute;right:20px;bottom:168px;width:52px;height:52px;display:grid;place-items:center;border:1px solid #fff;color:#fff;opacity:0;transform:translateY(12px);transition:opacity .6s var(--p3),transform .6s var(--p3),background .3s,color .3s}
+.sarr{position:absolute;right:20px;bottom:168px;width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;color:inherit;opacity:0;transform:translateY(12px);transition:opacity .6s var(--p3),transform .6s var(--p3),background .3s,color .3s}
 .sarr svg{width:8px;height:8px;fill:currentColor;transition:transform .3s var(--p3)}
 .txt.on~.sarr{opacity:1;transform:none;transition-delay:.25s,.25s,0s,0s}
-.sarr:hover{background:#fff;color:var(--red)}.p-pink .sarr:hover{color:var(--pink)}
+.sarr:hover{background:#111;color:#fff;border-color:#111}
 .sarr:hover svg{transform:translate(1px,-1px)}
 .p-white .inner{color:var(--ink)}
 .intro-layer{position:absolute;inset:0;pointer-events:none;color:var(--ink)}
@@ -245,7 +246,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <nav class="nav"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#list">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#">калькулятор</a></nav>
   <button class="down" id="down" type="button" aria-label="Дальше">↓</button>
 </header>
-<a class="cta" href="#">Обсудить проект</a>
+<a class="cta" href="#">обсудить проект</a>
 
 <section class="track" id="track">
   <div class="stage" id="stage">
