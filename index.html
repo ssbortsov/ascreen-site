@@ -11,9 +11,9 @@
 /* VOICE: макет Ascreen vol.4 (Frame 1 → 2 → 3 → 4), без отступлений
    IDEA: горизонтальный аккордеон как на akaru.fr — полосы справа раскрываются в услуги
    PICTURE: первый экран → «музеи и экспозиции» → «AV-интеграция» → фото сжимается в карточку портфолио
-   COLOUR and TYPE: #FF1D2E, #FF5E6A, белый, #111; Inter 400/500
+   COLOUR and TYPE: #FF1D2E, #FF5E6A, белый, #101010; Inter 400/500
    LAYOUT: колонки привязаны к шапке: текст = «компания», клиент = кнопка ↓, превью = текст − 119 */
-:root{--ink:#111;--red:#FF1D2E;--pink:#FF5E6A;--s1:#DEDED9;--s2:#CACACA;--g:20px;--k:calc(100vw / 1440);--out:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--p3:cubic-bezier(.215,.61,.355,1);--ct:calc(612 * var(--k));--cc:calc(967 * var(--k));--cl:calc(1131 * var(--k));--pw:calc(493 * var(--k));--ph:calc(282 * var(--k))}
+:root{--ink:#101010;--red:#FF1D2E;--pink:#FF5E6A;--s1:#EAEAEA;--s2:#EAEAEA;--g:20px;--k:calc(100vw / 1440);--out:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--p3:cubic-bezier(.215,.61,.355,1);--ct:calc(612 * var(--k));--cc:calc(967 * var(--k));--cl:calc(1131 * var(--k));--pw:calc(493 * var(--k));--ph:calc(282 * var(--k))}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#fff;color:var(--ink);font:500 14px/22px Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -26,41 +26,50 @@ html.loading,html.loading body{overflow:hidden}
 .pre{position:fixed;inset:0;z-index:100;pointer-events:all}
 .pre svg{display:block;width:100%;height:100%}
 .pre.gone{display:none}
+#preRed{transition:opacity .35s}
+.pre.zoom #preRed{opacity:0}
+.pre-num{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#FF1D2E;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;font-variant-numeric:tabular-nums;transition:opacity .35s}
+.pre.zoom .pre-num{opacity:0}
 /* ---------- шапка ---------- */
 .hdr{position:fixed;inset:0 0 auto;height:81px;z-index:20;display:flex;align-items:center;gap:73px;padding:0 var(--g);color:#fff;pointer-events:none}
-.hdr.blend{mix-blend-mode:difference}
+.hdr{mix-blend-mode:difference}
 .hdr *{pointer-events:auto}
 .logo svg{display:block;width:142px;height:20px;fill:currentColor}
 .nav{display:flex;gap:31px;white-space:nowrap}
 .nav a{transition:opacity .3s}.nav a:hover{opacity:.55}
 .down{margin-left:auto;margin-right:calc(203px + 34px);width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;background:none;cursor:pointer}
-.cta{position:fixed;top:14px;right:var(--g);z-index:21;height:52px;padding:0 41.5px;display:flex;align-items:center;background:#111;color:#fff;white-space:nowrap;transition:background .3s}
-.cta:hover{background:var(--red)}
+.cta{position:fixed;top:14px;right:var(--g);z-index:21;height:52px;padding:0 41.5px;display:flex;align-items:center;background:#fff;color:#fff;white-space:nowrap;mix-blend-mode:difference}
+.cta span{mix-blend-mode:difference}
+.cta:hover{mix-blend-mode:normal;background:var(--red)}.cta:hover span{mix-blend-mode:normal}
 
 /* ---------- закреплённая сцена ---------- */
-.track{position:relative;height:calc(100vh + 360vh)}
+.track{position:relative;height:calc(100vh + 460vh)}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
 .panel{position:absolute;top:0;bottom:0;overflow:hidden;will-change:left,width}
 .inner{position:absolute;top:0;bottom:0;right:0;color:#fff}
-.p-scene{background:#111}.p-red{background:var(--s1)}.p-white{background:#fff}
-.p-red .inner,.p-pink .inner{color:#111}
-.p-pink .bg{position:absolute;inset:0;background:var(--s2)}
+.p-red::after,.p-pink::after,.p-white::after{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:#eaeaea;z-index:5;pointer-events:none}
+.cs-intro{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;z-index:6;text-align:center;color:#fff;font:400 clamp(56px,8.333vw,120px)/.9 Inter,sans-serif;letter-spacing:-.03em;pointer-events:none}
+.p-scene{background:#101010}.p-red{background:#fff}.p-white{background:#fff}
+.p-red .inner,.p-pink .inner{color:#101010}
+.p-pink .bg{position:absolute;inset:0;background:#fff}
 .media{position:absolute;left:0;right:0;overflow:hidden;background:#333}
 .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
 .p-scene .media{inset:0}
 .p-scene .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,transparent 60%,rgba(0,0,0,.35))}
 h1{position:absolute;left:var(--g);top:145px;margin:0;font:400 clamp(44px,6.95vw,120px)/.9 Inter,sans-serif;letter-spacing:-.03em;z-index:1}
 .lead{position:absolute;left:var(--g);bottom:64px;width:min(688px,calc(100% - 40px));margin:0;font:400 clamp(16px,1.67vw,24px)/1.333 Inter,sans-serif;z-index:1}
-.txt{position:absolute;left:var(--g);bottom:76px;width:min(690px,calc(927 * var(--k)))}
+/* Figma Frame 2/3: блок 912px, на 31px ниже фото (фото = экран − 232px); 40/52 + 8 + 20/28 */
+.txt{position:absolute;left:var(--g);top:calc(100% - 201px);width:min(912px,calc(912 * var(--k)))}
 .txt h2{margin:0 0 8px;font:400 clamp(28px,2.78vw,40px)/1.3 Inter,sans-serif;white-space:nowrap}
 .txt p{margin:0;font:400 clamp(15px,1.39vw,20px)/1.4 Inter,sans-serif}
+.txt{transition:opacity .15s}.txt:not(.on){opacity:0}.txt:not(.on) .ch,.txt:not(.on) .l{transition:none}
 .more{position:absolute;left:var(--g);bottom:12px;white-space:nowrap}
 .more:hover{text-decoration:underline}
 .num{position:absolute;right:21px;bottom:12px}
-.sarr{position:absolute;right:20px;bottom:168px;width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;color:inherit;opacity:0;transform:translateY(12px);transition:opacity .6s var(--p3),transform .6s var(--p3),background .3s,color .3s}
+.sarr{position:absolute;right:20px;bottom:160px;width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;color:inherit;opacity:0;transform:translateY(12px);transition:opacity .6s var(--p3),transform .6s var(--p3),background .3s,color .3s}
 .sarr svg{width:8px;height:8px;fill:currentColor;transition:transform .3s var(--p3)}
 .txt.on~.sarr{opacity:1;transform:none;transition-delay:.25s,.25s,0s,0s}
-.sarr:hover{background:#111;color:#fff;border-color:#111}
+.sarr:hover{background:#101010;color:#fff;border-color:#101010}
 .sarr:hover svg{transform:translate(1px,-1px)}
 .p-white .inner{color:var(--ink)}
 .intro-layer{position:absolute;inset:0;pointer-events:none;color:var(--ink)}
@@ -86,12 +95,32 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ready.done .p-red .inner,.ready.done .p-pink .inner{transition:none}
 
 /* ---------- портфолио ---------- */
-.list{position:relative;z-index:2;background:#fff;margin-top:calc(-100vh + var(--ph) + 12px);padding-bottom:55px}
-.list-more{padding:60px 0 40px var(--ct)}
+.list{position:relative;z-index:2;background:#fff}
+/* кейсы: полноэкранный слайдер как на chew.productions — новый кадр раскрывается из центра ступенями clip-path */
+.cases{position:relative;z-index:2;margin-top:-200vh}
+.cs-stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#fff}
+.cs-slide{position:absolute;inset:0;display:block;clip-path:inset(50%);z-index:1}
+.cs-slide.cur{clip-path:inset(0%);z-index:2}
+.cs-slide.in{z-index:3}
+.cs-slide.s1{clip-path:inset(36%)}.cs-slide.s2{clip-path:inset(25%)}.cs-slide.s3{clip-path:inset(12%)}.cs-slide.s4{clip-path:inset(0%)}
+.cs-media{position:absolute;inset:0;display:block;background:#101010 center/cover no-repeat}
+.cs-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cs-slide::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18);pointer-events:none}
+.cs-titles{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center}
+.cs-t{grid-area:1/1;margin:0;padding:0 var(--g);text-align:center;font:400 clamp(36px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:0}
+.cs-t .c{display:inline-block;opacity:0;transition:opacity 0s calc((var(--n) - var(--i)) * 10ms)}
+.cs-t.on .c{opacity:1;transition-delay:calc(300ms + var(--i) * 35ms)}
+.cs-meta{position:absolute;left:0;right:0;bottom:20px;height:22px;z-index:5;pointer-events:none;font:500 14px/22px Inter,sans-serif}
+.cs-cell{position:absolute;top:0;width:28vw;height:22px;overflow:hidden;white-space:nowrap}
+.cs-cell span{display:block;transition:transform .6s cubic-bezier(.65,0,.35,1) .1s}
+.cs-cell span.up{position:absolute;top:0;left:0}
+.c-y{left:var(--g)}.c-c{left:calc(377 * var(--k))}.c-t{left:var(--ct)}.c-k{left:var(--cc)}.c-n{left:calc(1183 * var(--k))}
+.cs-hit{position:absolute;inset:0;z-index:4}
+.list-more{position:relative;z-index:2;background:#fff;padding:100px 0 100px var(--ct)}
 .list-more .btn-o{width:216px}
 .btn-o{display:inline-flex;align-items:center;justify-content:center;width:203px;height:52px;border:1px solid #fff;color:#fff;white-space:nowrap;transition:background .3s,color .3s}
 .btn-o:hover{background:#fff;color:var(--red)}
-.btn-o.dark{border-color:#111;color:#111}.btn-o.dark:hover{background:#111;color:#fff}
+.btn-o.dark{border-color:#101010;color:#101010}.btn-o.dark:hover{background:#101010;color:#fff}
 .btn-sq{display:grid;place-items:center;width:52px;height:52px;border:1px solid #fff;color:#fff;transition:background .3s,color .3s}
 .btn-sq:hover{background:#fff;color:var(--red)}
 .cta-block{position:relative;z-index:2;background:var(--red);color:#fff;min-height:390px;padding:62px var(--g) 62px}
@@ -104,59 +133,87 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cta-row input::placeholder{color:rgba(255,255,255,.7);font-size:14px}
 .cta-row input:focus{border-color:#fff}
 .cta-row button{flex:none;width:280px;height:68px;border:1px solid #fff;background:#fff;color:var(--red);font:500 20px/22px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.cta-row button:hover{background:#111;border-color:#111;color:#fff}
+.cta-row button:hover{background:#101010;border-color:#101010;color:#fff}
 .cta-ok{display:flex;align-items:center;gap:8px;margin-top:16px;color:rgba(255,255,255,.7);cursor:pointer;position:relative}
 .cta-ok input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
 .cta-ok .box{flex:none;width:20px;height:20px;border:1px solid #fff;display:grid;place-items:center}
 .cta-ok input:checked+.box::after{content:"";width:10px;height:10px;background:#fff}
-.cta-ok input:focus-visible+.box{outline:2px solid #fff;outline-offset:2px}
+.cta-ok input:focus-visible+.box{outline:1px solid #fff;outline-offset:2px}
 .cta-msg{margin:12px 0 0;min-height:22px;color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.grid{display:grid;grid-template-columns:var(--pw) calc(var(--ct) - var(--pw)) calc(var(--cc) - var(--ct)) calc(var(--cl) - var(--cc)) minmax(0,1fr) 52px 20px}
-.card{position:relative;padding:12px 0}
-.card::before,.card::after{content:"";position:absolute;right:var(--g);height:1px;background:#000}
-.card::before{top:0;left:2px}.card+.card::before{display:none}
-.card::after{bottom:0;left:var(--g)}
-.card .pic{grid-column:1;grid-row:1/3;aspect-ratio:493/282;position:relative;overflow:hidden;background:#ddd}
-.pic i{position:absolute;inset:-12% 0;display:block;background-size:cover;background-position:center;will-change:transform}
-.card .head{grid-column:3/6;grid-row:1}
-.card h3{margin:4px 0 0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;max-width:598px}
-.meta{grid-row:2;align-self:end;white-space:nowrap}
-.m1{grid-column:3}.m2{grid-column:4}.m3{grid-column:5}
-.arrow{grid-column:6;grid-row:2;align-self:end;margin-bottom:6px;width:100%;max-width:52px;aspect-ratio:1;display:grid;place-items:center;border:1px solid #000;transition:background .3s,color .3s}
-.card:hover .arrow{background:#111;color:#fff}
 
 
+
+/* ---------- переход от кейсов: последний кейс сжимается, внутри кадра меняются фото (как savor.it) ---------- */
+.reel-pin{position:absolute;inset:0;z-index:6;overflow:hidden;background:#fff;color:var(--ink);visibility:hidden}
+.reel-pin.act{visibility:visible}.reel-pin:not(.act) *{visibility:hidden!important} /* кадры внутри держат inline visible — без этого лента «залипает» поверх кейсов при скролле вверх */
+.reel-frame{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#101010;z-index:1}
+.reel-frame>i,.reel-frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;visibility:hidden;will-change:opacity,transform}
+.reel-cap{position:absolute;inset:0;z-index:1;color:#fff;pointer-events:none;background:rgba(0,0,0,.18)}
+.reel-cap .cs-cell span{transition:none}
+.reel-h{position:absolute;left:var(--g);top:120px;margin:0;z-index:2;font:400 clamp(36px,3.89vw,56px)/1.18 Inter,sans-serif;letter-spacing:-.02em;color:#101010}
+.reel-side{position:absolute;z-index:2;width:min(388px,calc(100vw - 40px))}
+.reel-side p{margin:0 0 clamp(28px,3.5vw,51px);font:400 clamp(16px,1.39vw,20px)/1.2 Inter,sans-serif}
+.reel-side .btn-o{width:215px;opacity:0;transform:translateY(12px);transition:opacity .6s var(--p3) .25s,transform .6s var(--p3) .25s,background .3s,color .3s}
+.reel-side.on .btn-o{opacity:1;transform:none}
+@media(max-width:900px){.reel-h{top:96px}}
+
+/* курсор над кейсами (Figma «cursor hover»): плашка 20% белого, 14/22 medium, 12×20, скругление 4 */
+.hcur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;padding:12px 20px;border-radius:4px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 14px/22px Inter,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,-50%);scale:.6;transition:opacity .3s var(--p3),scale .4s var(--p3);will-change:left,top}
+.hcur.on{opacity:1;scale:1}
+.cs-stage.hov,.cs-stage.hov a{cursor:none}
 
 /* ---------- лента 2001–2026: вертикальный скролл → горизонтальное движение ---------- */
-.hist{position:relative;z-index:2;background:#fff}
-.hist-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.hist{position:relative;z-index:1;margin-top:-100vh} /* лента подложена под закреплённые кейсы: когда они отпускают экран, под ними уже стоит тот же кадр */
+.hist-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#fff}
 .hist-track{position:absolute;inset:0 auto 0 0;display:flex;will-change:transform}
-.hist-intro{flex:none;width:calc(var(--ct) + 592 * var(--k));height:100%;position:relative}
+/* первый «экран» ленты — копия финала перехода «что мы уже построили» (Frame 120), от него лента уходит влево */
+.hist-built{flex:none;width:100vw;height:100%;position:relative}
+.hb-frame{position:absolute;left:calc(493 / 1440 * 100%);top:calc(290 / 900 * 100%);width:calc(454 / 1440 * 100%);height:calc(320 / 900 * 100%);overflow:hidden;background:#101010}
+.hb-frame i{position:absolute;inset:0;background:center/cover no-repeat}
+.hist-built .reel-side{left:calc(100% * 2 / 3 + 7px);top:calc(543 / 900 * 100%)}
+/* перебивка (Frame 121): крупное фото на всю высоту, внутри — параллакс по скроллу */
+.hist-break{flex:none;width:calc(947 / 1440 * 100vw);height:100%;position:relative;overflow:hidden;margin-right:calc(237 / 1440 * 100vw);background:#101010}
+.hist-break i{position:absolute;top:0;bottom:0;left:-10%;right:-10%;background:url('img/break.jpg') center/cover no-repeat;will-change:transform}
+/* после ленты — крупное фото (Frame 122), затем оно сжимается в первый кадр волны (Frame 123) */
+.hist-door{flex:none;width:100vw;height:100%;position:relative;overflow:hidden;background:#101010}
+.hist-door i,.wv-frame i{position:absolute;top:0;bottom:0;left:-10%;right:-10%;background:url('img/wave/door.jpg') center/cover no-repeat;will-change:transform}
+.wave{position:relative;z-index:0;margin-top:-100vh;background:#fff}
+.wv-a{height:200vh}
+.wv-pin{position:sticky;top:0;height:100vh;z-index:2;pointer-events:none}
+.wv-frame{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#101010}
+.wv-list{position:relative;z-index:1;height:calc((1680 - 280 + 280) / 1440 * 100vw + 160px);margin-top:calc(-100vh + 280 / 1440 * 100vw)}
+.wv-it{position:absolute;width:calc(454 / 1440 * 100vw);height:calc(280 / 1440 * 100vw);overflow:hidden;background:#eaeaea}
+.wv-it i{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:center/cover no-repeat;will-change:transform}
+@media(max-width:900px){.wv-it{width:calc(100vw - 40px);height:calc((100vw - 40px) * 280 / 454)}}
+/* Intro по Figma: лид 56/66 на 424 от верха, точка оси на 478 */
+.hist-intro{flex:none;width:828px;height:100%;position:relative}
+.hist-lead{position:absolute;left:20px;bottom:calc(290 / 900 * 100% - .2em); /* базовая линия последней строки = низ фото (290+320 из 900) */width:min(793px,calc(100% - 40px));margin:0;font:400 clamp(32px,3.89vw,56px)/1.18 Inter,sans-serif;letter-spacing:-.02em;color:#101010}
 .hist-copy{position:absolute;left:var(--ct);bottom:calc(var(--axis) - 4px - .186 * clamp(22px,2.78vw,40px));width:min(569px,calc(100% - var(--ct) - 20px))}
 .hist-intro h2{margin:0 0 28px;font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em}
 .hist-intro p{margin:0;font:400 clamp(22px,2.78vw,40px)/1.1 Inter,sans-serif}
 .hist-dot{position:absolute;left:0;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);opacity:0;z-index:2;transition:opacity .4s}
 .hist-dot.placed{opacity:1}
-.hist-hint{position:absolute;left:var(--ct);bottom:24px;color:#b9b9b9}
-.tl{--cw:clamp(360px,35.35vw,620px);flex:none;width:var(--cw);height:100%;position:relative;border-left:1px solid #b9b9b9}
-.tl.wide{width:calc(var(--cw) * 569 / 509)}
-.tl-text{position:absolute;left:24px;right:24px;top:150px}
-.tl-head{display:flex;align-items:center;gap:40px;margin-bottom:20px}
-.tl h3{flex:1;margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
-.tl-logo{flex:none;width:80px;height:40px;display:grid;place-items:center;border:1px dashed #b9b9b9;color:#b9b9b9;font:500 12px/1 Inter,sans-serif}
+.hist-hint{position:absolute;left:20px;bottom:24px;color:#8c8c8c;letter-spacing:-.03em}
+.tl{--cw:380px;flex:none;width:var(--cw);height:100%;position:relative;border-left:1px solid #eaeaea}
+.tl.wide{width:var(--cw)}
+/* Timeline Card по Figma: контент с 112 сверху, ширина 332; заголовок 40/40, описание через 12, логотип через 40 */
+.tl-text{position:absolute;left:24px;top:112px;width:min(332px,calc(100% - 48px))}
+.tl-head{margin-bottom:12px}
+.tl h3{margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.tl-logo{margin-top:40px;width:80px;height:40px;display:grid;place-items:center;border:1px dashed #eaeaea;color:#8c8c8c;font:500 12px/1 Inter,sans-serif}
 .tl-logo img{max-width:100%;max-height:100%;display:block}
-.tl-desc{max-width:266px;color:#000;font:500 14px/16px Inter,sans-serif}
-.tl-ill{position:absolute;left:24px;width:min(324px,calc(100% - 48px));bottom:calc(var(--axis) + 24px);opacity:0;transform:translateY(24px);transition:opacity 1s var(--p3),transform 1.2s var(--p3)}
-.tl-ill img{display:block;width:100%;height:auto}
+.tl-desc{max-width:266px;color:#101010;font:500 14px/16px Inter,sans-serif}
+.tl-ill{position:absolute;left:1px;height:178px;max-width:calc(100% - 2px);bottom:calc(var(--axis) + 24px);opacity:0;transform:translateY(24px);transition:opacity 1s var(--p3),transform 1.2s var(--p3)}
+.tl-ill img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left bottom}
 .tl.on .tl-ill{opacity:1;transform:none;transition-delay:.15s}
 .hist{--axis:96px}
-.hist-axis{position:absolute;left:0;bottom:var(--axis);height:1px;width:0;background:#b9b9b9;pointer-events:none;z-index:1}
+.hist-axis{position:absolute;left:0;bottom:var(--axis);height:1px;width:0;background:#eaeaea;pointer-events:none;z-index:1}
 .tl-dot{position:absolute;left:-4.5px;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .6s var(--p3) .1s}
 .tl.hit .tl-dot{transform:none}
 .tl-dot{z-index:2}
 .tl-axis{position:absolute;left:24px;bottom:calc(var(--axis) - 41px);font:500 14px/16px Inter,sans-serif;color:var(--red)}
-.tl-end{flex:none;width:var(--g);height:100%;border-left:1px solid #b9b9b9}
+.tl-end{flex:none;width:0;height:100%} /* фото после ленты встаёт вплотную к последней карточке */
 @media(max-width:900px){
   .list-more{padding:40px var(--g) 0}
   .cta-block{padding:64px var(--g)}
@@ -180,54 +237,49 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .cur-img img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
 .cur-title{position:absolute;left:calc(386 * var(--k));bottom:0;margin:0;color:#fff;font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em;pointer-events:none}
 /* ---------- как мы работаем: карточки этапов наезжают друг на друга, оставляя видимыми заголовки ---------- */
-.stages{position:relative;z-index:3;background:#fff;padding:184px var(--g) 0;--st-top:96px;--peek:80px}
+.stages{position:relative;z-index:3;background:transparent;padding:184px var(--g) 0;--st-top:96px;--peek:80px}
 .stages>h2{margin:0 0 40px;font:400 40px/40px Inter,sans-serif}
-.st{position:sticky;top:calc(var(--st-top) + var(--i) * var(--peek));height:399px;background:#fff;border-top:1px solid #d9d9d9;box-shadow:0 -1px 0 #d9d9d9,0 -30px 40px -30px rgba(0,0,0,.08)}
+.stages>h2{transition:opacity .15s}.stages>h2:not(.on){opacity:0}.stages>h2:not(.on) .ch{transition:none}
+.st{position:sticky;top:calc(var(--st-top) + var(--i) * var(--peek));height:399px;background:#fff;border-top:1px solid #eaeaea;box-shadow:0 -1px 0 #eaeaea}
 .st:first-child{box-shadow:none}
 .st-hold{height:40vh} /* распорка: стопка из пяти карточек держится, пока скроллим этот отрезок */
 .st-head{position:absolute;left:0;top:29px;width:453px}
 .st h3{margin:0 0 14px;font:400 40px/40px Inter,sans-serif}
 .st-term,.st-ex,.st-num{font:500 14px/16px Inter,sans-serif}
-.st-img{position:absolute;top:22px;left:calc(var(--cc) - 20px - 21px - 569px);width:569px;height:360px;overflow:hidden;background:#ddd}
+.st-img{position:absolute;top:22px;left:calc(var(--cc) - 20px - 21px - 569px);width:569px;height:360px;overflow:hidden;background:#eaeaea}
 .st-img img{display:block;width:100%;height:100%;object-fit:cover}
 .st-desc{position:absolute;left:calc(var(--cc) - 20px);top:29px;width:min(453px,calc(100% - var(--cc) + 20px));margin:0;font:400 20px/24px Inter,sans-serif}
 .st-ex{position:absolute;left:calc(var(--cc) - 20px);bottom:14px;width:335px;margin:0;color:#8c8c8c}
 .st-num{position:absolute;left:0;bottom:14px}
 /* ---------- миссия: белая плашка наплывает на ленту ---------- */
-.hist-shade{position:absolute;inset:0;background:#111;opacity:0;pointer-events:none;z-index:5}
+.hist-shade{position:absolute;inset:0;background:#101010;opacity:0;pointer-events:none;z-index:5}
 .hist-pin{transform-origin:50% 50%}
 .mission{position:relative;z-index:3;height:400vh;margin-top:-100vh}
 .mis-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff;box-shadow:0 -40px 90px rgba(0,0,0,.14)}
 .mis-label{position:absolute;left:0;right:0;top:120px;z-index:3;color:var(--red);text-align:center}
 .mis-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 40px);max-width:1320px;margin:0;z-index:3;text-align:center;font:400 clamp(27px,4.5vw,71px)/1 Inter,sans-serif;letter-spacing:-.03em}
 .mis-text .mw{display:inline-block;white-space:nowrap}
-.mis-text .c{color:rgba(17,17,17,.14);transition:color .35s}
-.mis-text .c.f{color:#111}
-.fr{position:absolute;left:0;top:0;overflow:hidden;background:#ddd;will-change:transform;pointer-events:none}
+.mis-text .c{color:#eaeaea;transition:color .35s}
+.mis-text .c.f{color:#101010}
+.fr{position:absolute;left:0;top:0;overflow:hidden;background:#eaeaea;will-change:transform;pointer-events:none}
 .fr i{position:absolute;inset:0;background-size:cover;background-position:center}
 .fr.far{z-index:1;filter:blur(6px)}
 .fr.mid{z-index:2}
 .fr.near{z-index:4}
 @media(max-width:900px){.mis-label{top:96px}.fr.far{filter:blur(4px)}}
-@media(max-width:900px){.tl{--cw:86vw}.hist-intro{width:86vw}.hist-hint{left:var(--g)}.hist{--axis:72px}.tl-text{top:96px}}
-@media(max-height:700px){.tl-text{top:92px}.tl-ill{width:min(240px,calc(100% - 48px))}}
+@media(max-width:900px){.hist-break{width:86vw;margin-right:0}.tl{--cw:86vw}.tl.wide{width:var(--cw)}.hb-frame{left:20px;width:calc(100% - 40px);top:min(32%,220px);height:calc((100vw - 40px) * 320 / 572)}.hist-built .reel-side{left:20px;top:calc(min(32%,220px) + (100vw - 40px) * 320 / 572 + 24px)}.hist-intro{width:86vw}.hist-hint{left:var(--g)}.hist{--axis:72px}.tl-text{top:96px}}
+@media(max-height:700px){.tl-text{top:92px}.tl-ill{height:130px}}
 @media(prefers-reduced-motion:reduce){.tl-ill,.tl-dot{opacity:1!important;transform:none!important;transition:none!important}}
 @media(max-width:900px){
   .nav,.down{display:none}
   .cta{padding:0 22px}
   h1{top:120px;font-size:38px}.lead{bottom:80px;width:calc(1120 * var(--k) - 40px)}
-  .txt{bottom:56px;width:calc(1300 * var(--k) - 40px)}
+  .txt{top:auto;bottom:56px;width:calc(1300 * var(--k) - 40px)}
   .sarr{bottom:auto;top:calc(100vh - 240px - 68px);right:16px}
   .txt h2{white-space:normal}
   .intro-h{left:var(--g);top:calc(var(--ph) + 16px)}
   .intro-p{left:var(--g);top:calc(var(--ph) + 64px);width:calc(100vw - 40px)}
-  .list{margin-top:calc(-100vh + var(--ph) + 128px)}
-  .grid{grid-template-columns:minmax(0,1fr);padding:0 var(--g)}
-  .card{padding:16px var(--g) 28px}
-  .card .pic{grid-column:1;grid-row:1;margin-bottom:14px}
-  .card .head{grid-column:1;grid-row:2;margin-bottom:20px}
-  .meta{grid-row:auto;grid-column:1;white-space:normal}
-  .arrow{display:none}
+  .c-c,.c-t{display:none}.c-k{left:auto;right:calc(var(--g) + 70px)}.c-n{left:auto;right:var(--g)}
 }
 @media(prefers-reduced-motion:reduce){
   .ch,.l,.p-red .inner,.p-pink .inner{transform:none!important;opacity:1!important;transition:none!important}
@@ -239,14 +291,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div class="pre" id="pre" aria-hidden="true">
   <svg id="preSvg" xmlns="http://www.w3.org/2000/svg"><defs><mask id="preMask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
     <rect width="100%" height="100%" fill="#fff"/><g id="preLogo" fill="#000"><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></g>
-  </mask></defs><rect width="100%" height="100%" fill="#fff" mask="url(#preMask)"/></svg>
+  </mask></defs><rect width="100%" height="100%" fill="#fff" mask="url(#preMask)"/><g id="preRed" fill="#FF1D2E"><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></g></svg>
+  <div class="pre-num" id="preNum">0%</div>
 </div>
 <header class="hdr" id="hdr">
   <a class="logo" href="#" aria-label="Ascreen"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
   <nav class="nav"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#list">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#">калькулятор</a></nav>
   <button class="down" id="down" type="button" aria-label="Дальше">↓</button>
 </header>
-<a class="cta" href="#">обсудить проект</a>
+<a class="cta" href="#"><span>обсудить проект</span></a>
+<div class="hcur" id="hcur" aria-hidden="true">подробнее о проекте</div>
 
 <section class="track" id="track">
   <div class="stage" id="stage">
@@ -273,16 +327,28 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div></div>
 
     <div class="panel p-white" data-p="white"><div class="inner"></div></div>
-    <div class="intro-layer">
-      <h2 class="intro-h" id="t3h" data-split="ch">наши кейсы</h2>
-      <p class="intro-p" id="t3p" data-split="ln" style="--d:200ms">корпоративные музеи, выставки, учебные и деловые пространства — реализованные проекты и концепции.</p>
-    </div>
+    <h2 class="cs-intro" id="csIntro" data-split="ch">наши кейсы</h2>
   </div>
 </section>
 
-<section class="list" id="list"></section>
+<section class="cases" id="list" aria-label="Кейсы">
+  <div class="cs-stage" id="csStage">
+    <!-- слой перехода: в той же закреплённой сцене, последний кейс сжимается на месте -->
+    <div class="reel-pin" id="reelPin">
+      <h2 class="reel-h" id="reelH" data-split="ln">что мы<br>уже построили</h2>
+      <div class="reel-frame" id="reelFrame"><div class="reel-cap" id="reelCap" aria-hidden="true"></div></div>
+      <div class="reel-side" id="reelSide">
+        <p data-split="ln" style="--d:120ms">Музеи, выставки и деловые пространства — более 1 500 проектов за 25 лет.</p>
+        <a class="btn-o dark" href="#">смотреть все кейсы</a>
+      </div>
+    </div>
+    <div class="cs-titles" id="csTitles"></div>
+    <div class="cs-meta" aria-hidden="true"><div class="cs-cell c-y"></div><div class="cs-cell c-c"></div><div class="cs-cell c-t"></div><div class="cs-cell c-k"></div><div class="cs-cell c-n"></div></div>
+  </div>
+</section>
 
-<section class="cta-block" id="ctaBlock" aria-label="Оставить заявку">
+
+<template id="ctaRemoved">
   <h2 data-split="ln">создадим пространство<br>вместе?</h2>
   <div class="cta-side">
     <p data-split="ln" style="--d:150ms">расскажите о своих идеях — остальное за нами</p>
@@ -296,17 +362,20 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
       <p class="cta-msg" id="ctaMsg" role="status"></p>
     </form>
   </div>
-</section>
+</template>
 
 <section class="hist" id="hist" aria-label="История Аскрина, 2001–2026">
   <div class="hist-pin">
     <div class="hist-shade" aria-hidden="true"></div>
     <div class="hist-track" id="histTrack">
+      <div class="hist-built" aria-hidden="true">
+        <h2 class="reel-h">что мы<br>уже построили</h2>
+        <div class="hb-frame"><i style="background-image:url('img/c1.jpg')"></i></div>
+        <div class="reel-side on"><p>Музеи, выставки и деловые пространства — более 1 500 проектов за 25 лет.</p><a class="btn-o dark" href="#" tabindex="-1">смотреть все кейсы</a></div>
+      </div>
+      <div class="hist-break" aria-hidden="true"><i></i></div>
       <div class="hist-intro">
-        <div class="hist-copy">
-          <h2 data-split="ch">25 лет<br>аскрин</h2>
-          <p data-split="ln" style="--d:250ms">От первых AV-систем — к пространствам, которые рассказывают истории</p>
-        </div>
+        <p class="hist-lead" data-split="ln">от первых AV-систем —<br>к пространствам, которые рассказывают истории</p>
         <span class="hist-dot" aria-hidden="true"></span>
         <span class="hist-hint">листайте вниз →</span>
       </div>
@@ -314,18 +383,23 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
 </section>
 
-<section class="mission" id="mission" aria-label="Миссия">
+<section class="wave" id="wave" aria-hidden="true">
+  <div class="wv-a" id="wvA"><div class="wv-pin"><div class="wv-frame" id="wvFrame"><i></i></div></div></div>
+  <div class="wv-list" id="wvList"></div>
+</section>
+
+<template id="missionRemoved">
   <div class="mis-pin">
     <p class="mis-text" id="misText">мы проектируем эмоции. человек входит с [любопытством], [заводится] у интерактива, [узнаёт себя] в историях людей и уходит [вдохновлённым]. сценарий, свет и звук ведут его по этому пути.</p>
   </div>
-</section>
+</template>
 
 <section class="stages" id="stages" aria-label="Как мы работаем">
   <h2 data-split="ch">как мы работаем</h2>
   <div class="st-list">
     <article class="st" style="--i:0">
       <div class="st-head"><h3 data-split="ln">сценарий</h3><div class="st-term" data-split="ln" style="--d:120ms">срок: 1–2 месяца</div></div>
-      <div class="st-img"><img src="img/st/s1.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="st-img" id="stFirst"><img src="img/wave/w8.jpg" alt="" decoding="async"></div>
       <p class="st-desc" data-split="ln" style="--d:160ms">Изучаем архивы, коллекции и интервью, находим героев и сюжет. Выстраиваем драматургию маршрута: где посетитель входит в историю, где она поворачивает, чем заканчивается. Для AV-проектов на этом этапе описываем сценарии использования зала.</p>
       <p class="st-ex" data-split="ln" style="--d:260ms">Пример: в музее ЛУКОЙЛ ротонды керосина и бензина стали поворотами маршрута.</p>
       <span class="st-num">01</span>
@@ -372,7 +446,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 {
 /* Медиа: подставь сюда пути к файлам (jpg/png/mp4). null — заглушка. */
 const IMG={
-  hero:'img/hero-v.mp4', svc1:'img/svc1-v.mp4', svc2:'img/svc2-v.mp4',
+  hero:'img/hero-v2.mp4', svc1:'img/svc1-v.mp4', svc2:'img/svc2-v.mp4',
   cases:['img/c1.jpg','img/c2.jpg','img/c3.jpg','img/c4.jpg']
 };
 const PH={
@@ -396,27 +470,91 @@ const fill=(el,src,ph)=>{
 document.querySelectorAll('[data-img]').forEach(el=>{const k=el.dataset.img;fill(el,IMG[k],PH[k])});
 
 const cases=[
-  {y:'2024',t:'история русской нефти',type:'информационно-выставочный центр',city:'тамбов',client:'ивц «электроприбор»'},
-  {y:'2024',t:'у каждого свой петербург',type:'пополняемая экспозиция',city:'санкт-петербург',client:'газпром-школа'},
-  {y:'2021',t:'мир навигационного<br>приборостроения',type:'информационно-выставочный центр',city:'тамбов',client:'ивц «электроприбор»'},
-  {y:'2024',t:'музей истории денег',type:'информационно-выставочный центр',city:'тамбов',client:'ивц «электроприбор»'}
+  {y:'2021',t:'мир навигационного<br>приборостроения',type:'Информационно-выставочный центр',city:'Тамбов',client:'ИВЦ «Электроприбор»',img:2,v:'img/cases/elektropribor.mp4'},
+  {y:'2024',t:'история русской нефти',type:'Информационно-выставочный центр',city:'Тамбов',client:'ИВЦ «Электроприбор»',img:0,v:'img/cases/neft.mp4'},
+  {y:'2024',t:'музей истории денег',type:'Информационно-выставочный центр',city:'Тамбов',client:'ИВЦ «Электроприбор»',img:3},
+  {y:'2024',t:'у каждого свой петербург',type:'Пополняемая экспозиция',city:'Санкт-Петербург',client:'Газпром-школа',img:1,v:'img/cases/peterburg.mp4'}
 ];
-const list=document.getElementById('list');
-list.innerHTML='';list.insertAdjacentHTML('beforeend',cases.map((c,i)=>`
-  <a class="card grid" href="#">
-    <div class="pic"><i data-ci="${i}"></i></div>
-    <div class="head"><div data-split="ln">${c.y}</div><h3 data-split="ln" style="--d:60ms">${c.t}</h3></div>
-    <div class="meta m1" data-split="ln" style="--d:250ms">${c.type}</div>
-    <div class="meta m2" data-split="ln" style="--d:300ms">${c.city}</div>
-    <div class="meta m3" data-split="ln" style="--d:350ms">${c.client}</div>
-    <span class="arrow" aria-hidden="true">→</span>
-  </a>`).join('')+'<div class="list-more"><a class="btn-o dark" href="#">смотреть все кейсы</a></div>');
-list.querySelectorAll('[data-ci]').forEach(el=>fill(el,IMG.cases[el.dataset.ci],PH.cases[el.dataset.ci]));
+const list=document.getElementById('list'), csStage=document.getElementById('csStage'), csTitles=document.getElementById('csTitles');
+const NC=cases.length, pad2=n=>String(n).padStart(2,'0');
+list.style.height=`calc(200vh + ${NC-1} * 110vh + 400vh)`; // +400vh — переход к «что мы уже построили»
+csStage.insertAdjacentHTML('afterbegin',cases.map((c,i)=>`<a class="cs-slide${i?'':' cur'}" href="#" aria-label="${c.t.replace(/<br>/g,' ')}"><i class="cs-media" data-ci="${c.img}"></i></a>`).join(''));
+csStage.querySelectorAll('.cs-slide [data-ci]').forEach((el,i)=>fill(el,cases[i].v||IMG.cases[el.dataset.ci],PH.cases[el.dataset.ci])); // v — видео кейса, иначе фото
+csTitles.innerHTML=cases.map(c=>{let i=0;const parts=c.t.split(/<br>/);const n=c.t.replace(/<br>| /g,'').length;
+  return `<h3 class="cs-t" aria-hidden="true" style="--n:${n}">`+parts.map(p=>p.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(ch=>`<span class="c" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' ')).join('<br>')+'</h3>'}).join('');
+const csSlides=[...csStage.querySelectorAll('.cs-slide')], csT=[...csTitles.children];
+const CELLS=[...csStage.querySelectorAll('.cs-cell')];
+const metaOf=(c,i)=>[c.y,c.city,c.type,c.client,`${pad2(i+1)} / ${pad2(NC)}`];
+CELLS.forEach(el=>el.innerHTML='<span></span>');
+csSlides[0].classList.remove('cur');
+let csIdx=0, csTimers=[];
+function roll(el,txt,dir){ // старая строка уезжает, новая выезжает (вниз по скроллу — снизу вверх)
+  const old=el.lastElementChild; if(old&&old.textContent===txt)return;
+  const nw=document.createElement('span');nw.textContent=txt;nw.className='up';nw.style.transition='none';nw.style.transform=`translateY(${dir*100}%)`;el.appendChild(nw);
+  nw.offsetWidth;nw.style.transition='';nw.style.transform='none';
+  if(old){old.className='up';old.style.transform=`translateY(${-dir*100}%)`;setTimeout(()=>old.remove(),750)}
+}
+function csGo(i){
+  if(i===csIdx)return; const dir=i>csIdx?1:-1, prev=csIdx; csIdx=i;
+  csTimers.forEach(clearTimeout);csTimers=[];
+  csSlides.forEach((s,k)=>{s.classList.remove('in','s1','s2','s3','s4');s.classList.toggle('cur',k===prev)});
+  const s=csSlides[i]; s.classList.add('in');
+  [[200,'s1'],[350,'s2'],[500,'s3'],[650,'s4']].forEach(([t,c],k,a)=>csTimers.push(setTimeout(()=>{s.classList.remove(...a.map(x=>x[1]));s.classList.add(c)},t)));
+  csTimers.push(setTimeout(()=>{csSlides.forEach(x=>x.classList.remove('cur','s1','s2','s3','s4','in'));s.classList.add('cur')},1000));
+  csT.forEach((t,k)=>t.classList.toggle('on',k===i));
+  metaOf(cases[i],i).forEach((v,k)=>roll(CELLS[k],v,dir));
+}
+let csCover=false, csIn=false;
+const STEPS=[[200,'s1'],[350,'s2'],[500,'s3'],[650,'s4']];
+function csEnter(){ // последняя услуга уже на весь экран — поверх неё из центра раскрывается первый кейс
+  csIn=true; csTimers.forEach(clearTimeout);csTimers=[];
+  csSlides.forEach(x=>x.classList.remove('cur','in','s1','s2','s3','s4'));
+  const s=csSlides[csIdx]; s.classList.add('in');
+  STEPS.forEach(([t,c])=>csTimers.push(setTimeout(()=>{s.classList.remove('s1','s2','s3','s4');s.classList.add(c)},t-150)));
+  csTimers.push(setTimeout(()=>{s.classList.remove('in','s1','s2','s3','s4');s.classList.add('cur')},900));
+  csT.forEach((t,k)=>t.classList.toggle('on',k===csIdx));
+  metaOf(cases[csIdx],csIdx).forEach((v,k)=>roll(CELLS[k],v,1));
+}
+function csLeave(){ // назад: кейс схлопывается к центру, снова видна услуга
+  csIn=false; csTimers.forEach(clearTimeout);csTimers=[];
+  const s=csSlides[csIdx];
+  csSlides.forEach(x=>{if(x!==s)x.classList.remove('cur','in','s1','s2','s3','s4')});
+  s.classList.remove('cur');s.classList.add('in','s3');
+  [[100,'s2'],[200,'s1']].forEach(([t,c])=>csTimers.push(setTimeout(()=>{s.classList.remove('s1','s2','s3','s4');s.classList.add(c)},t)));
+  csTimers.push(setTimeout(()=>s.classList.remove('in','s1','s2','s3','s4'),300));
+  csT.forEach(t=>t.classList.remove('on'));
+  CELLS.forEach(el=>roll(el,'',-1));
+}
+let csShown=-1;
+const CS_STEP=[50,36,25,12,0]; // ступени раскрытия из центра (inset, %)
+/* кейсы ведёт сам скролл, а не таймеры: каждая ступень раскрытия привязана к позиции,
+   поэтому вверх переход идёт ровно в обратную сторону и не отстаёт при быстром скролле */
+function renderCases(){
+  const r=list.getBoundingClientRect(), H=innerHeight;
+  csCover=r.top<81&&r.bottom>0&&!reelOn;
+  const f0=-r.top/H; // 0..1: экран, на котором услуга дорастает до полного кадра
+  csStage.style.background=f0>=.98?'#101010':'transparent';
+  csStage.style.opacity=r.bottom<H-1?'0':''; // отпустили экран — дальше тот же кадр держит лента, и она сразу едет вбок
+  const x=(-r.top-H)/(1.1*H); // 0 — первый кейс открыт, k — переход к кейсу k+1
+  let idx=-1;
+  csSlides.forEach((s,k)=>{
+    const rv=k===0?cl((f0-.45)/.4):cl((x-(k-1)-.5)/.35), st=Math.round(rv*4);
+    s.style.clipPath=`inset(${CS_STEP[st]}%)`; s.style.zIndex=k+1;
+    if(st>=2)idx=k;
+  });
+  if(idx!==csShown){
+    const dir=idx>csShown?1:-1;
+    csT.forEach((t,k)=>t.classList.toggle('on',k===idx));
+    if(idx<0)CELLS.forEach(el=>roll(el,'',-1)); else metaOf(cases[idx],idx).forEach((v,k)=>roll(CELLS[k],v,dir));
+    csShown=idx;
+  }
+  csIn=idx>=0; csIdx=Math.max(0,idx);
+}
 
 /* ---- разбивка текста: буквы (ch) и строки (ln) ---- */
 /* типограф: короткие слова и цифры приклеиваются к следующему слову, тире — к предыдущему */
 const NB='\u00A0';
-const typo=t=>{for(let i=0;i<2;i++)t=t.replace(/(^|[ \u00A0(«„">])([а-яёА-ЯЁa-zA-Z]{1,2}|\d+)[ ]+/g,(m,a,w)=>a+w+NB);return t.replace(/[ ]+([—–])/g,NB+'$1')};
+const typo=t=>{for(let i=0;i<2;i++)t=t.replace(/(^|[ \u00A0(«„">])([а-яёА-ЯЁa-zA-Z]{1,2}|\d+)[ ]+(?!\u2029)/g,(m,a,w)=>a+w+NB);return t.replace(/[ ]+([—–])/g,NB+'$1')};
 const WS=/[ \t\r\n\f\v]+/g;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function splitCh(el){
@@ -451,7 +589,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{docume
 const T={t1:document.getElementById('t1'),t2:document.getElementById('t2'),h:document.getElementById('t3h'),p:document.getElementById('t3p')};
 
 /* ширины панелей по кадрам макета (px при 1440): Frame 1 → 2 → 3 → 4 */
-const WD={scene:[1203,0,0,0],red:[177,1203,0,0],pink:[60,237,1203,493],white:[0,0,237,947]};
+const WD={scene:[1203,0,0,0],red:[177,1203,0,0],pink:[60,237,1203,1440],white:[0,0,237,0]};
 /* телефон: полосы шире, чтобы их было видно и в них читались превью */
 const WM={scene:[1120,0,0,0],red:[240,1300,0,0],pink:[80,140,1300,1440],white:[0,0,140,0]};
 const W={...WD};
@@ -475,7 +613,6 @@ function measureCols(){
   rs.setProperty('--pw',PVW+'px');rs.setProperty('--ph',PVH+'px');
   Object.assign(W,mob?WM:WD);
   W.pink=[...W.pink];W.white=[...W.white];
-  W.pink[3]=PVW/k; W.white[3]=1440-PVW/k;
 }
 measureCols();
 addEventListener('resize',measureCols);
@@ -483,8 +620,6 @@ const order=['scene','red','pink','white'];
 const P={};
 document.querySelectorAll('.panel').forEach(el=>{P[el.dataset.p]={el,inner:el.querySelector('.inner'),media:el.querySelector('.media'),fades:el.querySelectorAll('.fade'),num:el.querySelector('.num'),bg:el.querySelector('.bg')}});
 const hdr=document.getElementById('hdr');
-const ctaBlock=document.getElementById('ctaBlock');
-const pics=[...list.querySelectorAll('.pic i')];
 const STEP=1.2; // экранов скролла на один шаг
 const lerp=(a,b,t)=>a+(b-a)*t, cl=t=>Math.max(0,Math.min(1,t));
 const ease=t=>t<.5?8*t**4:1-8*(1-t)**4;
@@ -492,7 +627,6 @@ const seg=(arr,s)=>{const i=Math.min(2,Math.floor(s));return lerp(arr[i],arr[i+1
 const opa=(els,v)=>els.forEach(e=>e.style.opacity=v.toFixed(3));
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
-list.querySelectorAll('.card').forEach(c=>io.observe(c));
 
 function stageOf(y){ // скролл → шаг 0..3 с паузой на каждой услуге
   const H=innerHeight, r=y/(STEP*H); if(r>=3)return 3;
@@ -510,33 +644,27 @@ function render(s){
   // сцена слегка уходит в параллакс
   P.scene.inner.style.transform=`translateX(${cl(s)*18}%)`;
   // красная услуга: превью 177×121 → фото 1203×(H−240)
-  const full=H-240, e1=cl(s);
+  const full=H-232, e1=cl(s);
   Object.assign(P.red.media.style,{top:lerp(H-281,0,e1)+'px',height:lerp(121,full,e1)+'px'});
   opa(P.red.fades,cl((s-.55)/.45));
   setOn(T.t1,s>.6&&s<1.75);
   // розовая: 60 → 237×172 → 1203×(H−240) → превью первой карточки портфолио
   let top,h;
-  if(s<1){top=lerp(H-220,H-332,s);h=lerp(60,172,s)}
+  if(s<1){top=lerp(H-208,H-332,s);h=lerp(48,172,s)}
   else if(s<2){const t=s-1;top=lerp(H-332,0,t);h=lerp(172,full,t)}
-  else{top=0;h=lerp(full,PVH,s-2)}
+  else{top=0;h=lerp(full,H,ease(cl(s-2)))}
   Object.assign(P.pink.media.style,{top:top+'px',height:h+'px'});
   const pt=s<2?cl((s-1.55)/.45):1-cl((s-2)/.25);
   opa(P.pink.fades,pt);
-  setOn(T.t2,s>1.6&&s<2.2); P.pink.num.style.opacity=(1-cl((s-2)/.3)).toFixed(3);
+  setOn(T.t2,s>1.6&&s<2); // как только фото начинает расти вниз — описание сразу гаснет, чтобы не лечь на фото P.pink.num.style.opacity=(1-cl((s-2)/.3)).toFixed(3);
   P.pink.bg.style.opacity=(1-cl((s-2.05)/.4)).toFixed(3);
-  const introAt=innerWidth<=900?2.97:2.45;
-  setOn(T.h,s>introAt);setOn(T.p,s>introAt);
-  const cb=ctaBlock.getBoundingClientRect();
-  hdr.classList.toggle('blend',s>2.6&&!(cb.top<81&&cb.bottom>0)&&!curCover);
-  if(cb.top<innerHeight*.8)ctaBlock.querySelectorAll('[data-split]').forEach(e=>e.classList.add('on'));
+  // последняя услуга раскрылась на весь экран — по центру «наши кейсы»; уходит, как только начинает раскрываться первый кейс
+  setOn(csIntroEl,s>2.9&&-list.getBoundingClientRect().top/H<.45);
 }
-function parallax(){
-  const H=innerHeight;
-  for(const im of pics){const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;im.style.transform=`translate3d(0,${(r.top+r.height/2-H/2)/H*-14}%,0)`}
-}
+const csIntroEl=document.getElementById('csIntro');
 
-/* ---- форма заявки: маска телефона и подтверждение на странице ---- */
-{
+/* ---- форма заявки (блок убран из вёрстки, код отключён) ---- */
+if(false){
   const f=document.getElementById('ctaForm'),ph=document.getElementById('ctaPhone'),ag=document.getElementById('ctaAgree'),msg=document.getElementById('ctaMsg');
   ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
     const p=d.slice(1);let o='+7';if(p.length)o+=' ('+p.slice(0,3);if(p.length>=3)o+=')';if(p.length>3)o+=' '+p.slice(3,6);if(p.length>6)o+='-'+p.slice(6,8);if(p.length>8)o+='-'+p.slice(8,10);ph.value=o;});
@@ -560,39 +688,107 @@ const hist=document.getElementById('hist'), histTrack=document.getElementById('h
 histTrack.insertAdjacentHTML('beforeend',HIST.map(h=>`
   <article class="tl${h.wide?' wide':''}">
     <div class="tl-text">
-      <div class="tl-head"><h3 data-split="ln" style="--d:60ms">${h.t}</h3><span class="tl-logo" aria-hidden="true">${h.logo?`<img src="${h.logo}" alt="">`:'логотип'}</span></div>
+      <div class="tl-head"><h3 data-split="ln" style="--d:60ms">${h.t}</h3></div>
       <p class="tl-desc" data-split="ln" style="--d:160ms;margin:0">${h.d}</p>
+      <span class="tl-logo" aria-hidden="true">${h.logo?`<img src="${h.logo}" alt="">`:'логотип'}</span>
     </div>
     <div class="tl-ill"><img src="img/tl/${h.y}.svg" alt="" loading="lazy" decoding="async"></div>
     <span class="tl-dot"></span><span class="tl-axis">${h.y}</span>
-  </article>`).join('')+'<div class="tl-end"></div>');
+  </article>`).join('')+'<div class="tl-end"></div><div class="hist-door" aria-hidden="true"><i></i></div>');
 const tlCards=[...histTrack.querySelectorAll('.tl')];
 histTrack.insertAdjacentHTML('beforeend','<span class="hist-axis" id="histAxis" aria-hidden="true"></span>');
 const histAxis=document.getElementById('histAxis'), histDot=histTrack.querySelector('.hist-dot');
 let axisStart=0;
 /* точка встаёт сразу после последнего слова подзаголовка — как точка в конце фразы; из неё растёт ось */
-function placeDot(){
-  const mob=innerWidth<=900, last=[...histTrack.querySelectorAll('.hist-copy p .l')].pop();
-  if(mob||!last){histDot.classList.remove('placed');axisStart=histTrack.querySelector('.tl').offsetLeft;return}
-  const rg=document.createRange();rg.selectNodeContents(last);const rs=rg.getClientRects();const r=rs[rs.length-1];
-  const tr=histTrack.getBoundingClientRect();
-  const x=r.right-tr.left+3;
+function placeDot(){ // точка оси — у начала абзаца интро, из неё растёт ось
+  const intro=histTrack.querySelector('.hist-intro'), x=intro.offsetLeft+20-4; // центр точки = начало абзаца, ось идёт от него
   histDot.style.left=x+'px';histDot.classList.add('placed');axisStart=x+4;
 }
 let histDist=0;
-function sizeHist(){histDist=Math.max(0,histTrack.scrollWidth-innerWidth);hist.style.height=`calc(200vh + ${histDist}px)`} // +1 экран: лента стоит, пока на неё наплывает миссия
+function sizeHist(){histDist=Math.max(0,histTrack.scrollWidth-innerWidth);hist.style.height=`calc(100vh + ${histDist}px)`}
 sizeHist();addEventListener('resize',sizeHist);
-const histIntro=histTrack.querySelector('.hist-intro');
+const histIntro=histTrack.querySelector('.hist-intro'), histBreak=histTrack.querySelector('.hist-break i'), histDoor=histTrack.querySelector('.hist-door i'), hPin=hist.querySelector('.hist-pin');
+/* ---- волна фото (Frame 123, как на savor): крупный кадр сжимается в первое фото, остальные идут лесенкой и скроллятся ---- */
+const wvA=document.getElementById('wvA'), wvFrame=document.getElementById('wvFrame'), wvList=document.getElementById('wvList');
+const WV=[[256,280,2],[375,560,3],[493,840,4],[374,1120,5],[256,1400,6],[138,1680,7]]; // x, y (Frame 123), файл
+wvList.innerHTML=WV.map(([x,y,n])=>`<div class="wv-it" style="--x:${x};--y:${y - 280}"><i style="background-image:url('img/wave/w${n}.jpg')"></i></div>`).join('');
+const wvIts=[...wvList.children];
+function layoutWave(){
+  const k=innerWidth/1440, mob=innerWidth<=900;
+  wvIts.forEach((el,i)=>{const [x,y]=WV[i];
+    if(mob){const h=(innerWidth-40)*280/454;el.style.left='20px';el.style.top=(i*h)+'px'}
+    else{el.style.left=x*k+'px';el.style.top=(y-280)*k+'px'}});
+  // последнее фото волны (Frame 123: 375, 1960, 569×360) — это фото первой карточки «как мы работаем»:
+  // блок этапов подложен так, чтобы его первое фото встало ровно в этот слот волны
+  if(mob)wvList.style.height=(WV.length*(innerWidth-40)*280/454+120)+'px';
+  else{const st=document.querySelector('.stages'), im=document.getElementById('stFirst');
+    const off=im.getBoundingClientRect().top-st.getBoundingClientRect().top;
+    wvList.style.height=Math.max(0,(1960-280)*k-off)+'px'}
+}
+layoutWave();addEventListener('resize',layoutWave);
+// после загрузки шрифтов высота заголовка этапов меняется — пересчитываем стык, чтобы фото шли вплотную
+fontsReady.then(()=>requestAnimationFrame(()=>requestAnimationFrame(layoutWave)));addEventListener('load',layoutWave);
+/* переход волна → «как мы работаем»: когда фото первой карточки (последнее фото волны) поднимается к своему месту,
+   фото волны выше гаснут, а тексты раздела проявляются; при скролле назад — наоборот */
+const stH2=document.querySelector('.stages>h2'), stCard1=document.getElementById('stFirst').closest('.st');
+let wvGlue=0, wvFold=0, wvExtra=0;
+function renderWaveHandoff(){
+  const H=innerHeight, top=document.getElementById('stFirst').getBoundingClientRect().top;
+  // склейка: волна всегда стоит вплотную над фото этапа — сдвигаем её на точную разницу (пока карточка не прилипла)
+  if(innerWidth>900&&stCard1.getBoundingClientRect().top>96.5){
+    const nat=wvIts[wvIts.length-1].getBoundingClientRect().bottom-wvGlue-wvExtra; wvGlue=top-nat}
+  else if(innerWidth<=900)wvGlue=0;
+  // фото волны сворачиваются справа налево, пока фото этапа встаёт на место
+  wvFold=cl((H*.8-top)/(H*.45));
+  const on=wvFold>.6;
+  // заголовок раздела проявляется, только когда фото волны над ним уже свернулись, и гаснет сразу, как только волна возвращается
+  setOn(stH2,innerWidth<=900||wvFold>.96); stCard1.querySelectorAll('[data-split]').forEach(el=>setOn(el,on));
+  stCard1.querySelectorAll('.st-head,.st-desc,.st-ex,.st-num').forEach(el=>{el.style.opacity=on?'':'0';el.style.transition='opacity .5s'});
+  // серые разделители этапов тоже появляются только в момент передачи — до этого фото ещё часть волны
+  [stCard1,stCard1.nextElementSibling].forEach(c=>{if(!c)return;c.style.transition='border-color .5s,box-shadow .5s';
+    c.style.borderTopColor=on?'':'transparent';c.style.boxShadow=on?'':'none'});
+  // белый фон карточки (22px над фото) до передачи прозрачный — иначе он перекрывает низ последнего фото волны и выглядит как зазор
+  stCard1.style.background=on?'':'transparent';
+}
+function renderWave(){
+  renderWaveHandoff();
+  const H=innerHeight, W=innerWidth, k=W/1440, mob=W<=900, r=wvA.getBoundingClientRect();
+  if(r.bottom<-H||r.top>H){if(wvList.getBoundingClientRect().bottom<0||r.top>H){if(r.top<-H){wvExtra=0;wvList.style.transform=wvGlue?`translate3d(0,${wvGlue.toFixed(2)}px,0)`:''}return}}
+  const t=cl(-r.top/H), e=t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+  const fin=mob?[20,0,W-40,(W-40)*280/454]:[138*k,wvGlue,454*k,280*k]; // финал сжатия учитывает склейку — первое фото встаёт ровно над вторым
+  const box=[0,0,W,H].map((v,j)=>lerp(v,fin[j],e));
+  // волна: x каждого кадра зависит от того, где он сейчас на экране (Frame 123: 138 → 493 → 138 за 1680px),
+  // поэтому при скролле кадры не просто едут вверх, а «змейкой» перетекают вбок
+  const waveX=y=>(138+355*(1-Math.cos(2*Math.PI*y/(1680*k)))/2)*k;
+  if(!mob&&t>=1)box[0]=waveX(wvFrame.parentNode.getBoundingClientRect().top);
+  Object.assign(wvFrame.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});
+  // пока первое фото сжимается, фото волны снизу прижаты к его нижнему краю — без разрыва
+  const nat0=wvIts[0].getBoundingClientRect().top-wvGlue-wvExtra;
+  wvExtra=t<1?(wvFrame.parentNode.getBoundingClientRect().top+box[1]+box[3])-(nat0+wvGlue):0;
+  const sh=wvGlue+wvExtra; wvList.style.transform=sh?`translate3d(0,${sh.toFixed(2)}px,0)`:'';
+  const fd=cl(wvFold*1.5), fde=fd*fd*(3-2*fd); wvFrame.style.clipPath=fde>0?`inset(0 ${(fde*100).toFixed(2)}% 0 0)`:'';
+  wvIts.forEach((el,i)=>{const b=el.getBoundingClientRect();if(b.bottom<-H*.5||b.top>H*1.5)return;
+    if(!mob)el.style.left=waveX(b.top).toFixed(1)+'px';
+    // кадр разворачивается слева направо, пока поднимается от нижнего края до ~середины экрана
+    const rv=cl((H-b.top)/(H*.5)), re=1-(1-rv)**3;
+    const fi=cl(wvFold*1.5-(i+1)*.07), fie=fi*fi*(3-2*fi); // сворачивание справа налево, сверху вниз с небольшим отставанием
+    el.style.clipPath=`inset(0 ${(Math.max(1-re,fie)*100).toFixed(2)}% 0 0)`;
+    const pr=(b.top+b.height/2-H/2)/H;el.firstChild.style.transform=`translate3d(0,${(-pr*12).toFixed(2)}%,0)`})
+}
 function renderHist(){
   const top=hist.getBoundingClientRect().top;
+  hPin.style.opacity=top<-histDist-1?'0':''; // лента отпустила экран — дальше то же фото держит волна
   const x=Math.min(histDist,Math.max(0,-top));
   histTrack.style.transform=`translate3d(${-x}px,0,0)`;
   // ось вытягивается вправо вслед за прокруткой, точки загораются, когда линия до них дошла
-  const end=histTrack.scrollWidth-20, pr=histDist?x/histDist:1, tip=x+innerWidth*(.72+.28*pr**3); // к концу ленты ось дотягивается до последнего разделителя
+  const end=histTrack.querySelector('.tl-end').offsetLeft, pr=histDist?x/histDist:1, tip=x+innerWidth*(.72+.28*pr**3); // к концу ленты ось дотягивается до последнего разделителя
   const w=Math.max(0,Math.min(end-axisStart,tip-axisStart));
   histAxis.style.left=axisStart+'px';histAxis.style.width=w+'px';
   for(const c of tlCards)c.classList.toggle('hit',c.offsetLeft<=axisStart+w);
-  if(top<innerHeight*.6)histIntro.querySelectorAll('[data-split]').forEach(e=>e.classList.add('on'));
+  // параллакс внутри перебивки: фото едет медленнее рамки
+  for(const im of [histBreak,histDoor]){const bb=im.parentNode.getBoundingClientRect();
+    if(bb.right>0&&bb.left<innerWidth){const pr=(bb.left+bb.width/2-innerWidth/2)/innerWidth;im.style.transform=`translate3d(${(-pr*8).toFixed(3)}%,0,0)`}}
+  if(histIntro.getBoundingClientRect().left<innerWidth*.75)histIntro.querySelectorAll('[data-split]').forEach(e=>e.classList.add('on'));
   const vw=innerWidth;
   for(const c of tlCards){
     if(c.classList.contains('on'))continue;
@@ -600,7 +796,67 @@ function renderHist(){
     if(top<innerHeight*.5&&l<vw*.88){c.classList.add('on');c.querySelectorAll('[data-split]').forEach(e=>e.classList.add('on'))}
   }
 }
-/* ---- миссия: плашка наплывает на ленту, текст заливается цветом, кадры объектов летят на трёх планах ---- */
+/* ---- переход от кейсов по раскадровке ascreen vol.4: Frame 109 → 119 → 113 → 114 → 117 → 118 → 115 → 116 ----
+   секция наезжает на кейсы (margin-top:-100vh) и показывается ровно в тот момент, когда слайдер открепляется:
+   первый кадр повторяет последний слайд с его заголовком и подписями, поэтому стыка не видно */
+const reelPin=document.getElementById('reelPin'), reelFrame=document.getElementById('reelFrame'), reelCap=document.getElementById('reelCap');
+const reelH=document.getElementById('reelH'), reelSide=document.getElementById('reelSide');
+/* кадр в координатах макета 1440×900: x, y, w, h */
+const RK=[[0,0,1440,900],[20,51,1400,798],[62,51,1316,798],[138,96,1164,709],[219,146,1002,608],[297,146,846,608],[440,215,560,470],[493,290,454,320]];
+const lastCase=cases[NC-1];
+/* фото на каждом шаге: два первых — последний кейс, финал — «история русской нефти», как в раскадровке */
+const RIMG=[lastCase.v||IMG.cases[lastCase.img],'img/st/s1.jpg','img/svc2.jpg','img/st/s3.jpg','img/hero.jpg','img/svc1.jpg',IMG.cases[0]]; // шаги 0 и 1 — один и тот же кадр (видео последнего кейса)
+reelFrame.insertAdjacentHTML('afterbegin',RIMG.map(src=>/\.mp4$/i.test(src)?`<video muted loop playsinline autoplay preload="auto" src="${src}" poster="${src.replace(/\.mp4$/i,'-poster.jpg')}"></video>`:`<i style="background-image:url('${src}')"></i>`).join(''));
+const rEls=[...reelFrame.querySelectorAll(':scope>i,:scope>video')], reelImgs=[rEls[0],...rEls];
+const reelVid=reelFrame.querySelector('video'); if(reelVid){reelVid.muted=true;reelVid.play().catch(()=>{})}
+let reelWas=false;
+reelCap.innerHTML=`<div class="cs-titles"><h3 class="cs-t">${lastCase.t}</h3></div><div class="cs-meta">`+
+  ['c-y','c-c','c-t','c-k','c-n'].map((c,k)=>`<div class="cs-cell ${c}"><span>${metaOf(lastCase,NC-1)[k]}</span></div>`).join('')+'</div>';
+const io3=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function reelKey(i){
+  const vw=innerWidth,H=innerHeight;
+  if(vw<=900){ // телефон: из полного экрана в карточку на ширину экрана
+    const w=vw-40, fin=[20,Math.min(H*.32,220),w,w*320/572], full=[0,0,vw,H];
+    return full.map((v,j)=>lerp(v,fin[j],i/7));
+  }
+  const sx=vw/1440, sy=H/900, k=RK[i];
+  return [k[0]*sx,k[1]*sy,k[2]*sx,k[3]*sy];
+}
+/* размер кадра между ключевыми кадрами раскадровки — монотонный кубический сплайн:
+   скорость не падает до нуля на каждом кадре и не скачет, поэтому сжатие идёт одним движением */
+function reelBox(s){
+  const K=[0,1,2,3,4,5,6,7].map(reelKey), i=Math.min(6,Math.floor(s)), f=s-i;
+  const f2=f*f, f3=f2*f, h00=2*f3-3*f2+1, h10=f3-2*f2+f, h01=-2*f3+3*f2, h11=f3-f2;
+  return [0,1,2,3].map(j=>{
+    const P=K.map(k=>k[j]), d=k=>P[k+1]-P[k];
+    const m=k=>{if(k<=0)return d(0);if(k>=7)return d(6);const a=d(k-1),b=d(k);return a*b<=0?0:2*a*b/(a+b)};
+    return h00*P[i]+h10*m(i)+h01*P[i+1]+h11*m(i+1);
+  });
+}
+let reelCur=-1, reelCover=false, reelOn=false;
+function renderReel(){
+  const H=innerHeight, r=list.getBoundingClientRect(), q=(-r.top-H-(NC-1)*1.1*H)/(4*H); // слайдер дошёл до последнего кейса → q идёт 0..1
+  const act=q>=0&&r.bottom>0; reelPin.classList.toggle('act',act);
+  // видео в кадре подхватывает позицию видео последнего слайда — стык не дёргается
+  if(act&&!reelWas&&reelVid){const sv=csSlides[NC-1].querySelector('video');if(sv)try{reelVid.currentTime=sv.currentTime}catch(e){}}
+  reelWas=act;
+  if(!act){reelOn=false;return}
+  const p=cl(q), u0=cl(p/.86), s=7*(.5-.5*Math.cos(Math.PI*u0)); // одна общая кривая на весь переход, без остановок на каждом кадре // последние 14% скролла финал стоит
+  const i=Math.min(6,Math.floor(s)), f=s-i, [x,y,w,h]=reelBox(s);
+  Object.assign(reelFrame.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+  // плавная смена как на savor: следующее фото проявляется поверх текущего по скроллу, с лёгким отъездом 1.06 → 1
+  const A=s>=7?reelImgs[7]:reelImgs[i], B=s>=7?null:reelImgs[i+1], t=B&&B!==A?cl((f-.1)/.8):0, tt=t*t*(3-2*t);
+  for(const el of rEls){const on=el===A||(el===B&&tt>0);el.style.visibility=on?'visible':'hidden';
+    if(on){el.style.zIndex=el===A?1:2;el.style.opacity=el===A?1:tt.toFixed(3);el.style.transform=''}}
+  reelCap.style.opacity=(1-cl(s/.35)).toFixed(3);
+  reelOn=s>.3; // пока кадр на весь экран — шапка белая, как на кейсах; дальше — difference на белом
+  const fin=reelKey(7);
+  if(innerWidth<=900)Object.assign(reelSide.style,{left:'20px',top:(fin[1]+fin[3]+24)+'px',bottom:'auto'});
+  else Object.assign(reelSide.style,{left:(innerWidth*2/3+7)+'px',top:(543*H/900)+'px',bottom:'auto'}); // Frame 116: текст x=967 y=543, кнопка на 51px ниже
+  const done=s>6.5; setOn(reelH,done); setOn(reelSide,done);
+}
+/* ---- миссия (блок убран из вёрстки, код отключён) ---- */
+if(false){
 const mis=document.getElementById('mission'), misPin=mis.querySelector('.mis-pin'), misText=document.getElementById('misText');
 const histPin=hist.querySelector('.hist-pin'), histShade=hist.querySelector('.hist-shade');
 {
@@ -647,6 +903,7 @@ function renderMission(){
   const u=Math.max(0,(H/2-r.top)/H), vw=innerWidth/100;
   for(const f of frames)f.el.style.transform=`translate3d(${(f.x*vw).toFixed(1)}px,${((1+f.s-u*f.v)*H).toFixed(1)}px,0)`;
 }
+} // конец отключённой миссии
 
 /* ---- как мы работаем: тексты карточки появляются, когда она въезжает ---- */
 {
@@ -663,9 +920,12 @@ const curFix=document.getElementById('curFix'), curImg=document.getElementById('
 const stHold=document.querySelector('.st-hold'), stLast=[...document.querySelectorAll('.st')].pop();
 const PEEK=72;
 let curCover=false, curA=0, curB=0, curC=0;
+const stLastImg=stLast.querySelector('.st-img');
+// окно команды встаёт ровно на фото последнего этапа: та же колонка, тот же размер, та же высота после склейки стопки
+const curTarget=()=>(parseFloat(getComputedStyle(stLast).top)||416)+stLast.clientTop+stLastImg.offsetTop;
 function sizeCurtain(){
-  const H=innerHeight, h0=Math.min(569,innerWidth-40)*360/569;
-  curA=(H-PEEK)-(H-h0)/2; curB=H*.6; curC=H*.3;
+  const H=innerHeight;
+  curA=Math.max(1,(H-PEEK)-curTarget()); curB=H*.6; curC=H*.3;
   stHold.style.height=(curA+curB+curC)+'px';
 }
 sizeCurtain();addEventListener('resize',sizeCurtain);
@@ -676,10 +936,9 @@ function renderCurtain(){
   const total=curA+curB+curC;
   if(u<0||u>total+H){curFix.classList.remove('act');curCover=false;setOn(curTitle,false);return}
   curFix.classList.add('act');
-  const cc=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cc'))||967*W/1440;
-  const w0=Math.min(569,W-40), h0=w0*360/569, x0=Math.max(20,cc-41-569);
+  const ir=stLastImg.getBoundingClientRect(), w0=ir.width, h0=ir.height, x0=ir.left;
   const rise=cl(u/curA), e=ease(cl((u-curA)/curB));
-  const y0=lerp(H-PEEK,(H-h0)/2,rise);                         // окно поднимается 1:1 со скроллом
+  const y0=lerp(H-PEEK,curTarget(),rise);                         // окно поднимается 1:1 со скроллом
   const t=lerp(y0,0,e), b=lerp(H-y0-h0,0,e), l=lerp(x0,0,e), rt=lerp(W-x0-w0,0,e);
   curImg.style.clipPath=`inset(${t}px ${rt}px ${b}px ${l}px)`;
   curPic.style.transform=`scale(${(1.18-.18*e).toFixed(4)})`;
@@ -688,10 +947,23 @@ function renderCurtain(){
 }
 /* плавный скролл как на akaru: Lenis, lerp 0.1 */
 const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1}):null;
+/* ---- курсор-плашка над крупными карточками кейсов: догоняет мышь с инерцией ---- */
+const hcur=document.getElementById('hcur'), canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+let mx=-1,my=-1,cx=-1,cy=-1;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;if(cx<0){cx=mx;cy=my}},{passive:true});
+document.addEventListener('mouseleave',()=>{mx=-1});
+function renderCursor(){
+  if(!canHover)return;
+  const el=mx>=0?document.elementFromPoint(mx,my):null, on=!!(el&&el.closest('.cs-slide'))&&csIn&&!reelOn;
+  setOn(hcur,on); csStage.classList.toggle('hov',on);
+  if(mx<0)return;
+  cx+=(mx-cx)*.2; cy+=(my-cy)*.2;
+  hcur.style.left=cx.toFixed(1)+'px'; hcur.style.top=cy.toFixed(1)+'px';
+}
 function tick(t){
   if(lenis)lenis.raf(t);
   const y=lenis?lenis.scroll:scrollY;
-  render(stageOf(y)); renderHist(); renderMission(); renderCurtain(); if(!reduce)parallax();
+  renderCases(); renderReel(); render(stageOf(y)); renderHist(); renderWave(); renderCurtain(); renderCursor();
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -707,7 +979,8 @@ requestAnimationFrame(tick);
     px=vw/2+(A.x-C.x)*s0; py=vh/2+(A.y-C.y)*s0;          // экранная точка зума — та, где стоит A
     sEnd=Math.hypot(vw,vh)/2.2;                          // диагональ знака перекрывает экран
   };
-  const draw=sc=>g.setAttribute('transform',`translate(${px-A.x*sc} ${py-A.y*sc}) scale(${sc})`);
+  const gRed=document.getElementById('preRed'), preNum=document.getElementById('preNum');
+  const draw=sc=>{const tr=`translate(${px-A.x*sc} ${py-A.y*sc}) scale(${sc})`;g.setAttribute('transform',tr);gRed.setAttribute('transform',tr)};
   layout(); draw(s0); addEventListener('resize',()=>{if(!pre.classList.contains('gone')){layout();draw(s0)}});
   const video=()=>new Promise(r=>{const v=document.querySelector('.p-scene video');if(!v||v.readyState>=3)return r();
     v.addEventListener('canplay',r,{once:true});v.addEventListener('error',r,{once:true});});
@@ -718,7 +991,14 @@ requestAnimationFrame(tick);
     setTimeout(()=>document.body.classList.add('done'),1500);
   };
   const finish=()=>{pre.classList.add('gone');stage.style.transform='';document.documentElement.classList.remove('loading');if(lenis)lenis.start()};
-  Promise.all([fontsReady,Promise.race([video(),wait(4000)]),wait(reduce?300:1100)]).then(()=>{
+  /* счётчик загрузки: шрифты, первое видео и минимальная пауза; цифры догоняют реальный прогресс плавно */
+  let target=0, shown=0;
+  const add=n=>()=>{target+=n};
+  const P=[fontsReady.then(add(35)),Promise.race([video(),wait(4000)]).then(add(45)),wait(reduce?300:1100).then(add(20))];
+  const count=new Promise(res=>{const st=()=>{shown=Math.min(target,shown+Math.max(.4,(target-shown)*.08));preNum.textContent=Math.floor(shown)+'%';
+    if(shown>=100)res();else requestAnimationFrame(st)};requestAnimationFrame(st)});
+  Promise.all([...P,count]).then(()=>wait(150)).then(()=>{
+    pre.classList.add('zoom'); // красный знак гаснет и становится окном в страницу, цифры уходят
     if(reduce){pre.style.transition='opacity .4s';pre.style.opacity=0;reveal();setTimeout(finish,400);return}
     const D=1500,t0=performance.now(); let revealed=false;
     const inExpo=t=>t===0?0:Math.pow(2,10*t-10), io=t=>t<.5?inExpo(t*2)/2:1-inExpo((1-t)*2)/2;
@@ -743,7 +1023,9 @@ function scrollToY(to){
 }
 document.getElementById('down').addEventListener('click',()=>{
   const H=innerHeight, r=scrollY/(STEP*H);
-  scrollToY(r<2.98?(Math.floor(r+.02)+1)*STEP*H:list.offsetTop+innerHeight);
+  if(r<2.98){scrollToY((Math.floor(r+.02)+1)*STEP*H);return}
+  const top=list.offsetTop, len=(NC-1)*1.1*H, nx=csIn?csIdx+1:0;
+  scrollToY(nx>=NC?top+list.offsetHeight-H+1:top+H+len*(nx+.35)/NC);
 });
 }
 </script>
