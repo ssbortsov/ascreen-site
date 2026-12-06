@@ -48,7 +48,7 @@ html.loading,html.loading body{overflow:hidden}
 .panel{position:absolute;top:0;bottom:0;overflow:hidden;will-change:left,width}
 .inner{position:absolute;top:0;bottom:0;right:0;color:#fff}
 .p-red::after,.p-pink::after,.p-white::after{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:#eaeaea;z-index:5;pointer-events:none}
-.cs-intro{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;z-index:6;text-align:center;color:#fff;font:400 clamp(56px,8.333vw,120px)/.9 Inter,sans-serif;letter-spacing:-.03em;pointer-events:none}
+.cs-intro{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;z-index:6;text-align:center;color:#fff;font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em;pointer-events:none}
 .p-scene{background:#101010}.p-red{background:#fff}.p-white{background:#fff}
 .p-red .inner,.p-pink .inner{color:#101010}
 .p-pink .bg{position:absolute;inset:0;background:#fff}
@@ -56,11 +56,11 @@ html.loading,html.loading body{overflow:hidden}
 .media>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
 .p-scene .media{inset:0}
 .p-scene .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,transparent 60%,rgba(0,0,0,.35))}
-h1{position:absolute;left:var(--g);top:145px;margin:0;font:400 clamp(44px,6.95vw,120px)/.9 Inter,sans-serif;letter-spacing:-.03em;z-index:1}
+h1{position:absolute;left:var(--g);top:145px;margin:0;font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em;z-index:1}
 .lead{position:absolute;left:var(--g);bottom:64px;width:min(688px,calc(100% - 40px));margin:0;font:400 clamp(16px,1.67vw,24px)/1.333 Inter,sans-serif;z-index:1}
 /* Figma Frame 2/3: блок 912px, на 31px ниже фото (фото = экран − 232px); 40/52 + 8 + 20/28 */
 .txt{position:absolute;left:var(--g);top:calc(100% - 201px);width:min(912px,calc(912 * var(--k)))}
-.txt h2{margin:0 0 8px;font:400 clamp(28px,2.78vw,40px)/1.3 Inter,sans-serif;white-space:nowrap}
+.txt h2{margin:0 0 8px;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;white-space:nowrap}
 .txt p{margin:0;font:400 clamp(15px,1.39vw,20px)/1.4 Inter,sans-serif}
 .txt{transition:opacity .15s}.txt:not(.on){opacity:0}.txt:not(.on) .ch,.txt:not(.on) .l{transition:none}
 .more{position:absolute;left:var(--g);bottom:12px;white-space:nowrap}
@@ -73,8 +73,8 @@ h1{position:absolute;left:var(--g);top:145px;margin:0;font:400 clamp(44px,6.95vw
 .sarr:hover svg{transform:translate(1px,-1px)}
 .p-white .inner{color:var(--ink)}
 .intro-layer{position:absolute;inset:0;pointer-events:none;color:var(--ink)}
-.intro-h{position:absolute;left:var(--ct);top:calc(var(--ph) - 52px);margin:0;font:400 clamp(28px,2.78vw,40px)/1.3 Inter,sans-serif;white-space:nowrap}
-.intro-p{position:absolute;left:var(--cl);top:calc(var(--ph) - 52px);width:289px;margin:0;font:500 14px/16px Inter,sans-serif}
+.intro-h{position:absolute;left:var(--ct);top:calc(var(--ph) - 52px);margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;white-space:nowrap}
+.intro-p{position:absolute;left:var(--cl);top:calc(var(--ph) - 52px);width:289px;margin:0;font:500 14px/22px Inter,sans-serif}
 .fade{opacity:0}
 
 /* интро при загрузке */
@@ -123,17 +123,17 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .btn-o.dark{border-color:#101010;color:#101010}.btn-o.dark:hover{background:#101010;color:#fff}
 .btn-sq{display:grid;place-items:center;width:52px;height:52px;border:1px solid #fff;color:#fff;transition:background .3s,color .3s}
 .btn-sq:hover{background:#fff;color:var(--red)}
-.cta-block{position:relative;z-index:2;background:var(--red);color:#fff;min-height:390px;padding:62px var(--g) 62px}
+.cta-block{position:relative;z-index:2;background:#101010;color:#fff;min-height:390px;padding:62px var(--g) 62px}
 .cta-block h2{position:absolute;left:var(--g);top:62px;width:min(592px,calc(var(--ct) - 40px));margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
 .cta-side{margin-left:calc(var(--ct) - var(--g));max-width:808px}
 .cta-side>p{margin:0;max-width:592px;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
 .cta-form{margin-top:80px}
 .cta-row{display:flex}
-.cta-row input{flex:1;min-width:0;height:68px;padding:0 24px;border:1px solid rgba(255,255,255,.7);border-right:0;background:transparent;color:#fff;font:500 16px/22px Inter,sans-serif;border-radius:0;outline:none}
+.cta-row input{flex:1;min-width:0;height:68px;padding:0 24px;border:1px solid rgba(255,255,255,.7);border-right:0;background:transparent;color:#fff;font:500 14px/22px Inter,sans-serif;border-radius:0;outline:none}
 .cta-row input::placeholder{color:rgba(255,255,255,.7);font-size:14px}
 .cta-row input:focus{border-color:#fff}
-.cta-row button{flex:none;width:280px;height:68px;border:1px solid #fff;background:#fff;color:var(--red);font:500 20px/22px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.cta-row button:hover{background:#101010;border-color:#101010;color:#fff}
+.cta-row button{flex:none;width:280px;height:68px;border:1px solid #fff;background:#fff;color:#101010;font:400 20px/28px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.cta-row button:hover{background:var(--red);border-color:var(--red);color:#fff}
 .cta-ok{display:flex;align-items:center;gap:8px;margin-top:16px;color:rgba(255,255,255,.7);cursor:pointer;position:relative}
 .cta-ok input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
 .cta-ok .box{flex:none;width:20px;height:20px;border:1px solid #fff;display:grid;place-items:center}
@@ -151,9 +151,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .reel-frame>i,.reel-frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;visibility:hidden;will-change:opacity,transform}
 .reel-cap{position:absolute;inset:0;z-index:1;color:#fff;pointer-events:none;background:rgba(0,0,0,.18)}
 .reel-cap .cs-cell span{transition:none}
-.reel-h{position:absolute;left:var(--g);top:120px;margin:0;z-index:2;font:400 clamp(36px,3.89vw,56px)/1.18 Inter,sans-serif;letter-spacing:-.02em;color:#101010}
+.reel-h{position:absolute;left:var(--g);top:120px;margin:0;z-index:2;font:400 clamp(36px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:0;color:#101010}
 .reel-side{position:absolute;z-index:2;width:min(388px,calc(100vw - 40px))}
-.reel-side p{margin:0 0 clamp(28px,3.5vw,51px);font:400 clamp(16px,1.39vw,20px)/1.2 Inter,sans-serif}
+.reel-side p{margin:0 0 clamp(28px,3.5vw,51px);font:400 clamp(16px,1.39vw,20px)/1.4 Inter,sans-serif}
 .reel-side .btn-o{width:215px;opacity:0;transform:translateY(12px);transition:opacity .6s var(--p3) .25s,transform .6s var(--p3) .25s,background .3s,color .3s}
 .reel-side.on .btn-o{opacity:1;transform:none}
 @media(max-width:900px){.reel-h{top:96px}}
@@ -188,10 +188,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:900px){.wv-it{width:calc(100vw - 40px);height:calc((100vw - 40px) * 280 / 454)}}
 /* Intro по Figma: лид 56/66 на 424 от верха, точка оси на 478 */
 .hist-intro{flex:none;width:828px;height:100%;position:relative}
-.hist-lead{position:absolute;left:20px;bottom:calc(290 / 900 * 100% - .2em); /* базовая линия последней строки = низ фото (290+320 из 900) */width:min(793px,calc(100% - 40px));margin:0;font:400 clamp(32px,3.89vw,56px)/1.18 Inter,sans-serif;letter-spacing:-.02em;color:#101010}
+.hist-lead{position:absolute;left:20px;bottom:calc(290 / 900 * 100% - .2em); /* базовая линия последней строки = низ фото (290+320 из 900) */width:min(793px,calc(100% - 40px));margin:0;font:400 clamp(36px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:0;color:#101010}
 .hist-copy{position:absolute;left:var(--ct);bottom:calc(var(--axis) - 4px - .186 * clamp(22px,2.78vw,40px));width:min(569px,calc(100% - var(--ct) - 20px))}
 .hist-intro h2{margin:0 0 28px;font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em}
-.hist-intro p{margin:0;font:400 clamp(22px,2.78vw,40px)/1.1 Inter,sans-serif}
+.hist-intro p{margin:0;font:400 clamp(22px,2.78vw,40px)/1 Inter,sans-serif}
 .hist-dot{position:absolute;left:0;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);opacity:0;z-index:2;transition:opacity .4s}
 .hist-dot.placed{opacity:1}
 .hist-hint{position:absolute;left:20px;bottom:24px;color:#8c8c8c;letter-spacing:-.03em}
@@ -201,9 +201,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .tl-text{position:absolute;left:24px;top:112px;width:min(332px,calc(100% - 48px))}
 .tl-head{margin-bottom:12px}
 .tl h3{margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
-.tl-logo{margin-top:40px;width:80px;height:40px;display:grid;place-items:center;border:1px dashed #eaeaea;color:#8c8c8c;font:500 12px/1 Inter,sans-serif}
+.tl-logo{margin-top:40px;width:80px;height:40px;display:grid;place-items:center;border:1px dashed #eaeaea;color:#8c8c8c;font:500 14px/22px Inter,sans-serif}
 .tl-logo img{max-width:100%;max-height:100%;display:block}
-.tl-desc{max-width:266px;color:#101010;font:500 14px/16px Inter,sans-serif}
+.tl-desc{max-width:266px;color:#101010;font:500 14px/22px Inter,sans-serif}
 .tl-ill{position:absolute;left:1px;height:178px;max-width:calc(100% - 2px);bottom:calc(var(--axis) + 24px);opacity:0;transform:translateY(24px);transition:opacity 1s var(--p3),transform 1.2s var(--p3)}
 .tl-ill img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left bottom}
 .tl.on .tl-ill{opacity:1;transform:none;transition-delay:.15s}
@@ -212,7 +212,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .tl-dot{position:absolute;left:-4.5px;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .6s var(--p3) .1s}
 .tl.hit .tl-dot{transform:none}
 .tl-dot{z-index:2}
-.tl-axis{position:absolute;left:24px;bottom:calc(var(--axis) - 41px);font:500 14px/16px Inter,sans-serif;color:var(--red)}
+.tl-axis{position:absolute;left:24px;bottom:calc(var(--axis) - 41px);font:500 14px/22px Inter,sans-serif;color:var(--red)}
 .tl-end{flex:none;width:0;height:100%} /* фото после ленты встаёт вплотную к последней карточке */
 @media(max-width:900px){
   .list-more{padding:40px var(--g) 0}
@@ -231,6 +231,133 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 
 /* ---------- шторка: фото команды выглядывает под стопкой этапов, поднимается и раскрывается на весь экран ---------- */
+/* ---- люди команды — как dontmatter.eu/about: обычная прокрутка; портрет закреплён (sticky, 20vh от верха),
+   список идёт с отступами 35vh; активное имя — ближайшее к центру экрана, остальные 0.2; смена портрета мгновенная ---- */
+.tp{position:relative;background:#fff;z-index:2;padding-top:20vh;padding-bottom:80px;display:grid;grid-template-columns:calc(652.89 * var(--k)) 1fr;align-items:start}
+.tp-ph{position:sticky;top:20vh;margin-left:calc(178.22 * var(--k));width:calc(450.67 * var(--k));aspect-ratio:451/560;background:#deded9;overflow:hidden;opacity:0;transition:opacity .45s}
+.tp.is-active .tp-ph{opacity:1}
+.tp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.tp-ph img.on{visibility:visible}
+.tp-l{list-style:none;margin:0;padding:35vh var(--g) max(40px,calc(559.6 * var(--k) - 30vh - 43px)) 0;display:flex;flex-direction:column;gap:100px}
+.tp-i{transition:opacity .4s}
+.tp.is-active .tp-i:not(.on){opacity:.2}
+.tp-i button{all:unset;cursor:pointer;display:block;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;color:#101010}
+.tp-r{display:grid;grid-template-columns:calc(var(--cl) - 652.89 * var(--k)) 1fr;column-gap:0;margin-top:23px;font:500 14px/22px Inter,sans-serif}
+.tp-r .ro{color:#8c8c8c}.tp-i.on .tp-r .ro{color:#101010}
+.tp-r .pl,.tp-r .pv{opacity:0;transition:opacity .4s}.tp-i.on .tp-r .pl,.tp-i.on .tp-r .pv{opacity:1}
+.tp-r .pv{color:#101010;text-decoration:none;border-bottom:1px solid transparent}.tp-r .pv:hover{border-color:currentColor}
+.tp-n{position:fixed;right:var(--g);bottom:20px;font:500 14px/22px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}.tp.is-active .tp-n{opacity:1}
+@media(max-width:900px){.tp{display:block;padding:80px 0}.tp-ph,.tp-n{display:none}.tp-l{padding:0 var(--g)}.tp-i{opacity:1!important}.tp-r{grid-template-columns:1fr;row-gap:2px}.tp-r .pl,.tp-r .pv{opacity:1}}
+/* ---- награды: 7 строк + «показать больше»; при наведении — фото проекта 4:3 у курсора, клик — в кейс ---- */
+.aw{position:relative;z-index:2;background:#101010;color:#fff;padding:200px var(--g) 160px}
+.aw h2{margin:0 0 80px;font:400 clamp(40px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.aw-l{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.2)}
+.aw-r{border-top:1px solid rgba(255,255,255,.2)}
+.aw-a{display:grid;grid-template-columns:calc(var(--ct) - var(--g)) calc(var(--cl) - var(--ct)) 1fr auto;align-items:baseline;padding:24px 0 28px;font:500 14px/22px Inter,sans-serif;color:#fff;text-decoration:none;transition:opacity .3s}
+a.aw-a{cursor:pointer}
+.aw-a .pr,.aw-a .rs,.aw-a .pj{padding-right:24px}@media(min-width:1400px){.aw-a{white-space:nowrap}}.aw-a .yr{text-align:right}
+.aw-l:hover .aw-a{opacity:.35}.aw-l .aw-r:hover .aw-a{opacity:1}
+.aw-r.aw-more{display:none}
+.aw.open .aw-r.aw-more{display:block;animation:awIn .5s both}
+@keyframes awIn{from{opacity:0;transform:translateY(16px)}}
+.aw-btn{margin-top:48px;background:none;border:1px solid #fff;color:#fff;padding:0 24px;height:52px;font:500 14px/22px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.aw-btn:hover{background:#fff;color:#101010}
+.aw-pv{position:fixed;left:0;top:0;width:calc(292.44 * var(--k));aspect-ratio:4/3;overflow:hidden;pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;will-change:left,top}
+.aw-pv.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.aw-pv img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){.aw{padding:100px var(--g)}.aw-a{grid-template-columns:1fr;row-gap:4px}.aw-pv{display:none}}
+/* ---- новости: лента карточек как dontmatter.eu «What's new» — перетаскивание с инерцией, карточки в 2 колонки сетки, разная высота фото ---- */
+.nw{position:relative;z-index:2;background:#fff;padding:160px 0 160px;overflow:hidden}
+.nw-hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--g);margin-bottom:40px;font:500 14px/22px Inter,sans-serif}
+.nw-hd h2{margin:0;font:400 clamp(40px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.nw-all{margin-right:15px;color:#101010;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}.nw-all:hover{border-color:currentColor}
+.nw-vp{padding:0 var(--g);cursor:grab;touch-action:pan-y}.nw-vp.drag{cursor:grabbing}
+.nw-t{display:flex;align-items:flex-start;gap:24px;width:max-content;will-change:transform;user-select:none}
+.nw-c{flex:0 0 calc(292.44 * var(--k))}
+.nw-c a{display:flex;flex-direction:column;color:#101010;text-decoration:none}
+.nw-im{position:relative;overflow:hidden;background:#deded9}
+.nw-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.215,.61,.355,1);pointer-events:none}
+.nw-c a:hover .nw-im img{transform:scale(1.05)}
+.nw-c h3{margin:20px 0 0;font:400 18px/24px Inter,sans-serif}
+.nw-cut{margin:12px 0 0;font:500 14px/22px Inter,sans-serif;color:#8c8c8c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw-m{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font:500 14px/22px Inter,sans-serif}.nw-m time{color:#8c8c8c}.nw-m span{color:#101010}
+.nw-rd{display:inline-flex;align-items:center;gap:8px}.nw-rd i{width:11px;height:11px;transition:transform .3s}.nw-rd svg{display:block;width:100%;height:100%;fill:currentColor}.nw-c a:hover .nw-rd i{transform:translate(2px,-2px)}
+@media(max-width:900px){.nw{padding:100px 0}.nw-c{flex-basis:72vw}.nw-all{position:static}}
+/* ---- пресса о нас: 4 карточки на светло-сером фоне, листаются стрелками по одной ---- */
+.prs{position:relative;z-index:2;background:#f2f2f0;padding:160px var(--g) 160px;overflow:hidden}
+.prs h2{margin:0 0 40px;font:400 clamp(40px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.pr-t-{display:flex;gap:24px;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.pr-c{position:relative;flex:0 0 calc((100% - 72px) / 4);height:300px;box-sizing:border-box;padding:28px;background:#fff;color:#101010;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.pr-c:hover{background:#fafaf9}
+.pr-s{font:500 16px/22px Inter,sans-serif;padding-right:32px}
+.pr-ar{position:absolute;top:30px;right:28px;width:11px;height:11px;transition:transform .3s}.pr-ar svg{display:block;width:100%;height:100%;fill:currentColor}
+.pr-c:hover .pr-ar{transform:translate(2px,-2px)}
+.pr-b{display:flex;flex-direction:column;gap:12px}
+.pr-b time{font:500 14px/22px Inter,sans-serif;color:#8c8c8c}
+.pr-t{font:400 22px/28px Inter,sans-serif}
+.pr-nav{display:flex;align-items:center;gap:20px;margin-top:32px;font:500 14px/22px Inter,sans-serif}
+.pr-nav button{all:unset;cursor:pointer;font:400 18px/22px Inter,sans-serif;transition:opacity .3s}.pr-nav button:disabled{opacity:.25;cursor:default}
+@media(max-width:900px){.prs{padding:40px var(--g) 100px}.pr-c{flex-basis:80vw}}
+/* ---- вопрос-ответ: как на странице «создание музеев» — слева закреплённая плашка, справа аккордеон ---- */
+.fq{position:relative;z-index:2;background:#fff;padding:160px var(--g);display:grid;grid-template-columns:calc(608.89 * var(--k)) 1fr;column-gap:24px;align-items:start}
+.fq-l{position:sticky;top:120px;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.fq-l h2{margin:0;font:400 clamp(34px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.fq-l p{margin:0;max-width:calc(450.67 * var(--k));font:400 20px/28px Inter,sans-serif}
+.fq-btn{display:inline-flex;align-items:center;height:52px;padding:0 20px;background:#101010;color:#fff;font:500 14px/22px Inter,sans-serif;text-decoration:none;transition:opacity .3s}.fq-btn:hover{opacity:.8}
+.fq-acc{border-bottom:1px solid #101010}
+.fq-acc details{border-top:1px solid #101010;padding:24px 0}
+.fq-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;font:400 24px/32px Inter,sans-serif}
+.fq-acc summary::-webkit-details-marker{display:none}
+.fq-acc .pm{flex:none;position:relative;width:22px;height:22px;margin-top:5px;margin-right:15px}.fq-acc .pm::before,.fq-acc .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.76,0,.24,1)}.fq-acc .pm::after{transform:rotate(90deg)}.fq-acc details[open] .pm::after{transform:rotate(0)}
+
+.fq-acc details p{margin:16px 0 0;max-width:calc(608.89 * var(--k));font:400 20px/28px Inter,sans-serif}
+@media(max-width:900px){.fq{grid-template-columns:1fr;row-gap:40px;padding:100px var(--g)}.fq-l{position:static}}
+/* ---- форма и футер со страницы «создание музеев» ---- */
+.mz-form{--mute:#8c8c8c}
+.ft{background:var(--red);color:#fff;padding:72px var(--g) 28px}
+@media(max-width:900px){.ft-top{grid-template-columns:1fr;gap:40px}}
+@media(max-width:600px){.ft-bot{flex-direction:column}}
+@media(min-width:901px){.ft{padding:72px var(--g) 28px}.ft-logo{display:block;margin-top:96px;color:#fff}.ft-logo svg{display:block;width:100%;height:auto;fill:currentColor}}
+.f9.ft{padding:40px var(--g) 20px;background:var(--red,#FF1D2E);color:#fff}
+.f9-top{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) calc(var(--cc) - var(--ct) - var(--gut)) 1fr;column-gap:var(--gut);align-items:start}
+.f9-addr{margin:0;font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
+.f9-col{display:flex;flex-direction:column;gap:4px;font:500 14px/22px Inter,sans-serif}
+.f9-con{display:flex;flex-direction:column;gap:12px;font:400 24px/32px Inter,sans-serif}
+.f9-con .f9-mail{font:400 40px/40px Inter,sans-serif}
+.f9 a{color:inherit;text-decoration:none;transition:opacity .3s}
+.f9 a:hover{opacity:.55}
+.f9-logo{display:block;margin-top:100px;color:#fff}
+.f9-logo:hover{opacity:1!important}
+.f9-logo svg{display:block;width:100%;height:auto;fill:currentColor}
+.f9-bot{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) 1fr auto;column-gap:var(--gut);margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.f9-top,.f9-bot{grid-template-columns:1fr;row-gap:24px}}
+.mz-form .t60{font:400 clamp(34px,4.17vw,60px)/1 Inter,sans-serif;margin:0}
+.mz-form .t20{font:400 20px/28px Inter,sans-serif;margin:0}
+.mz-form .t14{font:500 14px/22px Inter,sans-serif;margin:0}
+.mz-form .mute{color:var(--mute)}
+.mz-form a.btn-o,.mz-form .btn-o{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border:1px solid #101010;background:none;color:#101010;font:500 14px/22px Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.mz-form .btn-o:hover{background:#101010;color:#fff}
+.mz-form .btn-o.light{color:#fff;border-color:rgba(255,255,255,.6)}
+.mz-form .btn-o.light:hover{background:#fff;color:#101010}
+.mz-sec{padding:140px var(--g)}
+.mz-form .mz-h{display:grid;grid-template-columns:calc(var(--ct) - var(--g) - var(--gut)) 1fr;column-gap:var(--gut);align-items:end;margin-bottom:64px}
+.mz-form .mz-h>div{display:flex;flex-direction:column;gap:16px}
+.mz-form .mz-h>p{max-width:calc(608.89 * var(--k))}
+.mz-dark{background:#101010;color:#fff}
+.mz-form .mz-cap .t14{opacity:.8}
+.mz-form .mz-col-h .t14{line-height:18px;min-width:16px}
+.mz-form .mz-faq-l .t20{max-width:calc(450.67 * var(--k))}
+.mz-form .mz-f{margin-left:calc(var(--ct) - var(--g));display:flex;flex-direction:column;gap:24px}
+.mz-form .mz-f2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut)}
+.mz-form .mz-f label{display:flex;flex-direction:column;gap:8px}
+.mz-form .mz-f input:not([type=checkbox]),.mz-form .mz-f textarea{background:none;border:0;border-bottom:1px solid #8c8c8c;color:#fff;padding:12px 0;outline:none;resize:vertical;font-family:Inter,sans-serif}
+.mz-form .mz-f input::placeholder,.mz-form .mz-f textarea::placeholder{color:#8c8c8c}
+.mz-form .mz-f input:focus,.mz-form .mz-f textarea:focus{border-bottom-color:#fff}
+.mz-form .mz-f .mz-ok{flex-direction:row;align-items:center;gap:12px;color:#8c8c8c}
+.mz-form .mz-f button{align-self:flex-start;background:none;cursor:pointer}
+.mz-form .mz-msg{min-height:22px}
+.mz-form .mz-msg.err{color:var(--red)}
+@media(max-width:900px){.mz-form .mz-h,.mz-form .mz-f2{grid-template-columns:1fr;row-gap:24px}.mz-form .mz-f{margin-left:0;padding-left:0}}
 .cur-fix{position:fixed;inset:0;z-index:15;pointer-events:none;visibility:hidden;overflow:hidden;will-change:transform}
 .cur-fix.act{visibility:visible}
 .cur-img{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
@@ -240,15 +367,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .stages{position:relative;z-index:3;background:transparent;padding:184px var(--g) 0;--st-top:96px;--peek:80px}
 .stages>h2{margin:0 0 40px;font:400 40px/40px Inter,sans-serif}
 .stages>h2{transition:opacity .15s}.stages>h2:not(.on){opacity:0}.stages>h2:not(.on) .ch{transition:none}
-.st{position:sticky;top:calc(var(--st-top) + var(--i) * var(--peek));height:399px;background:#fff;border-top:1px solid #eaeaea;box-shadow:0 -1px 0 #eaeaea}
+.st{position:sticky;top:calc(var(--st-top) + var(--i) * var(--peek));height:399px;background:#fff;border-top:1px solid #eaeaea}
 .st:first-child{box-shadow:none}
 .st-hold{height:40vh} /* распорка: стопка из пяти карточек держится, пока скроллим этот отрезок */
 .st-head{position:absolute;left:0;top:29px;width:453px}
 .st h3{margin:0 0 14px;font:400 40px/40px Inter,sans-serif}
-.st-term,.st-ex,.st-num{font:500 14px/16px Inter,sans-serif}
+.st-term,.st-ex,.st-num{font:500 14px/22px Inter,sans-serif}
 .st-img{position:absolute;top:22px;left:calc(var(--cc) - 20px - 21px - 569px);width:569px;height:360px;overflow:hidden;background:#eaeaea}
 .st-img img{display:block;width:100%;height:100%;object-fit:cover}
-.st-desc{position:absolute;left:calc(var(--cc) - 20px);top:29px;width:min(453px,calc(100% - var(--cc) + 20px));margin:0;font:400 20px/24px Inter,sans-serif}
+.st-desc{position:absolute;left:calc(var(--cc) - 20px);top:29px;width:min(453px,calc(100% - var(--cc) + 20px));margin:0;font:400 20px/28px Inter,sans-serif}
 .st-ex{position:absolute;left:calc(var(--cc) - 20px);bottom:14px;width:335px;margin:0;color:#8c8c8c}
 .st-num{position:absolute;left:0;bottom:14px}
 /* ---------- миссия: белая плашка наплывает на ленту ---------- */
@@ -257,7 +384,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .mission{position:relative;z-index:3;height:400vh;margin-top:-100vh}
 .mis-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff;box-shadow:0 -40px 90px rgba(0,0,0,.14)}
 .mis-label{position:absolute;left:0;right:0;top:120px;z-index:3;color:var(--red);text-align:center}
-.mis-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 40px);max-width:1320px;margin:0;z-index:3;text-align:center;font:400 clamp(27px,4.5vw,71px)/1 Inter,sans-serif;letter-spacing:-.03em}
+.mis-text{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(100% - 40px);max-width:1320px;margin:0;z-index:3;text-align:center;font:400 clamp(27px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:-.03em}
 .mis-text .mw{display:inline-block;white-space:nowrap}
 .mis-text .c{color:#eaeaea;transition:color .35s}
 .mis-text .c.f{color:#101010}
@@ -296,7 +423,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 </div>
 <header class="hdr" id="hdr">
   <a class="logo" href="#" aria-label="Ascreen"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
-  <nav class="nav"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#list">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#">калькулятор</a></nav>
+  <nav class="nav"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#list">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></nav>
   <button class="down" id="down" type="button" aria-label="Дальше">↓</button>
 </header>
 <a class="cta" href="#"><span>обсудить проект</span></a>
@@ -436,6 +563,107 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   </div>
 </section>
 
+<section class="tp" id="tp" aria-label="Люди команды">
+  <div class="tp-ph" id="tpPh"><img src="img/team/abramenko.jpg" alt="Виктор Абраменко" decoding="async" class="on"><img src="img/team/tarzyan.jpg" alt="Карен Тарзян" decoding="async"><img src="img/team/churuksaev.jpg" alt="Евгений Чуруксаев" decoding="async"><img src="img/team/nadezhdina.jpg" alt="Анастасия Надеждина" decoding="async"><img src="img/team/zhivotenko.jpg" alt="Иван Животенко" decoding="async"><img src="img/team/semenova.jpg" alt="Екатерина Семенова" decoding="async"></div>
+  <ol class="tp-l" id="tpL">
+    <li class="tp-i" data-i="0"><button type="button">Виктор Абраменко</button><div class="tp-r"><span class="ro">руководитель музейного департамента</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#boldino" tabindex="-1">музей-заповедник «Болдино»</a></span></div></li>
+    <li class="tp-i" data-i="1"><button type="button">Карен Тарзян</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#staraya-ladoga" tabindex="-1">«Старая Ладога»</a></span></div></li>
+    <li class="tp-i" data-i="2"><button type="button">Евгений Чуруксаев</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#lukoil" tabindex="-1">музей ЛУКОЙЛ</a></span></div></li>
+    <li class="tp-i" data-i="3"><button type="button">Анастасия Надеждина</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#epribor" tabindex="-1">ИВЦ «Электроприбор»</a></span></div></li>
+    <li class="tp-i" data-i="4"><button type="button">Иван Животенко</button><div class="tp-r"><span class="ro">ведущий архитектор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#gps" tabindex="-1">«Культурный код Петербурга»</a></span></div></li>
+    <li class="tp-i" data-i="5"><button type="button">Екатерина Семенова</button><div class="tp-r"><span class="ro">куратор музейных проектов</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#fakel" tabindex="-1">музей ВК «Факел Ямал»</a></span></div></li>
+  </ol>
+  <span class="tp-n" id="tpN" aria-hidden="true">01 / 06</span>
+</section>
+
+<section class="aw" id="aw" aria-labelledby="awH">
+  <h2 id="awH">награды</h2>
+  <ol class="aw-l" id="awL">
+    <li class="aw-r"><a class="aw-a" href="kejsy/index.html#epribor" data-img="kejsy/img/epribor0.jpg"><span class="pr">ProIntegration Tech 2026</span><span class="rs">Лучший интеграционный проект в сфере выставочных пространств</span><span class="pj">ИВЦ ПАО «Электроприбор»</span><span class="yr">2026</span></a></li>
+    <li class="aw-r"><div class="aw-a" data-img="kejsy/img/jetbrains.jpg"><span class="pr">ТОП-5 производителей в строительной сфере</span><span class="rs">Мультимедиа, медиафасады, цифровая навигация</span><span class="pj"></span><span class="yr">2026</span></div></li>
+    <li class="aw-r"><div class="aw-a" data-img="kejsy/img/schneider-electric.jpg"><span class="pr">AV Focus on the future</span><span class="rs">Лучшее мультифункциональное решение</span><span class="pj">RBI, Левашовский хлебозавод</span><span class="yr">2025</span></div></li>
+    <li class="aw-r"><div class="aw-a" data-img="kejsy/img/spbgu.jpg"><span class="pr">Конкурс брендов креативных индустрий</span><span class="rs">Призёр в номинации «Дизайн»</span><span class="pj"></span><span class="yr">2025</span></div></li>
+    <li class="aw-r"><a class="aw-a" href="kejsy/index.html#epribor" data-img="kejsy/img/epribor0.jpg"><span class="pr">VII Национальная премия «Корпоративный музей»</span><span class="rs">Развитие кадрового потенциала</span><span class="pj">ИВЦ ПАО «Электроприбор»</span><span class="yr">2025</span></a></li>
+    <li class="aw-r"><a class="aw-a" href="kejsy/index.html#fakel" data-img="kejsy/img/fakel.jpg"><span class="pr">VII Национальная премия «Корпоративный музей»</span><span class="rs">Музей для всех</span><span class="pj">Музей ВК «Факел-Ямал»</span><span class="yr">2025</span></a></li>
+    <li class="aw-r"><a class="aw-a" href="kejsy/index.html#fakel" data-img="kejsy/img/fakel.jpg"><span class="pr">VII Национальная премия «Корпоративный музей»</span><span class="rs">Открытие года</span><span class="pj">Музей ВК «Факел-Ямал»</span><span class="yr">2025</span></a></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#istoriya-deneg" data-img="kejsy/img/istoriya-deneg.jpg"><span class="pr">IV Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Гран-при в номинации «Лучший корпоративный музей»</span><span class="pj">«История денег», Гознак</span><span class="yr">2022</span></a></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#ink" data-img="kejsy/img/ink.jpg"><span class="pr">IV Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Диплом II степени в номинации «Новая экспозиция»</span><span class="pj">Иркутская нефтяная компания</span><span class="yr">2022</span></a></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#ink" data-img="kejsy/img/ink.jpg"><span class="pr">IV Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Диплом II степени в номинации «Лучший музейный видеофильм»</span><span class="pj">Иркутская нефтяная компания</span><span class="yr">2022</span></a></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#teatr-chelyabinsk" data-img="kejsy/img/teatr-chelyabinsk.jpg"><span class="pr">IV Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Лучший мультимедийный музейный проект</span><span class="pj">Челябинский оперный театр</span><span class="yr">2022</span></a></li>
+    <li class="aw-r aw-more"><div class="aw-a" data-img="kejsy/img/nazarbaev.jpg"><span class="pr">III Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Открытие года</span><span class="pj">павильон «Нефть»</span><span class="yr">2021</span></div></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#istoriya-deneg" data-img="kejsy/img/istoriya-deneg.jpg"><span class="pr">III Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Лауреат в номинации «Музейное исследование»</span><span class="pj">«История денег», Гознак</span><span class="yr">2019</span></a></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#istoriya-deneg" data-img="kejsy/img/istoriya-deneg.jpg"><span class="pr">III Всероссийский конкурс «Корпоративный музей»</span><span class="rs">Лауреат в номинации «Лучший корпоративный музей»</span><span class="pj">«История денег», Гознак</span><span class="yr">2019</span></a></li>
+    <li class="aw-r aw-more"><div class="aw-a" data-img="kejsy/img/vef-25.jpg"><span class="pr">IPRA Golden World Award</span><span class="rs">Лучший проект, соответствующий международным стандартам</span><span class="pj"></span><span class="yr">2019</span></div></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#muzej-vody" data-img="kejsy/img/muzej-vody.jpg"><span class="pr">Международный конкурс «Экологическая культура. Мир и согласие!»</span><span class="rs">Экологическое воспитание и просвещение</span><span class="pj">Музей воды</span><span class="yr">2019</span></a></li>
+    <li class="aw-r aw-more"><a class="aw-a" href="kejsy/index.html#muzej-hleba" data-img="kejsy/img/muzej-hleba.jpg"><span class="pr">Музейный олимп</span><span class="rs">Экспозиция года</span><span class="pj">Музей хлеба</span><span class="yr">2018</span></a></li>
+  </ol>
+  <button class="aw-btn" id="awBtn" type="button" aria-expanded="false">показать больше</button>
+  <div class="aw-pv" id="awPv" aria-hidden="true"><img alt=""></div>
+</section>
+
+<section class="nw" id="nw" aria-labelledby="nwH">
+  <div class="nw-hd"><h2 id="nwH">новости</h2><a class="nw-all" href="novosti/index.html">все новости →</a></div>
+  <div class="nw-vp" id="nwVp"><div class="nw-t" id="nwT">
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="novosti/img/n1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Как заводской музей перевернул представление о корпоративной культуре и стал магнитом для новых специалистов</h3><p class="nw-cut">Как ИВЦ «Электроприбора» за девять месяцев изменил корпоративную культуру завода. Центр стал точкой притяжения для школ и вузов и помог привлечь молодых специалистов.</p><div class="nw-m"><time>4 июня 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="https://ascreen.ru/tpost/k7dz9u69n1-samii-sovremennii-muzei-gaza-v-mire-nach" target="_blank" rel="noopener" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="novosti/img/o1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</h3><p class="nw-cut">В Новом Уренгое готовятся к созданию Музея газа по инициативе губернатора ЯНАО, экспозицию разрабатывает Ascreen. Открытие запланировано на середину 2026 года, к 50-летию города.</p><div class="nw-m"><time>29 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="https://ascreen.ru/tpost/jnrfog8z01-proekti-ascreen-stali-nominantami-vii-na" target="_blank" rel="noopener" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="novosti/img/o2.jpg" alt="" loading="lazy" draggable="false"></div><h3>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</h3><p class="nw-cut">В число номинантов вошли музей ВК «Факел Ямал» в Новом Уренгое и информационно-выставочный центр завода «Электроприбор» в Тамбове. Итоги премии объявят осенью.</p><div class="nw-m"><time>16 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="https://ascreen.ru/tpost/pbnevajeo1-blokadnii-memorial-kamernaya-installyats" target="_blank" rel="noopener" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="novosti/img/o3.jpg" alt="" loading="lazy" draggable="false"></div><h3>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</h3><p class="nw-cut">В «Левашовском хлебозаводе» открылась бесплатная экспозиция о блокаде Ленинграда. Видеомэппинг, архивы и звук показывают, как за годы блокады исчезли 3442 жителя соседних домов.</p><div class="nw-m"><time>7 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="https://ascreen.ru/tpost/yl383sor81-av-evolyutsiya-2025-v-sovremennih-multim" target="_blank" rel="noopener" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="kejsy/img/spbgu.jpg" alt="" loading="lazy" draggable="false"></div><h3>AV-эволюция 2025 в современных мультимедийных пространствах</h3><p class="nw-cut">Виталий Морачевский подводит итоги выставки InfoComm China 2025. Главные тренды — качество и энергоэффективность LED-экранов и ИИ в AV-продуктах.</p><div class="nw-m"><time>24 апреля 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="https://ascreen.ru/tpost/jjin12t261-ekspert-ascreen-o-buduschem-media-kak-vr" target="_blank" rel="noopener" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="kejsy/img/nazarbaev.jpg" alt="" loading="lazy" draggable="false"></div><h3>Эксперт Ascreen о будущем медиа: как VR-телеприсутствие, ИИ-контент и 3D-сканирование заменят реальность</h3><p class="nw-cut">Андрей Клавдиев — о трендах выставки CPS 2025: ИИ-контенте, VR-телеприсутствии и 3D-сканировании. Технологии сокращают сроки и бюджеты, но рынку не хватает специалистов.</p><div class="nw-m"><time>7 апреля 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="https://ascreen.ru/tpost/u03s4t7de1-v-novom-urengoe-otkrilsya-pervii-v-rossi" target="_blank" rel="noopener" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="novosti/img/fakel.jpg" alt="" loading="lazy" draggable="false"></div><h3>В Новом Уренгое открылся первый в России музей волейбола с виртуальными симуляторами и цифровым интерактивом</h3><p class="nw-cut">Во Дворце спорта «Звездный» открылся музей ВК «Факел Ямал» площадью 211 м². Посетители могут отработать удар нападающего и сыграть матч против цифрового двойника.</p><div class="nw-m"><time>11 марта 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+  </div></div>
+</section>
+
+<section class="prs" id="prs" aria-labelledby="prsH">
+  <h2 id="prsH">пресса о нас</h2>
+  <div class="pr-vp"><div class="pr-t-" id="prT">
+    <a class="pr-c" href="https://www.sostav.ru/publication/skolko-stoit-sdelat-svoj-muzej-i-zachem-eto-korporatsiyam-82000.html" target="_blank" rel="noopener"><span class="pr-s">Sostav</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>26 февраля 2026</time><span class="pr-t">Сколько стоит сделать свой музей и зачем это корпорациям</span></span></a>
+    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>17 апреля 2018</time><span class="pr-t">Ascreen оборудовала университет Крыма интерактивным центром проектного обучения</span></span></a>
+    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>19 февраля 2018</time><span class="pr-t">Ascreen объявила об открытии новой экспозиции в ММК «Победа» на острове Сахалин</span></span></a>
+    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>26 января 2018</time><span class="pr-t">Ascreen оснастила мультимедийными комплексами «Водную академию»</span></span></a>
+    <a class="pr-c" href="https://www.dp.ru/a/2017/11/01/ProIntegration_Awards_201" target="_blank" rel="noopener"><span class="pr-s">Деловой Петербург</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>1 ноября 2017</time><span class="pr-t">Два проекта Ascreen получили ProIntegration Awards: Музей денег и конференц-зал ЦОИ Балаковской АЭС</span></span></a>
+  </div></div>
+  <div class="pr-nav"><button type="button" id="prPrev" aria-label="Назад">←</button><button type="button" id="prNext" aria-label="Дальше">→</button><span id="prN">1 / 5</span></div>
+</section>
+
+<section class="fq" id="fq" aria-labelledby="fqH">
+  <aside class="fq-l">
+    <h2 id="fqH">что спрашивают заказчики музеев</h2>
+    <p>Не нашли ответ? Спросите напрямую — ответит команда проекта, а не отдел продаж.</p>
+    <a class="fq-btn" href="kontakty/index.html">задать вопрос</a>
+  </aside>
+  <div class="fq-acc">
+      <details open><summary>Можно обновить действующую экспозицию, а не строить новую?<span class="pm" aria-hidden="true"></span></summary><p>Да. Начинаем с аудита: что из экспонатов и техники сохранить, какие зоны переделать и что добавить. Обновлять можно по частям, не закрывая музей целиком.</p></details>
+      <details><summary>Можно сделать выставку, которая будет ездить по городам?<span class="pm" aria-hidden="true"></span></summary><p>Да. Проектируем модульные конструкции, которые разбираются, перевозятся и собираются на новой площадке, — так «Я пуна хаёда» ездила по Ямалу.</p></details>
+      <details><summary>Можно заказать только концепцию?<span class="pm" aria-hidden="true"></span></summary><p>Да, концепция — отдельный договор. Вы получаете сценарий, эскизы и оценку бюджета и дальше решаете, с кем реализовывать.</p></details>
+      <details><summary>Работаете по 44-ФЗ и 223-ФЗ?<span class="pm" aria-hidden="true"></span></summary><p>[ДАННЫЕ: подтвердить опыт закупок и перечень документов] Помогаем подготовить техническое задание и обоснование цены для конкурса.</p></details>
+      <details><summary>С чего начать, если есть только идея?<span class="pm" aria-hidden="true"></span></summary><p>Опишите тему, задачу и будущих посетителей. Если уже есть помещение, коллекция или архив, расскажите о них — этого достаточно для первого разговора.</p></details>
+      <details><summary>Кто будет обслуживать музей после открытия?<span class="pm" aria-hidden="true"></span></summary><p>Наша сервисная служба: регламентное обслуживание техники, обновление контента и обучение сотрудников. Условия фиксируем в договоре сопровождения.</p></details>
+    </div>
+</section>
+
+<section class="mz-sec mz-dark mz-form" id="ctaBlock" style="position:relative;z-index:2" aria-labelledby="mzFormH">
+    <div class="mz-h"><div><h2 class="t60" id="mzFormH">расскажите о музее</h2></div><p class="t20">Опишите тему, город и помещение, что уже подготовлено и к какой дате нужен результат. Если пока есть только идея — этого достаточно.</p></div>
+    <form class="mz-f" id="mzForm" novalidate>
+      <div class="mz-f2"><label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться" autocomplete="name"></label>
+      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru" autocomplete="email"></label></div>
+      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+      <label><textarea class="t20" name="msg" rows="3" aria-label="Комментарий" placeholder="Комментарий: тема музея, город, помещение, сроки"></textarea></label>
+      <label class="mz-ok t14"><input type="checkbox" name="ok"> Я согласен на обработку персональных данных и с политикой конфиденциальности</label>
+      <button class="btn-o light" type="submit">отправить заявку</button>
+      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+<footer class="ft f9" style="position:relative;z-index:2">
+  <div class="f9-top">
+    <p class="f9-addr">Санкт-Петербург,<br>Торфяная дорога, 7Ф, офис 1114</p>
+    <div class="f9-col"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#">проекты</a><a href="#">компания</a></div>
+    <div class="f9-col"><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></div>
+    <div class="f9-con"><a href="tel:+78124570862">+7 (812) 457-08-62 (СПб)</a><a href="tel:+74951330163">+7 (495) 133-01-63 (МСК)</a><a class="f9-mail" href="mailto:info@ascreen.ru">info@ascreen.ru</a></div>
+  </div>
+  <a class="f9-logo" href="#top" aria-label="Ascreen — наверх"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
+  <div class="f9-bot"><a href="https://ascreen.ru">политика конфиденциальности</a><a href="#">cookies</a><span>ООО «Аскрин» © 2001–2026</span><a href="#top" id="toTop">наверх ↑</a></div>
+</footer>
 <div class="cur-fix" id="curFix" aria-hidden="true">
   <div class="cur-img" id="curImg"><img src="img/team.jpg" alt="" decoding="async"></div>
   <h2 class="cur-title" id="curTitle" data-split="ch">наша команда</h2>
@@ -589,7 +817,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{docume
 const T={t1:document.getElementById('t1'),t2:document.getElementById('t2'),h:document.getElementById('t3h'),p:document.getElementById('t3p')};
 
 /* ширины панелей по кадрам макета (px при 1440): Frame 1 → 2 → 3 → 4 */
-const WD={scene:[1203,0,0,0],red:[177,1203,0,0],pink:[60,237,1203,1440],white:[0,0,237,0]};
+const WD={scene:[1104,0,0,0],red:[236,1203,0,0],pink:[100,237,1203,1440],white:[0,0,237,0]};
 /* телефон: полосы шире, чтобы их было видно и в них читались превью */
 const WM={scene:[1120,0,0,0],red:[240,1300,0,0],pink:[80,140,1300,1440],white:[0,0,140,0]};
 const W={...WD};
@@ -645,12 +873,12 @@ function render(s){
   P.scene.inner.style.transform=`translateX(${cl(s)*18}%)`;
   // красная услуга: превью 177×121 → фото 1203×(H−240)
   const full=H-232, e1=cl(s);
-  Object.assign(P.red.media.style,{top:lerp(H-281,0,e1)+'px',height:lerp(121,full,e1)+'px'});
+  Object.assign(P.red.media.style,{top:lerp(H-301,0,e1)+'px',height:lerp(141,full,e1)+'px'});
   opa(P.red.fades,cl((s-.55)/.45));
   setOn(T.t1,s>.6&&s<1.75);
   // розовая: 60 → 237×172 → 1203×(H−240) → превью первой карточки портфолио
   let top,h;
-  if(s<1){top=lerp(H-208,H-332,s);h=lerp(48,172,s)}
+  if(s<1){top=lerp(H-228,H-332,s);h=lerp(68,172,s)}
   else if(s<2){const t=s-1;top=lerp(H-332,0,t);h=lerp(172,full,t)}
   else{top=0;h=lerp(full,H,ease(cl(s-2)))}
   Object.assign(P.pink.media.style,{top:top+'px',height:h+'px'});
@@ -945,6 +1173,88 @@ function renderCurtain(){
   curFix.style.transform=u>total?`translate3d(0,${-(u-total)}px,0)`:''; // после паузы уезжает вместе со страницей
   curCover=e>.55; setOn(curTitle,e>.85);
 }
+/* ---- люди команды: активное — имя, ближайшее к центру экрана (как dontmatter.eu/about) ---- */
+{
+const tp=document.getElementById('tp'), tpItems=[...tp.querySelectorAll('.tp-i')], tpImgs=[...document.querySelectorAll('#tpPh img')], tpN=document.getElementById('tpN');
+let tpAct=-1;
+function tpAlign(){
+  /* блок начинается сразу под фото «наша команда»: когда шторка начинает уезжать, верх блока — у нижнего края экрана */
+  tp.style.marginTop='0px';
+  const hold=document.querySelector('.st-hold'), last=[...document.querySelectorAll('.st')].pop();
+  if(!hold||!last||innerWidth<=900)return;
+  const stickTop=parseFloat(getComputedStyle(last).top)||416;
+  const total=hold.offsetHeight, holdTop=hold.getBoundingClientRect().top+scrollY;
+  const sY=holdTop-(stickTop+399-total), tpTop=tp.getBoundingClientRect().top+scrollY;
+  tp.style.marginTop=Math.max(0,innerHeight-(tpTop-sY))+'px';
+}
+/* логика dontmatter.eu/about: пока секция на экране, активен человек, чья строка ближе к центру экрана
+   (с порогом 32px против дрожания); при входе — сразу, дальше — по одному шагу не чаще 260 мс; при выходе — всё гаснет */
+let tpIn=false,tpQ=-1,tpLast=0;
+function tpSet(i){tpAct=i;tpLast=performance.now();
+  tpItems.forEach((li,k)=>{li.classList.toggle('on',k===i);li.querySelector('.pv').tabIndex=k===i?0:-1});
+  tpImgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+  tpN.textContent=String(i+1).padStart(2,'0')+' / '+String(tpItems.length).padStart(2,'0')}
+function tpFrame(now){
+  const r=tp.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=innerHeight){
+    if(tpIn){tpIn=false;tpAct=-1;tp.classList.remove('is-active');tpItems.forEach(li=>li.classList.remove('on'))}
+  }else{
+    const c=innerHeight/2,mid=li=>{const b=li.getBoundingClientRect();return b.top+b.height/2};
+    let best=0,bd=1e9;tpItems.forEach((li,i)=>{const d=Math.abs(mid(li)-c);if(d<bd){bd=d;best=i}});
+    if(tpAct>=0&&best!==tpAct&&bd>=Math.abs(mid(tpItems[tpAct])-c)-32)best=tpAct;
+    if(!tpIn){tpIn=true;tp.classList.add('is-active');tpSet(best)}
+    else if(best!==tpAct&&now-tpLast>=260)tpSet(tpAct+(best>tpAct?1:-1));
+  }
+  requestAnimationFrame(tpFrame);
+}
+tpItems.forEach(li=>li.firstElementChild.addEventListener('click',()=>{const b=li.getBoundingClientRect(),y=scrollY+b.top+b.height/2-innerHeight/2;
+  try{if(typeof lenis!=='undefined'&&lenis){lenis.scrollTo(y,{duration:1});return}}catch(e){} scrollTo({top:y,behavior:'smooth'})}));
+addEventListener('load',tpAlign); addEventListener('resize',tpAlign); setTimeout(tpAlign,600);
+requestAnimationFrame(tpFrame);
+}
+/* ---- награды: «показать больше» и фото проекта у курсора ---- */
+{
+const aw=document.getElementById('aw'),btn=document.getElementById('awBtn'),pv=document.getElementById('awPv'),pi=pv.querySelector('img');
+btn.addEventListener('click',()=>{const o=aw.classList.toggle('open');btn.textContent=o?'свернуть':'показать больше';btn.setAttribute('aria-expanded',o)});
+aw.querySelectorAll('[data-img].aw-a').forEach(a=>{const im=new Image();im.src=a.dataset.img});
+let mx=0,my=0,px=0,py=0,on=false;
+aw.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;const a=e.target.closest('[data-img].aw-a');
+  if(a){if(!on){px=mx;py=my}on=true;if(pi.getAttribute('src')!==a.dataset.img)pi.src=a.dataset.img}else on=false;pv.classList.toggle('on',on)});
+aw.addEventListener('mouseleave',()=>{on=false;pv.classList.remove('on')});
+addEventListener('scroll',()=>{if(!on)return;const el=document.elementFromPoint(mx,my);if(!el||!el.closest('[data-img].aw-a')){on=false;pv.classList.remove('on')}},{passive:true});
+(function f(){px+=(mx-px)*.18;py+=(my-py)*.18;pv.style.left=px.toFixed(1)+'px';pv.style.top=py.toFixed(1)+'px';requestAnimationFrame(f)})();
+}
+/* ---- новости: перетаскивание ленты с инерцией (как Swiper freeMode на dontmatter), горизонтальное колесо тачпада ---- */
+{
+const vp=document.getElementById('nwVp'),t=document.getElementById('nwT');
+let x=0,v=0,drag=false,sx=0,x0=0,lx=0,lt=0,moved=0;
+const min=()=>Math.min(0,vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)*2-t.scrollWidth);
+vp.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;sx=lx=e.clientX;x0=x;v=0;lt=performance.now();vp.classList.add('drag');vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();moved=Math.max(moved,Math.abs(e.clientX-sx));
+  let nx=x0+e.clientX-sx;const m=min();if(nx>0)nx*=.35;if(nx<m)nx=m+(nx-m)*.35;x=nx;v=(e.clientX-lx)/Math.max(1,now-lt)*16;lx=e.clientX;lt=now});
+const up=()=>{if(!drag)return;drag=false;vp.classList.remove('drag')};
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+vp.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+vp.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX;v=0}},{passive:false});
+(function f(){if(!drag){x+=v;v*=.92;const m=min();if(x>0){x+=(0-x)*.15;v=0}if(x<m){x+=(m-x)*.15;v=0}if(Math.abs(v)<.05)v=0}
+  t.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;requestAnimationFrame(f)})();
+}
+/* ---- пресса о нас: стрелки сдвигают ленту на одну карточку ---- */
+{
+const t=document.getElementById('prT'),c=[...t.children],pv=document.getElementById('prPrev'),nx=document.getElementById('prNext'),n=document.getElementById('prN');
+let i=0;
+const vis=()=>Math.max(1,Math.round(t.parentElement.clientWidth/(c[0].offsetWidth+24))),mx=()=>Math.max(0,c.length-vis());
+function go(k){i=Math.max(0,Math.min(mx(),k));t.style.transform=`translate3d(${-i*(c[0].offsetWidth+24)}px,0,0)`;n.textContent=(i+1)+' / '+c.length;pv.disabled=i===0;nx.disabled=i>=mx()}
+pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));addEventListener('resize',()=>go(i));go(0);
+}
+/* ---- форма: проверка без отправки; «наверх» в футере ---- */
+{
+const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
+if(fm)fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
+  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Не получилось отправить. Попробуйте ещё раз или напишите на info@ascreen.ru.'});
+const tt=document.getElementById('toTop');
+if(tt)tt.addEventListener('click',e=>{e.preventDefault();try{if(typeof lenis!=='undefined'&&lenis){lenis.scrollTo(0,{duration:1.2});return}}catch(_){}scrollTo({top:0,behavior:'smooth'})});
+}
 /* плавный скролл как на akaru: Lenis, lerp 0.1 */
 const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1}):null;
 /* ---- курсор-плашка над крупными карточками кейсов: догоняет мышь с инерцией ---- */
@@ -1029,5 +1339,6 @@ document.getElementById('down').addEventListener('click',()=>{
 });
 }
 </script>
+<link rel="stylesheet" href="calc/calc.css"><script src="calc/calc.js"></script><script src="nav.js"></script>
 </body>
 </html>

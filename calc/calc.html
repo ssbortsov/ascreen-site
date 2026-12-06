@@ -1,0 +1,102 @@
+<!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
+<div class="calc-scrim" id="calcScrim" hidden></div>
+<aside class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calcH" aria-hidden="true" data-lenis-prevent tabindex="-1">
+  <button class="calc-x" type="button" data-calc-close aria-label="Закрыть калькулятор">×</button>
+  <h2 class="calc-h" id="calcH">калькулятор вашего наследия</h2>
+  <p class="calc-lead">Порядок цифр можно назвать сразу — по&nbsp;площади, глубине проработки и&nbsp;составу работ. Точный бюджет считается на&nbsp;проектировании.</p>
+
+  <section class="calc-step">
+    <p class="calc-k">площадь<span>шаг 1</span></p>
+    <div class="calc-area">
+      <label class="calc-in"><input id="calcArea" type="number" value="400" min="10" step="10" inputmode="numeric" aria-label="Площадь, м²"><span>м²</span></label>
+      <div class="calc-pre" role="group" aria-label="Быстрый выбор площади">
+        <button type="button" data-a="150">150</button><button type="button" data-a="400">400</button><button type="button" data-a="700">700</button><button type="button" data-a="1500">1500</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">класс объекта<span>шаг 2</span></p>
+    <div class="calc-tiers" role="radiogroup" aria-label="Класс объекта">
+      <button type="button" role="radio" data-t="0"><b>S</b><strong>до 150 м²</strong><span>входная зона, точечная инсталляция</span></button>
+      <button type="button" role="radio" data-t="1"><b>M</b><strong>150–400 м²</strong><span>корпоративный музей</span></button>
+      <button type="button" role="radio" data-t="2"><b>L</b><strong>400–1000 м²</strong><span>музей с&nbsp;изготовленными механизмами</span></button>
+      <button type="button" role="radio" data-t="3"><b>XL</b><strong>от 1000 м²</strong><span>музейный комплекс, павильон</span></button>
+    </div>
+    <p class="calc-ex" id="calcEx" aria-live="polite"></p>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">что входит<span>шаг 3</span></p>
+
+    <div class="calc-prod on" data-p="0">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>концепция</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Первый оплачиваемый этап: о&nbsp;чём пространство и&nbsp;как оно устроено — до&nbsp;сметы.</p>
+        <div class="calc-depth" role="group" aria-label="Глубина проработки"><button type="button" data-d="0" class="on">эскизная</button><button type="button" data-d="1">полная</button></div>
+        <p class="calc-dnote" id="calcDnote"></p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>содержание<i aria-hidden="true"></i></summary><p>Цели и&nbsp;аудитория, анализ фондов, главная идея и&nbsp;структура, сценарий и&nbsp;драматургия, тематико-экспозиционный план.</p></details>
+        <details class="calc-acc"><summary>архитектура и&nbsp;дизайн<i aria-hidden="true"></i></summary><p>Обмеры и&nbsp;зонирование, экспонирование и&nbsp;витрины, графика и&nbsp;интерфейсы, визуализация и&nbsp;3D, свет, фирменный стиль экспозиции.</p></details>
+        <details class="calc-acc"><summary>инсталляции и&nbsp;контент<i aria-hidden="true"></i></summary><p>Перечень и&nbsp;сценарии инсталляций, конструктив и&nbsp;оборудование, цифровой и&nbsp;нецифровой контент, промдизайн до&nbsp;прототипа.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod on" data-p="1">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>проектирование</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Стадия П и&nbsp;рабочая документация — по&nbsp;ним строят и&nbsp;закупают.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>проект мультимедиа<i aria-hidden="true"></i></summary><p>Пояснительная записка, функциональные схемы, планы оборудования, ведомости.</p></details>
+        <details class="calc-acc"><summary>задания смежникам<i aria-hidden="true"></i></summary><p>Электроснабжение, ЛВС, микроклимат, освещение, аппаратная.</p></details>
+        <details class="calc-acc"><summary>координация со&nbsp;зданием<i aria-hidden="true"></i></summary><p>Нагрузки, перегородки, полы и&nbsp;потолки, инженерные системы, серверные.</p></details>
+        <details class="calc-acc"><summary>рабочая документация<i aria-hidden="true"></i></summary><p>Чертежи нетиповых изделий для&nbsp;производства.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod on" data-p="2">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>реализация</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Изготовление, поставка, монтаж и&nbsp;пусконаладка — основная часть бюджета и&nbsp;срока.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>производство<i aria-hidden="true"></i></summary><p>Инсталляции и&nbsp;нетиповые механизмы на&nbsp;собственной базе.</p></details>
+        <details class="calc-acc"><summary>оборудование<i aria-hidden="true"></i></summary><p>Мультимедиа и&nbsp;витринные комплексы.</p></details>
+        <details class="calc-acc"><summary>контент<i aria-hidden="true"></i></summary><p>Видео, графика, приложения, озвучивание.</p></details>
+        <details class="calc-acc"><summary>монтаж и&nbsp;запуск<i aria-hidden="true"></i></summary><p>Монтаж, пусконаладка, оформление пространства, обучение персонала.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod" data-p="3">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="false"><i></i>сервис</button><span class="calc-pr">____ ₽/м² в год</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Абонентское обслуживание той&nbsp;же службой, что проектировала и&nbsp;монтировала объект.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>гарантия<i aria-hidden="true"></i></summary><p>Гарантийные обязательства и&nbsp;плановая профилактика.</p></details>
+        <details class="calc-acc"><summary>поддержка и&nbsp;ремонт<i aria-hidden="true"></i></summary><p>Техническая поддержка и&nbsp;ремонт.</p></details>
+        <details class="calc-acc"><summary>обновления<i aria-hidden="true"></i></summary><p>Программная часть и&nbsp;контент.</p></details>
+        <details class="calc-acc"><summary>модернизация<i aria-hidden="true"></i></summary><p>Замена снятого с&nbsp;производства оборудования.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="calc-total">
+    <p class="calc-k">порядок бюджета</p>
+    <p class="calc-val">от ____ до ____ ₽</p>
+    <p class="calc-hint" id="calcHint" aria-live="polite"></p>
+  </div>
+  <a class="calc-btn" href="#">заполнить бриф — восемь вопросов</a>
+
+  <section class="calc-step">
+    <p class="calc-k">если считать пока рано</p>
+    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">поговорить с&nbsp;человеком</p>
+    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div>
+  </section>
+</aside>

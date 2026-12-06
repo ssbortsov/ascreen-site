@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ascreen — кейсы по сценарию</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* сетка vol.5 (Figma): 12 колонок, промежуток 24, поля 20 → колонки 94.67; линии 20 · 376 · 613 · 969 · 1088 · 1207 */
+/* VOICE: страницы кейсов Ascreen vol.4 по редакционному сценарию: заголовок → декларация → верификация → служебная информация
+   IDEA: паспорт проекта — сначала кадр и смысл, затем как устроено, в конце сухие данные
+   PICTURE: обложка на весь экран, широкие кадры и пары фото; где фото нет — серые заглушки
+   COLOUR and TYPE: белый, #101010, серые подписи, чёрный блок заявки, красный подвал; Inter 400/500, стили Site/…
+   LAYOUT: 12 колонок, поля и промежутки 20: подписи в колонках 1–5, текст в колонках 6–11 */
+:root{--ink:#101010;--red:#FF1D2E;--mute:#8c8c8c;--g:20px;--gut:24px;--k:calc(100vw / 1440);--p3:cubic-bezier(.215,.61,.355,1);--io:cubic-bezier(.76,0,.24,1);--ct:calc(613.333 * var(--k));--cc:calc(969.333 * var(--k));--cl:calc(1088 * var(--k))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:500 14px/22px Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* шапка — как на главной */
+.hdr{position:fixed;inset:0 0 auto;height:81px;z-index:20;display:flex;align-items:center;gap:73px;padding:0 var(--g);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.hdr.plain{mix-blend-mode:normal}
+.hdr *{pointer-events:auto}
+.logo svg{display:block;width:142px;height:20px;fill:currentColor}
+.nav{display:flex;gap:31px;white-space:nowrap}
+.nav a{transition:opacity .3s}.nav a:hover{opacity:.55}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.down{margin-left:auto;margin-right:calc(203px + 34px);width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;background:none;cursor:pointer}
+.cta{position:fixed;top:14px;right:var(--g);z-index:21;height:52px;padding:0 41.5px;display:flex;align-items:center;background:#101010;color:#fff;white-space:nowrap;transition:background .3s}
+.cta:hover{background:var(--red)}
+
+/* появление текста — как на главной */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.ch{display:inline-block;transform:translateY(120%);transition:transform .6s var(--p3)}
+.on .ch{transform:none}
+.lw{display:block;overflow:hidden}
+.l{display:block;transform:translateY(100%);opacity:0;transition:transform .9s var(--p3),opacity .9s var(--p3)}
+.on .l{transform:none;opacity:1}
+[data-split]:not(.split){visibility:hidden}
+
+
+.hdr.plain{mix-blend-mode:normal}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:0 var(--g)}
+.l5{grid-column:1/span 5}.r6{grid-column:6/span 6}
+.muted{color:var(--mute)}
+.pic{position:relative;overflow:hidden;background:#deded9;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--io)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.4s var(--p3)}
+.pic.on{clip-path:inset(0)}.pic.on img{transform:scale(1)}
+.pic.ph::after{content:"фото";position:absolute;left:16px;bottom:12px;color:#8c8c8c}
+
+/* обложка и следующий кейс */
+.cover{position:relative;display:block;height:100vh;min-height:640px;color:#fff;overflow:hidden;background:#5c5c5c}
+.cover .bg{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.08);transition:transform 1.8s var(--p3)}
+.cover.ready .bg,.cover.next:hover .bg{transform:scale(1)}
+.cover.has::after{content:"";position:absolute;inset:0;background:rgba(16,16,16,.3)}
+.cover>*:not(.bg){position:absolute;z-index:1}
+.cover .back{left:var(--g);top:100px;transition:opacity .3s}.cover a.back:hover{opacity:.6}
+.cover .mid{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,90vw);text-align:center}
+.cover h1,.cover h2{margin:0;font:400 clamp(36px,4.17vw,60px)/1 Inter,sans-serif}
+.cover .desc{margin:24px auto 0;max-width:806.667px;font:400 20px/28px Inter,sans-serif;color:rgba(255,255,255,.7)}
+.cover .m{bottom:20px;max-width:calc(355 * var(--k) - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m1{left:var(--g)}.m2{left:calc(376 * var(--k))}.m3{left:var(--ct)}.m4{left:var(--cc)}.m5{left:calc(1206.667 * var(--k));white-space:nowrap}
+.cover .m5{background:none;border:0;color:#fff;cursor:pointer;padding:0;font:inherit}
+
+/* декларация */
+.decl{padding:140px var(--g)}
+.decl p{margin:0 0 24px;font:400 clamp(20px,1.67vw,24px)/1.33 Inter,sans-serif}
+.decl p:last-child{margin:0}
+.wide{display:block;width:100%;aspect-ratio:16/9;max-height:100vh}
+
+/* верификация */
+.verif{padding:140px 0}
+.verif h2{margin:0 0 56px;padding:0 var(--g);font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.vintro{padding-bottom:48px}.vintro p{margin:0;font:400 clamp(20px,1.67vw,24px)/1.33 Inter,sans-serif}
+.vrow{position:relative;padding-top:24px;padding-bottom:40px}
+.vrow h3{margin:0;font:400 clamp(20px,1.67vw,24px)/1.33 Inter,sans-serif}
+.vrow p{margin:0 0 16px;font:400 20px/28px Inter,sans-serif}.vrow p:last-child{margin:0}
+.brk{display:grid;gap:var(--gut);padding:16px var(--g) 56px}
+.brk.b1{grid-template-columns:1fr}.brk.b1 .pic{aspect-ratio:1400/680}
+.brk.b2{grid-template-columns:repeat(12,minmax(0,1fr))}.brk.b2 .pic{grid-column:span 7;aspect-ratio:auto;height:calc(540 * var(--k))}.brk.b2 .pic:first-child{grid-column:1/span 5}
+.brk.b3{grid-template-columns:repeat(12,minmax(0,1fr))}.brk.b3 .pic{aspect-ratio:auto;height:calc(560 * var(--k))}.brk.b3 .pic:nth-child(1){grid-column:1/span 3}.brk.b3 .pic:nth-child(2){grid-column:4/span 5}.brk.b3 .pic:nth-child(3){grid-column:9/span 4}
+
+/* служебная информация */
+.facts{padding:80px var(--g)}
+.facts dl{margin:0}
+.frow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut);padding:12px 0 18px}
+.frow dt{grid-column:1/span 3;color:var(--mute)}.frow dd{grid-column:4/span 3;margin:0;font:400 20px/28px Inter,sans-serif}
+.copy{margin:16px 0 0;color:var(--mute)}
+
+/* список кейсов */
+.index{padding:184px 0 140px}
+.index h1{margin:0 0 56px;padding:0 var(--g);font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em}
+.ilist{margin:0;padding:0;list-style:none;border-top:1px solid #101010;margin:0 var(--g)}
+.irow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:12px 0;border-bottom:1px solid #101010;align-items:start}
+.irow .pic{grid-column:1/span 4;aspect-ratio:493/282}
+.irow .t{grid-column:6/span 6}.irow h2{margin:6px 0 0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}.irow p{margin:12px 0 0;color:var(--mute)}
+.irow:hover h2{opacity:.6}
+.cnt{display:block;color:var(--mute)}
+
+
+.cta-block{position:relative;background:#101010;color:#fff;min-height:390px;padding:62px var(--g) 62px}
+.cta-block h2{position:absolute;left:var(--g);top:62px;width:min(592px,calc(var(--ct) - var(--g) - var(--gut)));margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.cta-side{margin-left:calc(var(--ct) - var(--g));max-width:806.667px}
+.cta-side>p{margin:0;max-width:592px;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.cta-form{margin-top:80px}
+.cta-row{display:flex}
+.cta-row input{flex:1;min-width:0;height:68px;padding:0 24px;border:1px solid rgba(255,255,255,.7);border-right:0;background:transparent;color:#fff;font:500 14px/22px Inter,sans-serif;border-radius:0;outline:none}
+.cta-row input::placeholder{color:rgba(255,255,255,.7);font-size:14px}
+.cta-row input:focus{border-color:#fff}
+.cta-row button{flex:none;width:280px;height:68px;border:1px solid #fff;background:#fff;color:#101010;font:400 20px/28px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.cta-row button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cta-ok{display:flex;align-items:center;gap:8px;margin-top:16px;color:rgba(255,255,255,.7);cursor:pointer;position:relative}
+.cta-ok input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
+.cta-ok .box{flex:none;width:20px;height:20px;border:1px solid #fff;display:grid;place-items:center}
+.cta-ok input:checked+.box::after{content:"";width:10px;height:10px;background:#fff}
+.cta-ok input:focus-visible+.box{outline:2px solid #fff;outline-offset:2px}
+.cta-msg{margin:12px 0 0;min-height:22px;color:#fff}
+.cta-contacts{position:absolute;left:var(--g);bottom:62px;display:grid;gap:4px;font:400 clamp(20px,1.67vw,24px)/1.33 Inter,sans-serif;color:rgba(255,255,255,.7)}
+.cta-contacts a{color:#fff}
+
+/* подвал */
+.ft{background:var(--red);color:#fff;padding:72px var(--g) 28px}
+.ft-top{display:grid;grid-template-columns:calc(var(--ct) - var(--g)) calc(var(--cc) - var(--ct)) 1fr;gap:0}
+.ft-brand svg{display:block;width:142px;height:20px;fill:#fff}
+.ft-brand p{margin:16px 0 0;max-width:300px;color:rgba(255,255,255,.7)}
+.ft-col{display:flex;flex-direction:column;gap:6px}
+.ft-col b{font-weight:500;color:rgba(255,255,255,.7);margin-bottom:10px}
+.ft-col a{transition:opacity .3s}.ft-col a:hover{opacity:.55}
+.ft-col span{color:rgba(255,255,255,.7)}
+.ft-bot{display:grid;grid-template-columns:calc(var(--ct) - var(--g)) minmax(0,1fr) auto;gap:0;margin-top:96px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
+.ft-bot a:hover{color:#fff}
+
+
+
+@media(max-width:900px){
+  .hdr{gap:20px}.nav,.down{display:none}.cta{padding:0 20px}
+  .l5,.r6{grid-column:1/-1}.l5{margin-bottom:16px}
+  .m2,.m3,.m5{display:none}.m4{left:auto;right:var(--g)}
+  .decl,.verif,.index{padding-top:80px;padding-bottom:80px}
+  .brk{grid-template-columns:1fr}
+  .frow dt,.frow dd{grid-column:1/-1}
+  .irow .pic,.irow .t{grid-column:1/-1}
+  .cta-block h2{position:static;width:auto;margin-bottom:20px}
+  .cta-side{margin:0}.cta-form{margin-top:40px}
+  .cta-row{flex-direction:column}.cta-row input{border-right:1px solid rgba(255,255,255,.7)}.cta-row button{width:100%}
+  .ft-top{grid-template-columns:1fr;gap:40px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.pic{clip-path:none}.pic img,.cover .bg{transform:none}}
+
+/* ═══ сетка 9 колонок (макет «сетка 9 колонок · все макеты») ═══ */
+:root{--ct:calc(652.889 * var(--k));--cc:calc(969.333 * var(--k));--cl:calc(1127.556 * var(--k));--c3:calc(336.444 * var(--k))}
+@media(min-width:901px){
+.cta-block h2{width:calc(var(--ct) - var(--g) - var(--gut))}
+.ft{padding:72px var(--g) 28px}
+.ft-logo{display:block;margin-top:96px;color:#fff}
+.ft-logo svg{display:block;width:100%;height:auto;fill:currentColor}
+}
+@media(min-width:901px){
+.g12{grid-template-columns:repeat(9,minmax(0,1fr))}
+.l5{grid-column:1/span 4}.r6{grid-column:5/span 4}
+.decl{padding:100px var(--g)}.decl .l5{grid-column:1/span 2}.decl .r6{grid-column:3/span 6}
+.verif{padding:100px 0}.facts{padding:80px var(--g)}
+.frow{grid-template-columns:repeat(4,minmax(0,1fr))}.frow dt{grid-column:1/span 2}.frow dd{grid-column:3/span 2}
+.cover .mid{width:calc(1154 * var(--k))}
+.cover h1,.cover h2{font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em}
+.cover .desc{max-width:calc(767.111 * var(--k))}
+.cover .m{max-width:calc(292.444 * var(--k))}
+.m2{left:var(--c3)}.m3{left:var(--ct)}.m4{left:var(--cl)}.m5{left:auto;right:var(--g);text-align:right}
+.brk.b2,.brk.b3{grid-template-columns:repeat(9,minmax(0,1fr))}
+.brk.b2 .pic:first-child{grid-column:1/span 4}.brk.b2 .pic:nth-child(2){grid-column:5/span 5}
+.brk.b3 .pic:nth-child(1){grid-column:1/span 2}.brk.b3 .pic:nth-child(2){grid-column:3/span 4}.brk.b3 .pic:nth-child(3){grid-column:7/span 3}
+.irow{grid-template-columns:repeat(9,minmax(0,1fr))}.irow .pic{grid-column:1/span 4}.irow .t{grid-column:5/span 5}
+}
+
+/* футер S9/Footer */
+.f9.ft{padding:40px var(--g) 20px;background:var(--red,#FF1D2E);color:#fff}
+.f9-top{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) calc(var(--cc) - var(--ct) - var(--gut)) 1fr;column-gap:var(--gut);align-items:start}
+.f9-addr{margin:0;font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
+.f9-col{display:flex;flex-direction:column;gap:4px;font:500 14px/22px Inter,sans-serif}
+.f9-con{display:flex;flex-direction:column;gap:12px;font:400 24px/32px Inter,sans-serif}
+.f9-con .f9-mail{font:400 40px/40px Inter,sans-serif}
+.f9 a{color:inherit;text-decoration:none;transition:opacity .3s}.f9 a:hover{opacity:.55}
+.f9-logo{display:block;margin-top:100px;color:#fff}.f9-logo:hover{opacity:1!important}
+.f9-logo svg{display:block;width:100%;height:auto;fill:currentColor}
+.f9-bot{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) 1fr auto;column-gap:var(--gut);margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.f9-top,.f9-bot{grid-template-columns:1fr;row-gap:24px}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <a class="logo" href="#" aria-label="Ascreen"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
+  <nav class="nav"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#" aria-current="page">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></nav>
+  <button class="down" id="down" type="button" aria-label="Вниз">↓</button>
+</header>
+<a class="cta" href="#ctaBlock" id="ctaTop">обсудить проект</a>
+
+
+<main>
+  <div id="app"></div>
+  <section class="cta-block" id="ctaBlock" aria-label="Оставить заявку">
+    <h2 data-split="ln">обсудим ваш<br>проект?</h2>
+    <div class="cta-side">
+      <p data-split="ln" style="--d:150ms">расскажите о задаче — подберём похожие проекты</p>
+      <form class="cta-form" id="ctaForm" novalidate>
+        <div class="cta-row">
+          <label class="sr" for="ctaPhone">Телефон</label>
+          <input id="ctaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (9__) ___-__-__" required>
+          <button type="submit">оставить заявку</button>
+        </div>
+        <label class="cta-ok"><input type="checkbox" id="ctaAgree" required><span class="box" aria-hidden="true"></span><span>я соглашаюсь с политикой обработки персональных данных ООО «Аскрин»</span></label>
+        <p class="cta-msg" id="ctaMsg" role="status"></p>
+      </form>
+      <div class="cta-contacts"><a href="mailto:info@ascreen.ru">info@ascreen.ru</a><span>+7 (812) 457-08-62 · СПб</span><span>+7 (495) 133-01-63 · Москва</span></div>
+    </div>
+  </section>
+
+</main>
+<footer class="ft f9">
+  <div class="f9-top">
+    <p class="f9-addr">Санкт-Петербург,<br>Торфяная дорога, 7Ф, офис 1114</p>
+    <div class="f9-col"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#">проекты</a><a href="#">компания</a></div>
+    <div class="f9-col"><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></div>
+    <div class="f9-con"><a href="tel:+78124570862">+7 (812) 457-08-62 (СПб)</a><a href="tel:+74951330163">+7 (495) 133-01-63 (МСК)</a><a class="f9-mail" href="mailto:info@ascreen.ru">info@ascreen.ru</a></div>
+  </div>
+  <a class="f9-logo" href="#top" aria-label="Ascreen — наверх"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
+  <div class="f9-bot"><a href="https://ascreen.ru">политика конфиденциальности</a><a href="#">cookies</a><span>ООО «Аскрин» © 2001–2026</span><a href="#top" id="toTop">наверх ↑</a></div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const NB=' ', WS=/[ \t\r\n\f\v]+/g;
+const typo=t=>{for(let i=0;i<2;i++)t=t.replace(/(^|[  («„">])([а-яёА-ЯЁa-zA-Z]{1,2}|\d+)[ ]+/g,(m,a,w)=>a+w+NB);return t.replace(/[ ]+([—–])/g,NB+'$1')};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function splitCh(el){
+  if(!el.dataset.src)el.dataset.src=typo(el.innerHTML.replace(WS,' ').trim());
+  el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+  let i=0;
+  el.innerHTML=el.dataset.src.split(/<br\s*\/?>/i).map(part=>part.trim().split(/ +/).map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="transition-delay:calc(var(--d,0ms) + ${(i++)*30}ms)">${esc(c)}</span>`).join('')}</span>`).join(' ')).join('<br>');
+  el.classList.add('split');
+}
+function splitLn(el){
+  if(!el.dataset.src){const d=document.createElement('div');d.innerHTML=el.innerHTML.replace(/<br\s*\/?>/gi,'   ');el.dataset.src=typo(d.textContent.replace(WS,' ').trim())}
+  const was=el.classList.contains('on');
+  el.innerHTML=el.dataset.src.split(' ').map(w=>w===' '?'<br>':`<span class="m">${esc(w)}</span>`).join(' ');
+  const lines=[];let top=null;
+  el.querySelectorAll('.m').forEach(m=>{const t=m.offsetTop;if(top===null||t>top+2){lines.push([]);top=t}lines[lines.length-1].push(m.textContent)});
+  el.innerHTML=lines.map((l,i)=>`<span class="lw"><span class="l" style="transition-delay:calc(var(--d,0ms) + ${i*80}ms)">${esc(l.join(' '))}</span></span>`).join('');
+  el.classList.add('split'); if(was)el.classList.add('on');
+}
+
+/* колонки сетки vol.6: 9 колонок, промежуток 24, поля 20 — линии: кол. 5 (--ct), кол. 7 (--cc), кол. 8 (--cl) */
+function measureCols(){
+  const rs=document.documentElement.style;
+  if(innerWidth>900){const W=document.documentElement.clientWidth,G=20,U=24,cw=(W-2*G-8*U)/9,col=i=>G+i*(cw+U);
+    rs.setProperty('--ct',col(4)+'px');rs.setProperty('--cc',col(6)+'px');rs.setProperty('--cl',col(7)+'px');rs.setProperty('--c3',col(2)+'px');rs.setProperty('--colw',cw+'px')}
+  else ['--ct','--cc','--cl','--c3','--colw'].forEach(v=>rs.removeProperty(v));
+}
+measureCols();
+
+
+/* 11 кейсов из сценария «Страницы кейсов» */
+const D=[{"slug": "lukoil", "title": "большая история нефти", "desc": "корпоративный музей ЛУКОЙЛ", "decl": ["Чтобы рассказать о компании, мы начали с истории российской нефти. С людей, чьи идеи меняли жизнь: братьев Нобель, Владимира Шухова, первопроходцев Западной Сибири.", "Мы построили для этой истории сцену. Архитектура, подлинные предметы и мультимедиа ведут посетителя от первых способов использования нефти к современным технологиям и взгляду в будущее."], "intro": [], "blocks": [{"h": "история задает маршрут", "p": ["На входе посетителя встречает проекция на барельеф: она помогает оставить повседневные дела за порогом и войти в повествование. Дальше история развивается на двух сторонах пространства: на светлой стене рассказываем о людях, на темной показываем технические процессы.", "Две ротонды превращают ключевые события в повороты маршрута. Первая посвящена керосину, который дал людям свет. Вторая бензину, который привел в движение моторы."]}, {"h": "рождение компании становится переходом", "p": ["Между прошлым и современностью расположена комната с проекцией на стены и пол. Иммерсивное шоу рассказывает о появлении ЛУКОЙЛа и переносит посетителя в следующий раздел: к сегодняшнему бизнесу и его будущему."]}, {"h": "у истории есть водительское место", "p": ["Подлинный Ford T мы превратили в аттракцион. Посетитель садится в автомобиль, а проекционная панорама вокруг отправляет его в путешествие по разным локациям."]}, {"h": "масштаб становится ощутимым", "p": ["В современной части экспозиции экран изгибается в двух плоскостях и переходит в пол. Изображение окружает посетителя, создавая ощущение присутствия на нефтяной платформе в Северном море. Здесь можно сделать фотографию, став частью сцены."]}, {"h": "компания складывается в целое", "p": ["От геологоразведки до сбыта, все бизнес-направления представлены в едином визуальном языке. Завершают маршрут социальные проекты, связывающие деятельность компании с жизнью людей."]}], "facts": [["креативный директор", "Евгений Чуруксаев"]], "img": ["img/lukoil.jpg"], "i": 0}, {"slug": "gps", "title": "у каждого свой Петербург", "desc": "«Культурный код Петербурга» — пополняемая экспозиция в Газпром школе", "decl": ["Что значит быть петербуржцем? У города много устойчивых образов: Северная Венеция, окно в Европу, культурная столица. Но у каждого жителя есть и свой Петербург: дом бабушки, тренер, скамейка в парке, любимая книга. В Газпром школе, где дети сотрудников компании проводят полный день, мы создали экспозицию, которую ученики достраивают сами. Кураторы собрали узнаваемый город в шести ракурсах, а школьники добавляют в него места, людей и истории, важные лично для них. Экспозиция не застывает после открытия: она растет вместе со школьниками."], "intro": [], "blocks": [{"h": "шесть ракурсов на один город", "p": ["Искусство, архитектура, литература, люди, места и вода стали шестью зонами экспозиции. Маршрут замкнут в круг, и войти в город можно с любой точки."]}, {"h": "арка задает маршрут", "p": ["Путешествие по Петербургу — это череда арок: Главный штаб, мосты над каналами, проходы во дворы-колодцы. Два арочных модуля делят пространство на зоны и выстраивают перспективы, как на пересечении городских улиц."]}, {"h": "инсталляция как чистый холст", "p": ["Ученики пишут рецензии на спектакли, добавляют здания, литературные адреса, места и людей. Каждый проект записывается на карточку: ее кладут на сенсорный стол, и рядом с макетом известного здания открывается рассказ о доме, который важен ребенку. К выпуску ученик может отфильтровать экспозицию по своим работам и увидеть свой Петербург целиком."]}, {"h": "школа обновляет экспозицию сама", "p": ["Для проектной работы мы разработали систему управления контентом Учитель создает задания, назначает учеников, принимает работы или возвращает их на доработку. Через эту систему новые проекты попадают на экраны."]}, {"h": "закулисье города", "p": ["Макеты музея, Александринского театра и филармонии открывают то, что обычно скрыто от зрителя: реставрационный цех, пошив костюмов, репетицию квартета. Эти сюжеты мы сняли сами в формате VR 180°."]}, {"h": "город, который можно потрогать", "p": ["В каждой зоне есть физический предмет, с которого начинается мультимедиа: плитки с картами театров, макеты зданий, библиотечные ящики с петербургскими словами, радиоприемники со звуками города, фигурки городских типажей, модели кораблей. Касание таблички наводнения запускает проекцию: вода поднимается по колонне до отмеченного уровня."]}], "facts": [["клиент", "Газпром школа, Санкт-Петербург"], ["пространство", "экспозиция и площадка проектной деятельности"], ["адрес", "Васильевский остров"], ["год открытия", "2025"], ["креативный директор", "Евгений Чуруксаев"], ["ведущий архитектор", "Иван Животенко"], ["научный куратор", "Андрей Шейкин"], ["состав работ", "концепция и кураторская разработка, архитектурное решение, дизайн, контент и VR-съемки 180°, мультимедийные инсталляции, программное обеспечение для проектной деятельности"], ["технологии", "светодиодный экран, сенсорные столы с метками, считыватели карточек, проекционные инсталляции, VR-контент 180°, звуковые инсталляции"]], "img": ["img/gps0.jpg", "img/gps1.jpg", "img/gps2.jpg", "img/gps3.jpg", "img/gps4.jpg"], "i": 1}, {"slug": "hayoda", "title": "земля после нас остается", "desc": "«Я пуна хаёда» — выставка о природе Ямала", "decl": ["Увидеть Ямал во всем его разнообразии: с меняющимися сезонами, необычными обитателями и жизнью, скрытой от глаз. Для правительства ЯНАО мы создали выставку, которая раскрывает экологическую повестку через знакомство с природой региона.", "В основе проекта образ сферы: маленького мира, внутри которого все связано. Посетитель входит в него, исследует и обнаруживает себя частью экосистемы. Так программы заботы о природе обретают понятный смысл: сохранять то, что ты научился видеть."], "intro": [], "blocks": [{"h": "мир, в который можно войти", "p": ["Биосфера, литосфера, гидросфера и атмосфера стали отдельными пространствами. Снаружи тонированная пробка и шпон напоминают земные слои, белые детали снег. Внутри раскрывается жизнь Ямала в разных природных зонах и сезонах."]}, {"h": "наука становится историей", "p": ["Вместе с биологами и институтом РАН мы собрали факты об обитателях региона и их необычных свойствах. Среди героев микроорганизмы, способные расщеплять нефть и выживать в вечной мерзлоте."]}, {"h": "акварель оживает", "p": ["Около 2000 элементов нарисованы акварелью и собраны в ручную анимацию для панорамных проекций. Рыба на рисунке вдруг двигает хвостом, и посетитель уже следит за ее жизнью."]}, {"h": "невидимое можно найти", "p": ["Микроорганизмы, нанесенные ультрафиолетовой краской, проявляются в свете фонариков. Дети ищут их внутри сфер и открывают скрытый слой природы."]}, {"h": "заботу о среде можно увидеть", "p": ["В колбах загрязненная вода проходит очистку, в прозрачных кубах рассеивается дым. Экологические процессы становятся наглядным опытом, который связывает программы региона с повседневной жизнью.", "Модульная архитектура позволяет перевозить выставку и знакомить с ней жителей разных городов Ямала."]}], "facts": [["креативный директор", "Анастасия Надеждина"]], "img": ["img/hayoda.jpg"], "i": 2}, {"slug": "arktorium", "title": "«Аркториум»: Арктика в повседневной жизни", "desc": "концепция общественных пространств и детского центра для ЯНАО", "decl": ["Мы разработали концепцию «Аркториума», где можно работать, заниматься спортом, встречаться, смотреть кино и исследовать регион.", "Все объединяет образ льда: его структура, прозрачность, способность преломлять свет. Через архитектуру и материалы он раскрывает характер места. Для детей этот мир становится средой открытий, где можно исследовать, играть и пробовать разные роли."], "intro": [], "blocks": [{"h": "больше возможностей внутри заданной формы", "p": ["В концепции мы организовали пять уровней на месте двух этажей и балконов, сохранив внешнюю архитектуру и маршруты движения. Новые функции встроены в уже спроектированный комплекс."]}, {"h": "лед задает язык пространства", "p": ["Стекло с пленками и градиентами, металл и световые эффекты раскрывают разные грани льда. Преломление света подсказало насыщенные цветовые акценты. На верхних уровнях тема вечной мерзлоты выражена через натуральные материалы и кристаллические формы."]}, {"h": "открытия начинаются с тела", "p": ["Для малышей предусмотрены зоны исследования звуков, фактур и движения. Прыгать, лежать, лазить и висеть можно в специально продуманной безопасной среде.", "Дети постарше становятся первооткрывателями: знакомятся с историей освоения региона, торгуют, зарабатывают игровую валюту и проходят командные задания. Огромные надувные объекты под потолком превращают пространство в игровой мир, где ребенок сам выбирает, как действовать."]}], "facts": [["креативный директор", "Анастасия Надеждина"]], "img": [], "i": 3}, {"slug": "epribor", "title": "музей, открывающий мир навигационного приборостроения", "desc": "информационно-выставочный центр ПАО «Электроприбор»", "decl": ["С 1954 года тамбовский «Электроприбор» развивает технологии навигационного приборостроения для авиации. За точностью приборов стоят знания и труд нескольких поколений специалистов. Музей раскрывает эту инженерную культуру, знакомит с современным заводом и помогает будущим специалистам увидеть своё место в профессии."], "intro": ["К 70-летию предприятия преобразовали заводской музей в информационно-выставочный центр. История, действующие технологии и знакомство с профессией образуют общий маршрут для заказчиков, сотрудников, школьников и студентов."], "blocks": [{"h": "история", "p": ["Подлинные экспонаты и виртуальный помощник в образе сотрудника завода знакомят с развитием предприятия."]}, {"h": "технологии", "p": ["Интерактивные инсталляции и физические манипуляторы на основе реальной продукции помогают разобраться в работе навигационных систем."]}, {"h": "обмен знаниями", "p": ["Лекторий с панорамным кинотеатром служит площадкой для фильмов, лекций, презентаций и деловых встреч."]}], "facts": [["клиент", "ПАО «Электроприбор», Тамбов"], ["пространство", "информационно-выставочный центр"], ["адрес", "Тамбов, Моршанское шоссе, 36"], ["год открытия", "2024"], ["креативный директор", "Анастасия Надеждина"], ["состав работ", "концепция и сценарий, дизайн, мультимедийный контент, интерактивные инсталляции, панорамный кинотеатр, проектная документация, системная интеграция, монтаж, пусконаладка и сервисное сопровождение"]], "img": ["img/epribor0.jpg", "img/epribor1.jpg"], "i": 4}, {"slug": "yanao-stand", "title": "Ямал за порогом чУма", "desc": "концепции стенда ЯНАО для Российского туристического форума «Путешествуй!»", "decl": ["Департамент экономического развития ЯНАО приезжает на ВДНХ с конкретной задачей: показать туристические маршруты, курорты и инвестиционные проекты региона. От нас ждали формы для этого рассказа.", "Чум — это образ дома, уклада и мира коренных народов Ямала. Через него посетитель входит в современный регион: от древних легенд до новых горнолыжных курортов."], "intro": [], "blocks": [{"h": "две концепции вместо типового стенда", "p": ["Мы предложили две концепции для площадки около 4 × 4 м, с жесткими ограничениями по высоте и уличной эксплуатацией в любую погоду."]}, {"h": "кибертуризм Севера", "p": ["Черный куб оплетен проводами и гибким неоном — образом потока данных. Вход повторяет упрощенный силуэт чума и работает как портал: из московского парка посетитель попадает в цифровой Ямал. Поверх проводов проступают традиционные орнаменты."]}, {"h": "холод снаружи, тепло внутри", "p": ["Снаружи стенд передает зимний Ямал: холодную, грубую форму. Внутри посетителя встречают теплый свет и орнаменты, вышитые на стенах нитями."]}, {"h": "орнамент превращается в маршрут", "p": ["Датчики движения замечают приближение посетителя, и орнаменты складываются в туристические объекты и маршруты. Информация проявляется сквозь запотевшее стекло или в калейдоскопе узоров."]}, {"h": "легенда открывает рассказ", "p": ["Маршрут начинается с мифологии народов Севера. Легенда о сихиртя, загадочном народе, который первым жил на Ямале и ушел под землю, становится вступлением к рассказу о современных туристических проектах."]}, {"h": "чум из двух плоскостей", "p": ["Во второй концепции чум разобран на две независимые плоскости. С определенной точки они собираются в скульптуру, символ дома. По замыслу вечером внутри загорается очаг, и стенд становится площадкой для занятий по традиционным практикам."]}, {"h": "слой для детей", "p": ["На экономические форумы приходят семьями, поэтому в каждую концепцию мы добавили детские инсталляции: раскраски, в которых дети населяют природу Ямала придуманными существами."]}], "facts": [["клиент", "Департамент экономического развития Ямало-Ненецкого автономного округа"], ["событие", "Российский туристический форум «Путешествуй!», ВДНХ, Москва"], ["пространство", "уличный выставочный стенд, около 4 × 4 м"], ["стадия", "концепция"], ["креативный директор", "Анастасия Надеждина"], ["состав работ", "две концепции стенда, сценарий мультимедиа, программа мероприятий, детские инсталляции"], ["технологии", "датчики движения, интерактивная графика, гибкий неон, архитектурная подсветка"]], "img": [], "i": 5}, {"slug": "mir-skazki", "title": "дом между двумя мирами", "desc": "«Мир сказки» — мультимедийная выставка произведений из собрания Третьяковской галереи", "decl": ["Сказки мы слышим с детства, перед сном, и из них во многом складывается наш национальный код. Для нового арт-центра в Новом Уренгое департамент культуры ЯНАО и Третьяковская галерея задумали выставку о сказочном цикле Виктора Васнецова и других художников. Правила галереи не позволяют оживлять героев картин даже в цифровом формате. Поэтому мы рассказали не о чуде анимации, а о том, как сказка живет в культуре: от записей Афанасьева до полотен Васнецова и Врубеля. Выставка построена как театральное действие, где посетитель проходит путь от пролога до эпилога."], "intro": [], "blocks": [{"h": "изба на границе миров", "p": ["Центр выставки — сказочный дом, сотканный из нитей. Он стоит между светлым миром и миром нечисти, между явью и сном. Изба читается по-разному: как избушка Бабы-яги на краю леса, как дом, где рассказывают сказки, и как дом, где помещаются герои любого фольклора."]}, {"h": "одно пространство вместо набора экранов", "p": ["Привычный формат такой выставки — модульные стенды с экранами. Мы предложили тотальную инсталляцию: свет, звук и изображение работают в зале как единое целое, а изба стоит в мистическом лесу из белых и черных трав, золотых, черных и белых цветов."]}, {"h": "путь как театральное действие", "p": ["Посещение начинается с песни в духе русской баллады. Маршрут ведет через светлый мир к Снегурочке, где живое переходит в неживое, затем в мир нечисти и к сюжетам змееборчества. Финал снова в избе, рядом с волшебными помощниками, которые сопровождали посетителя весь путь."]}, {"h": "Иван связывает сюжеты", "p": ["Работы из собрания галереи, от «Сивки-Бурки» до Георгия Победоносца, объединены ивановскими сюжетами. Около десяти художников, от Васнецова и Врубеля до кубистов, рассказывают одну большую сказку."]}, {"h": "картина остается картиной", "p": ["Мы не меняем изображения: произведения показаны так, как их написал художник. Рядом раскрываются история создания, эскизы и архивные материалы, взгляд мастера на тему и судьба персонажей."]}, {"h": "звук старинных инструментов", "p": ["Для аудиослоя мы записали старинные славянские музыкальные инструменты. Музыка связывает видео со звучанием той жизни, которую писали художники."]}, {"h": "квест для младших", "p": ["Детский слой проходит через всю выставку: ответы на вопросы квеста спрятаны в мультимедиа, в информационных системах и в декоре. Справочные системы построены на игровой механике и читаются как комикс."]}], "facts": [["клиент", "департамент культуры Ямало-Ненецкого автономного округа"], ["партнер", "Государственная Третьяковская галерея"], ["пространство", "зал временных выставок, арт-центр «Газ», Новый Уренгой"], ["креативный директор", "Анастасия Надеждина"], ["состав работ", "концепция, сценарий выставки, тотальная инсталляция, мультимедийный контент, аудио с записью народных инструментов, информационно-справочные системы, детский квест"]], "img": [], "i": 6}, {"slug": "akron", "title": "путь мяча", "desc": "мобильный поп-ап стор для ФК «Акрон»", "decl": ["«Акрон» из Тольятти — молодой частный клуб, который строит свою идентичность вместе с городом: граффити-зоны, мерч, движение городской молодежи. На волне побед и ребрендинга мы не стали ждать запроса и сами предложили клубу новый формат встречи с болельщиками — мобильный поп-ап стор. В России такой формат почти не освоен. Наш стенд-конструктор можно развернуть в торговом центре, в холле арены, в детском лагере или на городском празднике — там, где молодежь бывает вместе с родителями."], "intro": [], "blocks": [{"h": "от первого паса до гола", "p": ["Маршрут построен как розыгрыш на поле. Он начинается с игроков, которые передают друг другу мяч, проходит через историю побед клуба и заканчивается у большого надувного мяча — зоны продажи мерча. Выход — через ворота: от первого паса до гола."]}, {"h": "динамика в каждой линии", "p": ["Весь дизайн закручен, как поток воздуха за мячом после удара. Входы и витрины стилизованы под ворота. Узнаваемые элементы футбола переведены на яркий, динамичный визуальный язык в рамках айдентики клуба."]}, {"h": "табло вместо стены", "p": ["История клуба идет по LED-экранам через весь стенд. Результаты матчей и фанатские кричалки бегут по крупной светодиодной ленте, как по стадионному табло. В дни игр экраны транслируют матчи."]}, {"h": "больше, чем магазин", "p": ["Мы предложили программу событий, которая работает на продажи: трансляции матчей и детская зона. Дальше формат можно развивать — добавить игровую зону или летние кэмпы для детей."]}, {"h": "конструктор вместо стенда", "p": ["Сборно-разборная модульная конструкция делится на блоки и подстраивается под любую площадку. Мяч и другие крупные элементы надувные: в собранном виде стенд компактен, приезжает одной фурой и быстро монтируется. Уличная версия работает от отдельного генератора."]}], "facts": [["клиент", "ФК «Акрон», Тольятти"], ["формат", "мобильный поп-ап стор"], ["пространство", "без привязки к площадке — ТЦ, холлы арен, детские лагеря, городские мероприятия"], ["год", "2024"], ["стадия", "концепция"], ["креативный директор", "Анастасия Надеждина"], ["состав работ", "концепция, дизайн стенда в айдентике клуба, маршрут посетителя, программа мероприятий"], ["технологии", "LED-экраны, светодиодная лента-табло, надувные модульные конструкции"]], "img": [], "i": 7}, {"slug": "olymp", "title": "от Олимпии до Сочи", "desc": "концепция Музея Олимпийского Комитета России", "decl": ["Россия участвовала в Олимпийском движении в составе трех государств: Российской империи, Советского Союза и современной России. Русские дворяне и меценаты поддержали Пьера де Кубертена, когда он возрождал Игры, а спортивное соперничество с участием нашей страны во многом сформировало облик олимпийского спорта. Для Олимпийского комитета России мы разработали концепцию музея, который рассказывает эту историю целиком: от атлетов Древней Греции до российских чемпионов. Музей обращен и к тем, кто помнит Москву-80 и Сочи-2014, и к детям, для которых эти Игры уже история."], "intro": [], "blocks": [{"h": "огонь в начале пути", "p": ["Первый зал, «Триумфальный», построен вокруг огня — символа, который зажигает азарт состязания в спортсменах и болельщиках. В его центре по замыслу — копии всех олимпийских медалей и факелов за всю историю Игр."]}, {"h": "арка от героев к героям", "p": ["Маршрут начинается в Древней Греции, проходит через возрождение Игр и участие России на разных этапах и завершается залом великих российских спортсменов. Мы показываем их почти как античных героев: история, начатая атлетами Олимпии, замыкается нашими чемпионами."]}, {"h": "две Олимпиады — два времени", "p": ["Отдельные залы посвящены Играм, которые прошли в нашей стране: летней Олимпиаде в Москве и зимней в Сочи. Каждый зал воспроизводит формы и стилистику своей эпохи, чтобы посетитель, не заставший эти Игры, почувствовал их время. Архитектура других залов переигрывает греческие формы."]}, {"h": "история самого комитета", "p": ["Отдельный раздел рассказывает об Олимпийском комитете и его руководителях."]}, {"h": "подлинные реликвии", "p": ["Тематико-экспозиционный план мы разрабатывали вместе с Музеем спорта. Музей подбирал экспонаты из своей коллекции и договаривался с владельцами реликвий, готовыми передать на хранение олимпийские медали и другие редкие предметы."]}], "facts": [["клиент", "Олимпийский комитет России"], ["партнер", "Музей спорта"], ["стадия", "концепция"], ["креативный директор", "Карен Тарзян"], ["состав работ", "концепция, тематико-экспозиционный план совместно с Музеем спорта, архитектурные и мультимедийные решения, фильм о концепции"]], "img": [], "i": 8}, {"slug": "lokomotiv", "title": "история, мимо которой не пройти", "desc": "выставка к 90-летию ФК «Локомотив»", "decl": ["«Локомотив» — один из старейших футбольных клубов России и часть городской культуры Москвы. К юбилею клуба мы вместе с его маркетинговой и дизайн-службой обновили выставочное пространство. Там, где была проходная зона появилась экспозиция об истории клуба и его людях, открытая каждому, кто пришел на матч."], "intro": [], "blocks": [{"h": "проходная зона стала экспозицией", "p": ["Мы обновили витрины, переосмыслили зоны и интерьер. Пространство, через которое зрители раньше просто проходили, стало полноценной выставкой для широкой публики."]}, {"h": "фото с трофеями", "p": ["Главные кубки клуба выставлены в фотозонах. Система экспонирования устроена так, чтобы с трофеем было удобно сфотографироваться и сохранить снимок на память."]}, {"h": "витрины со сменным содержанием", "p": ["Вертикальные витрины — это рамы со сменной натяжной инфографикой. Содержание можно менять, не меняя оборудование."]}, {"h": "клуб на карте мирового футбола", "p": ["Отдельная инсталляция показывает, в каких частях света «Локомотив» играл выездные матчи и как устроены его трансферы: из каких стран игроки приезжали в клуб и куда уезжали."]}, {"h": "болельщики, форма, стадион", "p": ["Небольшая инсталляция рассказывает об истории боления, которая развивалась вместе с клубом. Другие темы — эволюция формы, самые известные игроки и история стадиона."]}, {"h": "в одной команде с клубом", "p": ["Концепцию мы разрабатывали вместе с маркетинговой и дизайн-службой «Локомотива». Клуб четко понимал задачу, и это позволило сделать проект, который устраивает обе стороны, без лишних затрат."]}], "facts": [["клиент", "ФК «Локомотив», Москва"], ["пространство", "выставочная зона стадиона, менее 100 м²"], ["креативный директор", "Карен Тарзян"], ["состав работ", "концепция выставки, реновация витринного оборудования, обновление интерьера, фотозоны с кубками, система сменной инфографики, инсталляции о выездах и трансферах и о болельщиках"]], "img": [], "i": 9}, {"slug": "spbgu-zal", "title": "актовый зал для научного диалога и университетской жизни", "desc": "институт наук о Земле СПбГУ", "decl": ["Институт наук о Земле СПбГУ объединяет академические традиции и исследования в геологии, географии и экологии. Здесь изучают недра, климат и окружающую среду, готовят будущих специалистов. Актовый зал — место, где научное знание становится предметом открытого обсуждения, а студенты и преподаватели собираются на важные события университета."], "intro": ["Преобразовали актовый зал в единую мультимедийную среду для лекций, конференций, концертов и торжественных церемоний. Оборудование работает как общий комплекс и поддерживает разные сценарии мероприятий."], "blocks": [{"h": "визуальный центр", "p": ["Светодиодный экран 5,7 × 3,3 м для презентаций и видеоконтента."]}, {"h": "гибридные встречи", "p": ["Видеосвязь и трансляция с трёх камер соединяют зал с удалёнными участниками."]}, {"h": "дискуссии", "p": ["Конференц-система президиума обеспечивает проведение официальных встреч."]}, {"h": "управление", "p": ["Планшет или панель оператора объединяют работу оборудования и постановочного света."]}], "facts": [["клиент", "СПбГУ, Институт наук о Земле"], ["пространство", "актовый зал"], ["адрес", "Санкт-Петербург, 10-я линия В. О., 33–35"], ["сроки", "сентябрь 2025 — январь 2026"], ["руководитель проекта", "Сергей Ширшов"], ["состав работ", "проектирование, поставка и монтаж мультимедийного комплекса, пусконаладка, обучение персонала"], ["системы", "LED-экран, звукоусиление, видеосвязь, конференц-система, постановочный свет, управление"]], "img": ["img/spbgu.jpg"], "i": 10}, {"slug": "fakel", "title": "музей ВК «Факел Ямал»", "desc": "музей и фан-зона самого северного клуба Суперлиги", "decl": ["Пространство для волейбольного клуба «Факел Ямал» совмещает музей, фан-зону и место встречи болельщиков, молодых спортсменов и профессионального сообщества.", "Маршрут ведет от истории клуба к игре: посетитель сначала узнает, как корпоративная команда стала клубом с международными титулами, затем сам выходит на площадку."], "intro": [], "blocks": [{"h": "история в таймлайне", "p": ["Интерактивный таймлайн собирает этапы, составы и достижения клуба, а также его направления: молодежную команду, пляжный и снежный волейбол. Таймлайн работает как динамический терминал с проекцией."]}, {"h": "игровая зона", "p": ["На симуляторе можно отработать точность удара нападающего и сыграть матч против цифрового соперника."]}, {"h": "фан-зона", "p": ["В финале маршрута посетители фотографируются со звездными игроками и примеряют форму клуба в дополненной реальности."]}], "facts": [["клиент", "ВК «Факел Ямал»"], ["пространство", "музей и фан-зона"], ["адрес", "Новый Уренгой"], ["год", "2025"], ["креативный директор", "Анастасия Надеждина"], ["состав работ", "концепция, эскизный проект, рабочая документация, контент и приложения, инсталляции, оформление пространства"], ["технологии", "интерактивный терминал с проекцией, интерактивные симуляторы, AR"]], "img": ["img/fakel.jpg"], "i": 11}, {"slug": "vef-25", "title": "магаданская область на ВЭФ 2025", "desc": "павильон региона на Восточном экономическом форуме", "decl": ["Павильон представляет Магаданскую область целиком: историческое наследие, промышленность, природу, инвестиционный и туристический потенциал.", "Пространство устроено как прогулка по залам, где регион рассказывает о себе через впечатления, факты и перспективы развития."], "intro": [], "blocks": [{"h": "промышленность", "p": ["Первая зона посвящена основе экономики региона — золотодобыче и переработке. Свет и звук воссоздают атмосферу шахты и передают масштаб отрасли."]}, {"h": "иммерсивный коридор", "p": ["Переход от промышленности к природе. Здесь показаны горные породы, самородки и изделия декоративно-прикладного искусства, которые связывают экономику с культурным кодом Колымы."]}, {"h": "природа и наследие", "p": ["Мультимедийная зона переносит посетителя в разные ландшафты и сезоны — от заснеженной тундры до весенних разливов рек.", "Отдельный блок рассказывает о сказках народов Севера и истории мыса Нюкля, одного из символов территории."]}], "facts": [["клиент", "Правительство Магаданской области"], ["пространство", "выставочный павильон"], ["событие", "ВЭФ 2025, Владивосток"], ["год", "2025"], ["креативный директор", "Анастасия Надеждина"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное сопровождение"]], "img": ["img/vef-25.jpg"], "i": 12}, {"slug": "spbgu", "title": "конференц-зал СПбГУ", "desc": "многофункциональный зал международного уровня на Смольном", "decl": ["Университету нужен был зал, который принимает международные конференции с переводом на несколько языков, ведет трансляции, совещания и видеосвязь и при этом служит сценой для торжественных мероприятий.", "Все форматы работают в одном помещении и управляются одним оператором с планшета."], "intro": [], "blocks": [{"h": "изображение и звук", "p": ["Основа изображения — экран обратной проекции 6 × 3,4 м с лазерным проектором, для зрителей добавлены ЖК-панели. Концертная акустика с сабвуферами дает ровное звучание и хорошую разборчивость речи."]}, {"h": "конференция и перевод", "p": ["Президиум и выступающие работают с дискуссионными пультами. Отдельный контур отвечает за синхронный перевод: четыре пульта переводчиков и инфракрасная раздача языков более чем на 100 приемников."]}, {"h": "трансляция и видеосвязь", "p": ["Три управляемые камеры и видеомикшер ведут режиссуру и запись. Видеоконференцсвязь с многоточечным режимом соединяет зал с удаленными участниками."]}, {"h": "сценический свет", "p": ["В 2022 году зал дополнили постановочным освещением: 22 прибора на софитах и боковых выносах. Свет управляется по DMX и синхронизируется с музыкой через Ableton Live, при этом прежняя логика управления сохранилась."]}], "facts": [["клиент", "СПбГУ"], ["пространство", "конференц-зал"], ["адрес", "Санкт-Петербург, Смольный"], ["год", "2022"], ["сценарии", "конференция с переводом, трансляция, видеоконференция, торжественное мероприятие"], ["системы", "экран обратной проекции 6 × 3,4 м, лазерный проектор, ЖК-панели 55″ и 75″, 6 акустических колонн и 4 сабвуфера, конференц-система, 3 PTZ-камеры, ВКС, 22 прибора света"]], "img": ["img/spbgu.jpg"], "i": 13}, {"slug": "sibur", "title": "визит-зоны СИБУРа", "desc": "экспозиция и инструмент профориентации в Томске, Перми и Нижневартовске", "decl": ["Визит-зоны рассказывают о развитии газопереработки и нефтехимии и о роли СИБУРа в становлении городов Западной Сибири. Это площадка открытого диалога с жителями, студентами и профессиональным сообществом.", "Визит-зона входит в программу промышленного туризма и служит точкой входа в экскурсии по предприятиям."], "intro": [], "blocks": [{"h": "цифровая машина времени", "p": ["Интерактивный экран-музей подает материал в формате сторис. Посетитель проходит путь отрасли от первых газоперерабатывающих заводов до современных технологий."]}, {"h": "летопись из архивов", "p": ["Сотни фотографий и видео из корпоративных и личных архивов сотрудников складываются в цифровую летопись компании: история отрасли в регионах, люди у ее истоков, технологии, которые делают производство экологичнее."]}, {"h": "открытая структура", "p": ["Пространство регулярно пополняется новыми материалами и сценариями взаимодействия."]}], "facts": [["клиент", "ПАО «СИБУР Холдинг»"], ["пространство", "визит-центр"], ["адрес", "Томск, Пермь, Нижневартовск"], ["куратор проекта", "Анна Кан"], ["состав работ", "контент и приложения, проектная документация, инсталляции, сервисное сопровождение"], ["технологии", "интерактивный экран-музей"]], "img": ["img/sibur.jpg"], "i": 14}, {"slug": "fizika", "title": "инсталляция «Физика финала»", "desc": "световая инсталляция для фестивалей «Ночь света» и Digital Rain", "decl": ["Работа о состоянии незавершенности: список задач, который висит в голове, как набор открытых вкладок.", "Инсталляция переводит это напряжение в физический опыт. Зритель проходит сквозь конструкцию, и поток незавершенных дел получает в пространстве финальную точку."], "intro": [], "blocks": [{"h": "свет как граница", "p": ["В момент прохождения свет становится границей между накопленным и отпущенным."]}, {"h": "личный выбор", "p": ["Проект не навязывает продуктивность и не дает готовых ответов. Это приглашение остановиться и отпустить то, что потеряло значение."]}], "facts": [["формат", "световая инсталляция"], ["событие", "фестивали «Ночь света» и Digital Rain"], ["команда", "Ярослав Звягинцев, Виталий Сафронов, Александр Харченко, Дарья Махрова"]], "img": ["img/fizika.jpg"], "i": 15}, {"slug": "water-academy", "title": "водная академия", "desc": "аудиовизуальное оснащение нового здания отраслевого вуза", "decl": ["Водная академия — единственный в России профильный вуз, который готовит управленцев для отрасли водоснабжения и водоотведения.", "Мы спроектировали и оснастили аудиовизуальными комплексами более 40 помещений нового здания академии."], "intro": [], "blocks": [{"h": "от ситуационного центра до кабинета ректора", "p": ["В проект вошли ситуационный центр, конференц-зал, учебные и лекционные аудитории, лаборатории, компьютерный класс, помещения и кабинеты кафедр, кабинет ректора."]}], "facts": [["клиент", "ГУП «Водоканал Санкт-Петербурга»"], ["пространство", "образовательное пространство"], ["адрес", "Санкт-Петербург"], ["руководитель проекта", "Михаил Суханов"], ["состав работ", "мультимедийная интеграция"], ["объем", "более 40 помещений"]], "img": ["img/water-academy.jpg"], "i": 16}, {"slug": "gps-integration", "title": "мультимедиа для «Газпром школы Санкт-Петербург»", "desc": "мультимедийная интеграция в школе полного дня", "decl": ["«Газпром школа Санкт-Петербург» работает по модели школы полного дня: уроки идут в первой половине дня, после обеда ученики занимаются по индивидуальным траекториям.", "Подход школы отражен и в интерьерах: дизайн пространства сочетается с современными мультимедийными технологиями."], "intro": [], "blocks": [{"h": "оборудование под учебный процесс", "p": ["Вместе с генеральным подрядчиком ООО «МГРТ» мы подобрали, поставили, смонтировали и настроили мультимедийное оборудование школы."]}], "facts": [["клиент", "ООО «МГРТ», генеральный подрядчик"], ["пространство", "образовательные пространства"], ["адрес", "Санкт-Петербург"], ["руководитель проекта", "Михаил Суханов"], ["состав работ", "подбор, поставка, монтаж и наладка мультимедийного оборудования"]], "img": ["img/gps-integration.jpg"], "i": 17}, {"slug": "vef-24", "title": "магаданская область на ВЭФ 2024", "desc": "стенд региона на Восточном экономическом форуме", "decl": ["Дизайн павильона показывает туристический потенциал Магадана. Пространство разделено на тематические зоны: природа, народные промыслы и туризм."], "intro": [], "blocks": [{"h": "ботанический сад региона", "p": ["Художественные решения превращают павильон в подобие ботанического сада, который демонстрирует богатство региона."]}, {"h": "заповедная зона", "p": ["В зоне с воссозданными ландшафтами мягкие природные формы соседствуют с мультимедийными стелами, которые рассказывают о регионе."]}], "facts": [["клиент", "Правительство Магаданской области"], ["пространство", "выставочный стенд"], ["событие", "ВЭФ 2024, Владивосток"], ["год", "2024"], ["куратор", "Анастасия Надеждина"], ["состав работ", "концепция, эскизный проект, рабочая документация, контент, реализация стенда"]], "img": ["img/vef-24.jpg"], "i": 18}, {"slug": "boldino", "title": "музей-заповедник «Болдино»", "desc": "реэкспозиция литературно-мемориального музея А. С. Пушкина", "decl": ["Объекты музея-заповедника в Большом Болдине открылись после реставрации и реэкспозиции.", "Главная цель реставрации — воссоздать элементы пушкинской эпохи и исправить исторические неточности, оставшиеся от прежних реставраций."], "intro": [], "blocks": [{"h": "интерактивная часть экспозиции", "p": ["Современные технологии дополняют мемориальные пространства и помогают рассказать о Пушкине новым посетителям.", "Советник Президента РФ Елена Ямпольская отметила, что интерактивные решения говорят о любви к Пушкину."]}], "facts": [["клиент", "Государственный литературно-мемориальный и природный музей-заповедник А. С. Пушкина «Болдино»"], ["пространство", "музей-заповедник"], ["адрес", "Большое Болдино, Нижегородская область"], ["состав работ", "концепция, графический дизайн, контент и приложения, проектная документация, реализация, сервисное обслуживание"]], "img": ["img/boldino.jpg"], "i": 19}, {"slug": "vystavka-rossiya", "title": "выставка «Россия»", "desc": "стенд Магаданской области к 70-летию региона", "decl": ["В 2023 году Магаданской области исполнилось 70 лет. Стенд рассказывает об истории региона и его социальном развитии: образовании, медицине, спорте."], "intro": [], "blocks": [{"h": "город будущего", "p": ["Павильон устроен как конструктор и представляет область как город будущего. Посетители погружаются в тему промышленного освоения недр и водных ресурсов."]}, {"h": "археология и природа", "p": ["На выставке показаны раскопки древнего города Гижигинск и природные заповедники региона."]}, {"h": "интерактив", "p": ["Регион можно исследовать в интерактивных играх и с помощью дополненной реальности."]}], "facts": [["клиент", "Правительство Магаданской области"], ["пространство", "выставочный стенд"], ["событие", "выставка «Россия», Москва"], ["год", "2023"], ["сроки", "16 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, проектная документация, реализация, сервисное обслуживание"], ["технологии", "интерактивные игры, AR"]], "img": ["img/vystavka-rossiya.jpg"], "i": 20}, {"slug": "schneider-electric", "title": "шоурум для Schneider Electric", "desc": "представительское пространство российского офиса компании", "decl": ["Шоурум в Санкт-Петербурге рассказывает об истории и продукции Schneider Electric и объединяет презентационное, лекционное и выставочное пространства."], "intro": [], "blocks": [{"h": "экспозиция", "p": ["Главная зона показывает глобальную и российскую историю компании, направления ее деятельности, продукты для устойчивого развития и решения, которые, по замыслу компании, изменят мир."]}, {"h": "конференц-зона", "p": ["Для очных и онлайн-мероприятий — образовательных программ, мастер-классов, лекций — создана отдельная конференц-зона."]}, {"h": "управление с планшета", "p": ["Лаконичный дизайн разработан по брендбуку Schneider Electric. Всеми системами пространства управляют централизованно с планшета."]}], "facts": [["клиент", "Schneider Electric"], ["пространство", "шоурум"], ["адрес", "Санкт-Петербург"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/schneider-electric.jpg"], "i": 21}, {"slug": "bks", "title": "переговорные для БКС Глобал Маркетс", "desc": "переговорные комнаты московского офиса", "decl": ["В переговорных появилось все необходимое для быстрого обмена информацией и проведения встреч."], "intro": [], "blocks": [{"h": "оснащение", "p": ["ЖК-панели, конференц-телефоны и системы видеоконференцсвязи, акустика, автоматическое управление освещением, централизованная система управления мультимедийным комплексом и система бронирования."]}, {"h": "одно приложение", "p": ["Всем оборудованием управляют с iPad через простое приложение, которое не требует специальных знаний."]}], "facts": [["клиент", "ООО «Компания БКС»"], ["пространство", "переговорные"], ["адрес", "Москва"], ["состав работ", "проектная документация, системная интеграция, медиаинсталляции, контент и приложения"]], "img": ["img/bks.jpg"], "i": 22}, {"slug": "tgk-1", "title": "входная зона центрального офиса ТГК-1", "desc": "интерактивная видеостена для гостей офиса", "decl": ["Для входной зоны офиса мы создали интерактивную видеостену с многопользовательским приложением. Она решает имиджевую и презентационную задачи."], "intro": [], "blocks": [{"h": "два режима", "p": ["В режиме приложения стена рассказывает гостям об истории и деятельности компании, одновременно с ней работают до четырех человек. В режиме видеоэкрана на ней проводят быстрые презентации."]}, {"h": "направленная акустика", "p": ["Видеостена стоит в центре работающего офиса, поэтому важно было избежать эффекта включенного телевизора. Звук слышен только в ограниченной зоне перед экраном и пропадает за ее пределами."]}], "facts": [["клиент", "ПАО «ТГК-1»"], ["пространство", "входная зона"], ["адрес", "Санкт-Петербург"], ["состав работ", "проектная документация, системная интеграция, медиаинсталляции, контент и приложения"], ["технологии", "интерактивная видеостена, приложение на 4 пользователей, направленная акустика"]], "img": ["img/tgk-1.jpg"], "i": 23}, {"slug": "diksi", "title": "зона ресепшен в офисе ГК «Дикси»", "desc": "стеклянная интерактивная стена во входной зоне", "decl": ["Во входной зоне главного офиса ГК «Дикси» мы спроектировали и установили стеклянную интерактивную стену с тач-интерфейсом.", "Прозрачная конструкция сохраняет естественный свет: стена отделяет входную зону от офиса, но не разрывает пространство визуально."], "intro": [], "blocks": [{"h": "изображение без теней", "p": ["Три проектора Epson с ультракороткофокусными объективами собирают единую картинку площадью почти 18 м². Обратная проекция на белую матовую пленку не зависит от освещения, а люди у стены не отбрасывают тень на изображение."]}], "facts": [["клиент", "ГК «Дикси»"], ["пространство", "зона ресепшен"], ["сроки", "12 недель"], ["состав работ", "проектная документация, системная интеграция, медиаинсталляции, контент и приложения"], ["технологии", "3 проектора Epson, обратная проекция, тач-интерфейс, изображение около 18 м²"]], "img": ["img/diksi.jpg"], "i": 24}, {"slug": "jetbrains", "title": "офис JetBrains", "desc": "мультимедийные залы петербургского офиса", "decl": ["В петербургском офисе JetBrains мы оснастили мультимедийными системами три конференц-зала, столовую и кинозал. Их используют для презентаций, конференций, обучения, деловых встреч и показа видео."], "intro": [], "blocks": [{"h": "единое управление", "p": ["Разные технические системы объединены в одно целое: оператор с одного пульта управляет светом, звуком и видеоконференцсвязью."]}, {"h": "проект на годы", "p": ["Это один из самых трудоемких наших проектов по объему работ и сложности решений. Мы продолжаем обновлять оборудование и добавлять залам новые возможности."]}], "facts": [["клиент", "JetBrains"], ["пространство", "конференц-залы, столовая, кинозал"], ["адрес", "Санкт-Петербург"], ["сроки", "113 недель"], ["состав работ", "проектная документация, системная интеграция"]], "img": ["img/jetbrains.jpg"], "i": 25}, {"slug": "teatr-chelyabinsk", "title": "музей Челябинского театра оперы и балета", "desc": "интерактивный музей театра им. М. И. Глинки", "decl": ["Театр хотел получить интерактивное пространство, одинаково интересное взрослым и детям."], "intro": [], "blocks": [{"h": "театральная зрелищность", "p": ["Яркая экспозиция совмещает традиционные выставочные элементы с театральной зрелищностью и динамичными мультимедийными инсталляциями."]}], "facts": [["клиент", "Челябинский государственный академический театр оперы и балета им. М. И. Глинки"], ["пространство", "музей"], ["адрес", "Челябинск"], ["сроки", "77 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/teatr-chelyabinsk.jpg"], "i": 26}, {"slug": "staraya-ladoga", "title": "экспозиция музея-заповедника «Старая Ладога»", "desc": "экспозиция в Стрелочной башне", "decl": ["Экспозиция в Стрелочной башне рассказывает, как заселялась территория Южного Приладожья."], "intro": [], "blocks": [{"h": "новые площади", "p": ["Реставрация объектов историко-культурного наследия позволила музею значительно расширить экспозиционные площади."]}, {"h": "мультимедиа в башне", "p": ["Мультимедийные инсталляции дали посетителям больше способов получить информацию. Музей стал точкой притяжения и для местных жителей, и для туристов: в сезон Старую Ладогу посещают более 120 тысяч человек."]}], "facts": [["клиент", "Музей-заповедник «Старая Ладога»"], ["пространство", "экспозиция в Стрелочной башне"], ["адрес", "Старая Ладога"], ["сроки", "74 недели"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/staraya-ladoga.jpg"], "i": 27}, {"slug": "muzej-hleba", "title": "музей Хлеба", "desc": "историко-бытовой музей Санкт-Петербурга", "decl": ["Музей Хлеба — один из самых посещаемых историко-бытовых музеев Санкт-Петербурга."], "intro": [], "blocks": [{"h": "от поля до булочной", "p": ["Экспозиция охватывает период от освоения сельскохозяйственных культур до наших дней. Основное внимание уделено производству, продаже и потреблению хлеба в городе."]}], "facts": [["клиент", "Объединение «Ленхлебпром»"], ["пространство", "историко-бытовой музей"], ["адрес", "Санкт-Петербург"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/muzej-hleba.jpg"], "i": 28}, {"slug": "nazarbaev", "title": "мультимедийная экспозиция в «Назарбаев центр»", "desc": "временная выставка о глобальной безопасности", "decl": ["Экспозиция рассказывает о подходе Республики Казахстан и ее Первого Президента к вопросам всеобщей безопасности, основанном на отказе от ядерного оружия и ядерных испытаний."], "intro": [], "blocks": [{"h": "фонды Библиотеки Елбасы", "p": ["Впервые здесь собран весь комплекс материалов из фондов библиотеки: архивные документы, музейные экспонаты и книги, а также результаты научно-исследовательской и собирательской работы ее сотрудников."]}], "facts": [["клиент", "Назарбаев Центр"], ["пространство", "временная выставка"], ["адрес", "Астана"], ["сроки", "107 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/nazarbaev.jpg"], "i": 29}, {"slug": "odk-klimov", "title": "музей авиадвигателей «ОДК-Климов»", "desc": "корпоративный музей о конструкторской мысли", "decl": ["Музей задуман как интерактивное пространство, в котором посетитель совершает путешествие во времени."], "intro": [], "blocks": [{"h": "история двигателестроения", "p": ["Маршрут знакомит с историей конструкторской мысли и развитием отечественного и мирового авиадвигателестроения."]}], "facts": [["клиент", "АО «ОДК-Климов»"], ["пространство", "корпоративный музей"], ["адрес", "Санкт-Петербург"], ["сроки", "56 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/odk-klimov.jpg"], "i": 30}, {"slug": "transgaz-tomsk", "title": "корпоративный музей ООО «Газпром трансгаз Томск»", "desc": "музей истории и достижений предприятия", "decl": ["Музей сочетает бережную подачу экспонатов из истории предприятия с наглядной визуализацией современных технологий транспортировки газа."], "intro": [], "blocks": [{"h": "музей для работы", "p": ["Пространство рассчитано не только на экскурсии, но и на образовательную и проектную работу."]}, {"h": "единый стиль", "p": ["Все экспозиционные решения выполнены в одном стиле, технологические элементы усиливают впечатление. Для региона это уникальный формат музея."]}], "facts": [["клиент", "ООО «Газпром трансгаз Томск»"], ["пространство", "корпоративный музей"], ["адрес", "Томск"], ["сроки", "163 недели"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/transgaz-tomsk.jpg"], "i": 31}, {"slug": "ink", "title": "корпоративный музей Иркутской нефтяной компании", "desc": "музей о ценностях, людях и природе Восточной Сибири", "decl": ["Главная идея музея — рассказать не о технологиях добычи нефти, а о корпоративных ценностях, социальных проектах и людях компании."], "intro": [], "blocks": [{"h": "другой корпоративный музей", "p": ["Экспозиция показывает красоту природы Восточной Сибири и особенности местных месторождений. Такой подход отличает музей от других отраслевых музеев и раскрывает миссию компании."]}], "facts": [["клиент", "ООО «ИНК»"], ["пространство", "корпоративный музей"], ["адрес", "Иркутск"], ["сроки", "120 недель"], ["состав работ", "концепция, графический дизайн, дизайн-проект, проектная документация, системная интеграция"]], "img": ["img/ink.jpg"], "i": 32}, {"slug": "muzej-vody", "title": "музей воды", "desc": "экспозиция «Вселенная воды» в подземном резервуаре XIX века", "decl": ["Экспозиция «Вселенная воды» рассказывает о свойствах воды в природе, ее роли в культуре и жизни человека и о современных подходах к ее сохранению."], "intro": [], "blocks": [{"h": "в бывшем резервуаре", "p": ["Экспозиция площадью 1500 м² размещена на территории бывшего подземного резервуара, построенного в XIX веке."]}], "facts": [["клиент", "ГУП «Водоканал Санкт-Петербурга»"], ["пространство", "корпоративный музей, 1500 м²"], ["адрес", "Санкт-Петербург"], ["сроки", "45 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/muzej-vody.jpg"], "i": 33}, {"slug": "dom-aviatorov", "title": "дом авиаторов", "desc": "музей авиации Балтийского флота и Ленинградского фронта", "decl": ["«Дом авиаторов» — центральный музей истории авиационных соединений Краснознаменного Балтийского флота и ВВС Ленинградского фронта, участвовавших в битве за Ленинград в 1941–1944 годах.", "Мы разработали концепцию, спроектировали и реализовали музей."], "intro": [], "blocks": [], "facts": [["клиент", "ГБУК ЛО «ММК „Дорога жизни“»"], ["пространство", "музей"], ["адрес", "Ленинградская область"], ["год", "2023"], ["сроки", "55 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/dom-aviatorov.jpg"], "i": 34}, {"slug": "istoriya-deneg", "title": "экспозиция «История денег»", "desc": "мультимедиа для Музея денег АО «Гознак»", "decl": ["Для экспозиции мы создали мультимедийные инсталляции разного масштаба и аудиовизуальное наполнение."], "intro": [], "blocks": [{"h": "контент", "p": ["Анимация для видеомэппинга, интерактивные игры-викторины и более 60 видеороликов об истории и технологиях изготовления денежных знаков в России."]}], "facts": [["клиент", "АО «Гознак»"], ["пространство", "корпоративный музей"], ["адрес", "Санкт-Петербург"], ["год", "2016"], ["сроки", "107 недель"], ["состав работ", "концепция, графический дизайн, контент и приложения, медиаинсталляции, дизайн-проект, проектная документация, системная интеграция, оформление пространства, сервисное обслуживание"]], "img": ["img/istoriya-deneg.jpg"], "i": 35}];
+const app=document.getElementById('app');
+const pic=(src,cls='',alt='')=>src?`<div class="pic rv ${cls}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></div>`:`<div class="pic rv ph ${cls}" role="img" aria-label="Место для фото"></div>`;
+/* короткие подписи для обложки: аббревиатуры и сокращения, полное написание — в служебной информации */
+const SHORT={
+ "Государственный литературно-мемориальный и природный музей-заповедник А. С. Пушкина «Болдино»":"музей-заповедник «Болдино»",
+ "Челябинский государственный академический театр оперы и балета им. М. И. Глинки":"театр оперы и балета им. Глинки",
+ "Музей-заповедник «Старая Ладога»":"«Старая Ладога»",
+ "экспозиция в Стрелочной башне":"Стрелочная башня",
+ "ГУП «Водоканал Санкт-Петербурга»":"Водоканал СПб",
+ "ООО «МГРТ», генеральный подрядчик":"ООО «МГРТ»",
+ "Правительство Магаданской области":"Правительство Магадан. обл.",
+ "Большое Болдино, Нижегородская область":"Большое Болдино",
+ "ООО «Газпром трансгаз Томск»":"Газпром трансгаз Томск",
+ "корпоративный музей, 1500 м²":"музей, 1500 м²",
+ "ГБУК ЛО «ММК „Дорога жизни“»":"ММК «Дорога жизни»",
+ "выставка «Россия», Москва":"выставка «Россия»",
+ "конференц-залы, столовая, кинозал":"залы и кинозал",
+
+ 'Газпром школа, Санкт-Петербург':'Газпром школа, СПб',
+ 'экспозиция и площадка проектной деятельности':'экспозиция и проектная площадка',
+ 'Департамент экономического развития Ямало-Ненецкого автономного округа':'ДЭР ЯНАО',
+ 'уличный выставочный стенд, около 4 × 4 м':'уличный стенд 4 × 4 м',
+ 'Российский туристический форум «Путешествуй!», ВДНХ, Москва':'форум «Путешествуй!», ВДНХ',
+ 'департамент культуры Ямало-Ненецкого автономного округа':'департамент культуры ЯНАО',
+ 'зал временных выставок, арт-центр «Газ», Новый Уренгой':'арт-центр «Газ», Новый Уренгой',
+ 'без привязки к площадке — ТЦ, холлы арен, детские лагеря, городские мероприятия':'мобильный формат',
+ 'выставочная зона стадиона, менее 100 м²':'выставочная зона стадиона',
+ 'информационно-выставочный центр':'ИВЦ',
+ 'Тамбов, Моршанское шоссе, 36':'Тамбов, Моршанское ш., 36',
+ 'Санкт-Петербург, 10-я линия В. О., 33–35':'СПб, 10-я линия В. О., 33–35',
+ 'сентябрь 2025 — январь 2026':'2025–2026'
+};
+function cover(c,{next=false,meta=[]}={}){
+  const img=c.img[0];
+  const tag=next?'a':'section', attrs=next?`href="#${c.slug}" aria-label="Следующий кейс: ${esc(c.title)}"`:'';
+  const H=next?'h2':'h1';
+  return `<${tag} class="cover ${img?'has':''} ${next?'next':''}" data-dark ${attrs}>
+    <div class="bg" ${img?`style="background-image:url(${img})"`:''}></div>
+    ${next?'<span class="back">следующий кейс</span>':'<a class="back" href="#">← все проекты</a>'}
+    <div class="mid"><${H} data-split="ch">${esc(c.title)}</${H}><p class="desc">${esc(typo(c.desc))}</p></div>
+    ${meta.map((m,i)=>`<span class="m m${i+1}" title="${esc(m.full)}">${esc(m.short)}</span>`).join('')}
+    ${next?'<span class="m m5">смотреть кейс →</span>':'<button class="m m5" type="button" data-down>листайте ↓</button>'}
+  </${tag}>`;
+}
+function page(c){
+  const F=Object.fromEntries(c.facts), i=D.indexOf(c), nx=D[(i+1)%D.length];
+  const meta=[F['клиент'],F['пространство']||F['формат'],F['адрес']||F['событие'],F['год открытия']||F['год']||F['сроки']||F['стадия']].filter(Boolean).slice(0,4).map(v=>({full:v,short:SHORT[v]||v}));
+  const imgs=c.img.slice(1);let ii=0;const ni=()=>imgs[ii++];const w1=ni(),w2=ni();
+  /* перебивки из фото после каждой строки; количество фото чередуется 2 → 3 → 1 */
+  const CNT=[2,3,1];let bn=0;
+  const brk=(k,n)=>{if(k===n-1)return '';const q=CNT[bn++%CNT.length];return `<div class="brk b${q}">${Array.from({length:q},()=>pic(ni())).join('')}</div>`;};
+  const rows=c.blocks.map((b,k)=>`<div class="g12 vrow"><h3 class="l5">${esc(typo(b.h))}</h3><div class="r6">${b.p.map(p=>`<p>${esc(typo(p))}</p>`).join('')}</div></div>`+
+    brk(k,c.blocks.length)).join('');
+  return cover(c,{meta})+
+  `<section class="g12 decl" id="decl"><span class="l5 muted">о проекте</span><div class="r6">${c.decl.map(p=>`<p>${esc(typo(p))}</p>`).join('')}</div></section>
+  ${pic(w1,'wide')}
+  ${c.blocks.length||c.intro.length?`<section class="verif" aria-labelledby="vh"><h2 id="vh">как это устроено</h2>
+    ${c.intro.length?`<div class="g12 vintro"><div class="r6">${c.intro.map(p=>`<p>${esc(typo(p))}</p>`).join('')}</div></div>`:''}
+    ${rows}</section>`:''}
+  ${pic(w2,'wide')}
+  <section class="g12 facts" aria-label="Служебная информация"><span class="l5 muted">о проекте</span>
+    <div class="r6"><dl>${c.facts.map(([k,v])=>`<div class="frow"><dt>${esc(k)}</dt><dd>${esc(typo(v))}</dd></div>`).join('')}</dl><p class="copy">© Ascreen</p></div></section>`+
+  cover(nx,{next:true});
+}
+function index(){
+  return `<section class="index"><h1 data-split="ch">кейсы</h1><ul class="ilist">${D.map((c,i)=>`<li><a class="irow" href="#${c.slug}">${pic(c.img[0])}<div class="t"><span class="cnt">${String(i+1).padStart(2,'0')} / ${D.length}</span><h2>${esc(typo(c.title))}</h2><p>${esc(typo(c.desc))}</p></div></a></li>`).join('')}</ul></section>`;
+}
+
+/* навигация по хешу: #slug — кейс, пусто — список */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+let lenis=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function scrollToY(y,instant){if(lenis)lenis.scrollTo(y,{duration:instant?0:1.2,immediate:!!instant});else scrollTo({top:y,behavior:instant||reduce?'auto':'smooth'})}
+function route(){
+  const c=D.find(x=>x.slug===location.hash.slice(1));
+  app.innerHTML=c?page(c):index();
+  document.title=c?`Ascreen — ${c.title}`:'Ascreen — кейсы';
+  scrollToY(0,true);
+  app.querySelectorAll('.rv').forEach(p=>io.observe(p));
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+    app.querySelectorAll('[data-split=ch]').forEach(splitCh);
+    requestAnimationFrame(()=>{const h=app.querySelector('.cover:not(.next) [data-split],.index [data-split]');h&&h.classList.add('on');app.querySelector('.cover')?.classList.add('ready')});
+    const nh=app.querySelector('.cover.next [data-split]');if(nh){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){nh.classList.add('on');o.disconnect()}},{threshold:.3});o.observe(nh)}
+  });
+  const dn=app.querySelector('[data-down]');dn&&dn.addEventListener('click',()=>scrollToY(document.getElementById('decl').offsetTop));
+  onScroll();
+}
+addEventListener('hashchange',route);
+
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const hdr=document.getElementById('hdr');
+function onScroll(){hdr.classList.toggle('plain',[...document.querySelectorAll('[data-dark],#ctaBlock,.ft')].some(d=>{const r=d.getBoundingClientRect();return r.top<81&&r.bottom>0}))}
+if(lenis)lenis.on('scroll',onScroll); else addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',measureCols);
+document.getElementById('down').addEventListener('click',()=>{const d=document.getElementById('decl');scrollToY(d?d.offsetTop:innerHeight)});
+document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault();scrollToY(document.getElementById('ctaBlock').offsetTop)});
+document.getElementById('toTop').addEventListener('click',e=>{e.preventDefault();scrollToY(0)});
+route();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{const cb=document.getElementById('ctaBlock');cb.querySelectorAll('[data-split=ln]').forEach(splitLn);
+  const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){cb.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));o.disconnect()}},{threshold:.25});o.observe(cb)});
+
+/* форма — маска телефона, демо-подтверждение */
+const f=document.getElementById('ctaForm'),ph=document.getElementById('ctaPhone'),ag=document.getElementById('ctaAgree'),msg=document.getElementById('ctaMsg');
+ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
+  const p=d.slice(1);let o='+7';if(p.length)o+=' ('+p.slice(0,3);if(p.length>=3)o+=')';if(p.length>3)o+=' '+p.slice(3,6);if(p.length>6)o+='-'+p.slice(6,8);if(p.length>8)o+='-'+p.slice(8,10);ph.value=o});
+f.addEventListener('submit',e=>{e.preventDefault();
+  if(ph.value.replace(/\D/g,'').length!==11){msg.textContent='введите номер телефона полностью';ph.focus();return}
+  if(!ag.checked){msg.textContent='нужно согласие на обработку персональных данных';return}
+  msg.textContent='спасибо! это демо-страница: заявка никуда не отправлена'});
+
+}
+</script>
+<style>
+/* калькулятор — выезжающая панель справа, стили сайта: Inter, #101010, серые подписи, красный бренд */
+.calc-scrim{position:fixed;inset:0;z-index:60;background:rgba(16,16,16,.5);opacity:0;transition:opacity .5s var(--p3,ease)}
+.calc-scrim.on{opacity:1}
+.calc{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(50vw,100%);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#101010;padding:20px 20px 56px;transform:translateX(101%);visibility:hidden;transition:transform .7s var(--io,cubic-bezier(.76,0,.24,1)),visibility 0s .7s;font:500 14px/22px Inter,system-ui,sans-serif;outline:none}
+.calc.on{transform:none;visibility:visible;transition:transform .7s var(--io,cubic-bezier(.76,0,.24,1))}
+.calc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.calc-x{position:absolute;top:20px;right:20px;width:52px;height:52px;display:grid;place-items:center;border:1px solid #101010!important;font:400 24px/1 Inter,sans-serif!important;transition:background .3s,color .3s}
+.calc-x:hover{background:#101010!important;color:#fff!important}
+.calc-h{margin:56px 0 0;max-width:calc((100% - 72px) / 4 * 3 + 48px);font:400 40px/40px Inter,sans-serif}
+.calc-lead{margin:24px 0 0;max-width:calc((100% - 72px) / 4 * 3 + 48px);font:400 20px/28px Inter,sans-serif;color:#8c8c8c}
+.calc-step{margin-top:40px;padding-top:12px;border-top:1px solid #eaeaea}
+.calc-k{margin:0 0 20px;color:#8c8c8c}
+.calc-k span{margin-left:12px;color:#c4c4c4}
+
+.calc-area{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.calc-in{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #101010}
+.calc-in input{width:160px;border:0;padding:0 0 4px;background:none;color:#101010;font:400 40px/40px Inter,sans-serif;outline:none;-moz-appearance:textfield}
+.calc-in input::-webkit-inner-spin-button,.calc-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.calc-in span{font:400 20px/28px Inter,sans-serif;color:#8c8c8c}
+.calc-pre,.calc-depth{display:flex;gap:8px;margin-left:auto}
+.calc-pre button,.calc-depth button{height:40px;padding:0 16px!important;border:1px solid #d0d0d0!important;transition:border-color .3s,background .3s,color .3s}
+.calc-pre button:hover,.calc-depth button:hover{border-color:#101010!important}
+.calc-pre button.on,.calc-depth button.on{background:#101010!important;border-color:#101010!important;color:#fff!important}
+.calc-depth{margin:20px 0 0}
+
+.calc-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.calc-tiers button{border:1px solid #eaeaea!important;background:#fff!important;text-align:left;padding:16px!important;display:flex;flex-direction:column;gap:4px;min-height:148px;transition:background .3s,color .3s}
+.calc-tiers b{font:400 40px/40px Inter,sans-serif;margin-bottom:12px}
+.calc-tiers span{color:#8c8c8c;transition:color .3s}
+.calc-tiers button:hover{background:#f4f4f2!important}
+.calc-tiers button[aria-checked="true"]{background:#101010!important;color:#fff!important}
+.calc-tiers button[aria-checked="true"] span{color:rgba(255,255,255,.7)}
+.calc-ex{margin:16px 0 0;min-height:44px;color:#8c8c8c}
+.calc-ex b{font-weight:500;color:#101010}
+
+.calc-prod{border-bottom:1px solid #eaeaea}
+.calc-prod:last-child{border-bottom:0}
+.calc-ph{display:flex;align-items:center;gap:20px;padding:16px 0}
+.calc-chk{flex:1;display:flex!important;align-items:center;gap:16px;text-align:left;font:400 20px/28px Inter,sans-serif!important}
+.calc-chk i{flex:none;width:20px;height:20px;border:1px solid #101010;display:grid;place-items:center}
+.calc-prod.on .calc-chk i::after{content:"";width:10px;height:10px;background:#101010}
+.calc-pr{white-space:nowrap;color:#8c8c8c}
+.calc-prod.on .calc-pr{color:#101010}
+.calc-more{height:32px;padding:0 12px!important;border:1px solid #d0d0d0!important;transition:border-color .3s}
+.calc-more:hover,.calc-more[aria-expanded="true"]{border-color:#101010!important}
+.calc-body{display:none;padding:0 0 24px 36px}
+.calc-prod.open .calc-body{display:block}
+.calc-desc{margin:0;max-width:none;font:500 14px/22px Inter,sans-serif}
+.calc-dnote{margin:12px 0 0;color:#8c8c8c}
+.calc-sub{margin-top:24px;padding-left:16px;border-left:1px solid #101010}
+.calc-sub h3{margin:0 0 4px;font:500 14px/22px Inter,sans-serif}
+.calc-sub p{margin:0 0 8px;color:#8c8c8c}
+.calc-sub ul{margin:0;padding:0;list-style:none}
+.calc-sub li{position:relative;padding-left:16px}
+.calc-sub li::before{content:"—";position:absolute;left:0;color:#8c8c8c}
+
+.calc-total{margin-top:40px;padding:24px;background:#101010;color:#fff}
+.calc-total .calc-k{color:rgba(255,255,255,.7);margin-bottom:12px}
+.calc-val{margin:0;font:400 40px/40px Inter,sans-serif}
+.calc-hint{margin:12px 0 0;color:rgba(255,255,255,.7)}
+.calc-btn{display:flex;align-items:center;justify-content:center;height:68px;background:var(--red,#FF1D2E);color:#fff;font:400 20px/28px Inter,sans-serif;transition:background .3s}
+.calc-btn:hover{background:#101010}
+
+.calc-pres{display:flex;gap:20px;align-items:center;padding:20px;border:1px solid #eaeaea;transition:border-color .3s}
+.calc-pres:hover{border-color:#101010}
+.calc-pi{flex:none;width:40px;height:52px;border:1px solid #101010;display:grid;place-items:center;font-size:16px}
+.calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
+.calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
+.calc-person{display:flex;gap:20px;align-items:center}
+.calc-av{flex:none;width:80px;height:80px;background:#deded9}
+.calc-person span span{display:block;color:#8c8c8c}
+.calc-open{overflow:hidden}
+@media (max-width:900px){.calc{padding:24px 20px 40px;width:100%}.calc-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-pre{margin-left:0}}
+/* состав раздела — аккордеоны */
+.calc-accs{margin-top:20px;border-top:1px solid #eaeaea}
+.calc-acc{border-bottom:1px solid #eaeaea}
+.calc-acc summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 0;cursor:pointer;list-style:none;font:500 14px/22px Inter,sans-serif;color:#101010}
+.calc-acc summary::-webkit-details-marker{display:none}
+.calc-acc summary i{flex:none;position:relative;width:12px;height:12px}
+.calc-acc summary i::before,.calc-acc summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .3s}
+.calc-acc summary i::after{transform:rotate(90deg)}
+.calc-acc[open] summary i::after{transform:rotate(0)}
+.calc-acc summary:hover{opacity:.6}
+.calc-acc p{margin:0;padding:0 36px 16px 0;color:#8c8c8c}
+
+/* попап по сетке: окно с колонки 6 (линия --ct) до правого края, шапка сайта остаётся видна поверх */
+.calc{left:calc(var(--ct,50vw) - var(--gut,24px))!important;right:0!important;width:auto!important;padding:140px var(--g,20px) 56px var(--gut,24px)!important}
+.calc-scrim{background:rgba(16,16,16,.6)!important}
+.calc-x{display:none!important}
+.calc-h{margin-top:0!important}
+html.calc-open .hdr{z-index:1002!important;mix-blend-mode:normal!important;color:#fff!important}
+html.calc-open .hdr .hlink.hcalc,html.calc-open .hdr .burger{color:#101010!important}
+html.calc-open .cta{z-index:1003!important}
+html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
+/* две гарнитурные ступени: 40/40 и 14/22 */
+.calc-lead,.calc-chk,.calc-btn,.calc-pres b,.calc-person b,.calc-in span{font:500 14px/22px Inter,sans-serif!important}
+.calc-in input{font:400 40px/40px Inter,sans-serif!important}
+.calc-chk i{width:16px!important;height:16px!important}
+.calc-prod.on .calc-chk i::after{width:8px!important;height:8px!important}
+.calc-chk{gap:12px!important}
+.calc-body{padding-left:28px!important}
+@media(max-width:900px){.calc{left:0!important;padding:96px 20px 40px!important}}
+</style>
+<!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
+<div class="calc-scrim" id="calcScrim" hidden></div>
+<aside class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calcH" aria-hidden="true" data-lenis-prevent tabindex="-1">
+  <button class="calc-x" type="button" data-calc-close aria-label="Закрыть калькулятор">×</button>
+  <h2 class="calc-h" id="calcH">калькулятор вашего наследия</h2>
+  <p class="calc-lead">Порядок цифр можно назвать сразу — по&nbsp;площади, глубине проработки и&nbsp;составу работ. Точный бюджет считается на&nbsp;проектировании.</p>
+
+  <section class="calc-step">
+    <p class="calc-k">площадь<span>шаг 1</span></p>
+    <div class="calc-area">
+      <label class="calc-in"><input id="calcArea" type="number" value="400" min="10" step="10" inputmode="numeric" aria-label="Площадь, м²"><span>м²</span></label>
+      <div class="calc-pre" role="group" aria-label="Быстрый выбор площади">
+        <button type="button" data-a="150">150</button><button type="button" data-a="400">400</button><button type="button" data-a="700">700</button><button type="button" data-a="1500">1500</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">класс объекта<span>шаг 2</span></p>
+    <div class="calc-tiers" role="radiogroup" aria-label="Класс объекта">
+      <button type="button" role="radio" data-t="0"><b>S</b><strong>до 150 м²</strong><span>входная зона, точечная инсталляция</span></button>
+      <button type="button" role="radio" data-t="1"><b>M</b><strong>150–400 м²</strong><span>корпоративный музей</span></button>
+      <button type="button" role="radio" data-t="2"><b>L</b><strong>400–1000 м²</strong><span>музей с&nbsp;изготовленными механизмами</span></button>
+      <button type="button" role="radio" data-t="3"><b>XL</b><strong>от 1000 м²</strong><span>музейный комплекс, павильон</span></button>
+    </div>
+    <p class="calc-ex" id="calcEx" aria-live="polite"></p>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">что входит<span>шаг 3</span></p>
+
+    <div class="calc-prod on" data-p="0">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>концепция</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Первый оплачиваемый этап: о&nbsp;чём пространство и&nbsp;как оно устроено — до&nbsp;сметы.</p>
+        <div class="calc-depth" role="group" aria-label="Глубина проработки"><button type="button" data-d="0" class="on">эскизная</button><button type="button" data-d="1">полная</button></div>
+        <p class="calc-dnote" id="calcDnote"></p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>содержание<i aria-hidden="true"></i></summary><p>Цели и&nbsp;аудитория, анализ фондов, главная идея и&nbsp;структура, сценарий и&nbsp;драматургия, тематико-экспозиционный план.</p></details>
+        <details class="calc-acc"><summary>архитектура и&nbsp;дизайн<i aria-hidden="true"></i></summary><p>Обмеры и&nbsp;зонирование, экспонирование и&nbsp;витрины, графика и&nbsp;интерфейсы, визуализация и&nbsp;3D, свет, фирменный стиль экспозиции.</p></details>
+        <details class="calc-acc"><summary>инсталляции и&nbsp;контент<i aria-hidden="true"></i></summary><p>Перечень и&nbsp;сценарии инсталляций, конструктив и&nbsp;оборудование, цифровой и&nbsp;нецифровой контент, промдизайн до&nbsp;прототипа.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod on" data-p="1">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>проектирование</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Стадия П и&nbsp;рабочая документация — по&nbsp;ним строят и&nbsp;закупают.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>проект мультимедиа<i aria-hidden="true"></i></summary><p>Пояснительная записка, функциональные схемы, планы оборудования, ведомости.</p></details>
+        <details class="calc-acc"><summary>задания смежникам<i aria-hidden="true"></i></summary><p>Электроснабжение, ЛВС, микроклимат, освещение, аппаратная.</p></details>
+        <details class="calc-acc"><summary>координация со&nbsp;зданием<i aria-hidden="true"></i></summary><p>Нагрузки, перегородки, полы и&nbsp;потолки, инженерные системы, серверные.</p></details>
+        <details class="calc-acc"><summary>рабочая документация<i aria-hidden="true"></i></summary><p>Чертежи нетиповых изделий для&nbsp;производства.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod on" data-p="2">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>реализация</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Изготовление, поставка, монтаж и&nbsp;пусконаладка — основная часть бюджета и&nbsp;срока.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>производство<i aria-hidden="true"></i></summary><p>Инсталляции и&nbsp;нетиповые механизмы на&nbsp;собственной базе.</p></details>
+        <details class="calc-acc"><summary>оборудование<i aria-hidden="true"></i></summary><p>Мультимедиа и&nbsp;витринные комплексы.</p></details>
+        <details class="calc-acc"><summary>контент<i aria-hidden="true"></i></summary><p>Видео, графика, приложения, озвучивание.</p></details>
+        <details class="calc-acc"><summary>монтаж и&nbsp;запуск<i aria-hidden="true"></i></summary><p>Монтаж, пусконаладка, оформление пространства, обучение персонала.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod" data-p="3">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="false"><i></i>сервис</button><span class="calc-pr">____ ₽/м² в год</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Абонентское обслуживание той&nbsp;же службой, что проектировала и&nbsp;монтировала объект.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>гарантия<i aria-hidden="true"></i></summary><p>Гарантийные обязательства и&nbsp;плановая профилактика.</p></details>
+        <details class="calc-acc"><summary>поддержка и&nbsp;ремонт<i aria-hidden="true"></i></summary><p>Техническая поддержка и&nbsp;ремонт.</p></details>
+        <details class="calc-acc"><summary>обновления<i aria-hidden="true"></i></summary><p>Программная часть и&nbsp;контент.</p></details>
+        <details class="calc-acc"><summary>модернизация<i aria-hidden="true"></i></summary><p>Замена снятого с&nbsp;производства оборудования.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="calc-total">
+    <p class="calc-k">порядок бюджета</p>
+    <p class="calc-val">от ____ до ____ ₽</p>
+    <p class="calc-hint" id="calcHint" aria-live="polite"></p>
+  </div>
+  <a class="calc-btn" href="#">заполнить бриф — восемь вопросов</a>
+
+  <section class="calc-step">
+    <p class="calc-k">если считать пока рано</p>
+    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">поговорить с&nbsp;человеком</p>
+    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div>
+  </section>
+</aside>
+<script>
+/* калькулятор: открытие из шапки, выбор класса, состав работ */
+(()=>{
+  const box=document.getElementById('calc'),scrim=document.getElementById('calcScrim');
+  if(!box)return;
+  const L=()=>{try{return typeof lenis!=='undefined'?lenis:null}catch(e){return null}};
+  let back=null;
+  const open=e=>{e&&e.preventDefault();if(box.classList.contains('on')){shut();return}back=document.activeElement;scrim.hidden=false;
+    requestAnimationFrame(()=>{scrim.classList.add('on');box.classList.add('on')});
+    box.setAttribute('aria-hidden','false');document.documentElement.classList.add('calc-open');
+    const l=L();l&&l.stop&&l.stop();setTimeout(()=>box.focus(),50)};
+  const shut=()=>{if(!box.classList.contains('on'))return;
+    scrim.classList.remove('on');box.classList.remove('on');box.setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('calc-open');const l=L();l&&l.start&&l.start();
+    setTimeout(()=>{scrim.hidden=true},500);back&&back.focus&&back.focus()};
+  document.querySelectorAll('[data-calc]').forEach(a=>a.addEventListener('click',open));
+  box.querySelector('[data-calc-close]').addEventListener('click',shut);
+  scrim.addEventListener('click',shut);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+  const EX=['<b>примеры:</b> зона ресепшен ГК «Дикси» — 18&nbsp;м², входная зона центрального офиса ТГК-1',
+    '<b>примеры:</b> музей ВК «Факел Ямал», ИВЦ ПАО «Электроприбор», музей авиадвигателей «ОДК-Климов»',
+    '<b>примеры:</b> музей ФК «Спартак-Москва», павильон «Нефть» на&nbsp;ВДНХ, корпоративный музей «Лукойл»',
+    '<b>примеры:</b> «Вселенная воды» — 1500&nbsp;м², музей «Газпром трансгаз Томск», экспозиция «История денег»'];
+  const DEPTH=['Эскизная — 30 позиций: идея, структура, зонирование, стайлборд, перечень инсталляций, 3D.','Полная — 90 позиций: плюс партитура, развёртки, состав каждой инсталляции, контент и&nbsp;координация со&nbsp;зданием.'];
+  let ct=1,cd=0;
+  const tiers=[...box.querySelectorAll('[data-t]')],prods=[...box.querySelectorAll('.calc-prod')],
+    area=box.querySelector('#calcArea'),pres=[...box.querySelectorAll('[data-a]')],depth=[...box.querySelectorAll('[data-d]')];
+  const calc=()=>{
+    tiers.forEach((b,i)=>b.setAttribute('aria-checked',i===ct));
+    box.querySelector('#calcEx').innerHTML=EX[ct];
+    box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
+    depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
+    const a=parseInt(area.value,10)||0;
+    pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
+    const n=prods.filter(p=>p.classList.contains('on')).length;
+    box.querySelector('#calcHint').textContent=n?`площадь ${a} м², класс ${['S','M','L','XL'][ct]}, выбрано разделов: ${n}. Цены подставляются позже — структура готова.`:'Выберите хотя бы один раздел.';
+  };
+  tiers.forEach((b,i)=>b.addEventListener('click',()=>{ct=i;calc()}));
+  depth.forEach((b,i)=>b.addEventListener('click',()=>{cd=i;calc()}));
+  pres.forEach(b=>b.addEventListener('click',()=>{area.value=b.dataset.a;calc()}));
+  area.addEventListener('input',calc);
+  prods.forEach(p=>{
+    const c=p.querySelector('.calc-chk'),m=p.querySelector('.calc-more');
+    c.addEventListener('click',()=>{c.setAttribute('aria-pressed',p.classList.toggle('on'));calc()});
+    m.addEventListener('click',()=>m.setAttribute('aria-expanded',p.classList.toggle('open')));
+  });
+  calc();
+})();
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>

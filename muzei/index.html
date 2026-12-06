@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ascreen — создание музеев и экспозиций</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* сетка vol.5 (Figma): 12 колонок, промежуток 24, поля 20 → колонки 94.67; линии 20 · 376 · 613 · 969 · 1088 · 1207 */
+/* VOICE: контакты Ascreen vol.4 — справочная страница в системе главной, без лишних слов
+   IDEA: паспорт связи: строки «ключ — значение», как служебная информация в кейсах
+   PICTURE: серая заглушка карты на всю ширину сетки, фото менеджера 80×80 заглушкой
+   COLOUR and TYPE: белый, #101010, серые подписи, чёрный блок заявки, красный подвал; Inter 400/500, стили Site/…
+   LAYOUT: 12 колонок, поля и промежутки 20: подписи в колонках 1–5, значения в колонках 6–11 */
+:root{--ink:#101010;--red:#FF1D2E;--mute:#8c8c8c;--g:20px;--gut:24px;--k:calc(100vw / 1440);--p3:cubic-bezier(.215,.61,.355,1);--io:cubic-bezier(.76,0,.24,1);--ct:calc(613.333 * var(--k));--cc:calc(969.333 * var(--k));--cl:calc(1088 * var(--k))}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:500 14px/22px Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* шапка — как на главной */
+.hdr{position:fixed;inset:0 0 auto;height:81px;z-index:20;display:flex;align-items:center;gap:73px;padding:0 var(--g);color:#fff;mix-blend-mode:difference;pointer-events:none}
+.hdr.plain{mix-blend-mode:normal}
+.hdr *{pointer-events:auto}
+.logo svg{display:block;width:142px;height:20px;fill:currentColor}
+.nav{display:flex;gap:31px;white-space:nowrap}
+.nav a{transition:opacity .3s}.nav a:hover{opacity:.55}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.down{margin-left:auto;margin-right:calc(203px + 34px);width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;background:none;cursor:pointer}
+.cta{position:fixed;top:14px;right:var(--g);z-index:21;height:52px;padding:0 41.5px;display:flex;align-items:center;background:#101010;color:#fff;white-space:nowrap;transition:background .3s}
+.cta:hover{background:var(--red)}
+
+/* появление текста — как на главной */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.ch{display:inline-block;transform:translateY(120%);transition:transform .6s var(--p3)}
+.on .ch{transform:none}
+.lw{display:block;overflow:hidden}
+.l{display:block;transform:translateY(100%);opacity:0;transition:transform .9s var(--p3),opacity .9s var(--p3)}
+.on .l{transform:none;opacity:1}
+[data-split]:not(.split){visibility:hidden}
+
+
+.hdr.plain{mix-blend-mode:normal}
+.pic{position:relative;overflow:hidden;background:#deded9;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--io)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.4s var(--p3)}
+.pic.on{clip-path:inset(0)}.pic.on img{transform:scale(1)}
+
+.grid2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut);padding:0 var(--g)}
+.grid2>:first-child{grid-column:1/span 3}.grid2>:nth-child(2){grid-column:4/span 8}
+.muted{color:var(--mute)}
+.head .back{align-self:start;transition:opacity .3s}.head .back:hover{opacity:.55}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:0 var(--g)}
+.l5{grid-column:1/span 5}.r6{grid-column:6/span 6}
+.chead{padding:184px var(--g) 80px}
+.chead h1{margin:0;font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em}
+.chead .lede{margin:40px 0 0;padding-left:calc(var(--ct) - var(--g));max-width:calc(var(--ct) - var(--g) + 806.667px);font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.clist{margin:0 0 0;padding:0;list-style:none}
+.crow{padding-top:12px;padding-bottom:40px}
+.crow{position:relative}.crow::before{content:"";position:absolute;left:var(--g);right:var(--g);top:0;height:1px;background:#101010}
+.crow .l5{color:var(--mute)}
+.big{display:block;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;transition:opacity .3s}
+a.big:hover,.kv a:hover,.lnk:hover{opacity:.55}
+.big+.cap{display:block;margin:4px 0 20px;color:var(--mute)}.cap:last-child{margin-bottom:0}
+.kv{margin:0}
+.kv>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut);padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid #eaeaea}
+.kv>div:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.kv dt{grid-column:1/span 3;color:var(--mute)}
+.kv dd{grid-column:4/span 3;margin:0;font:400 20px/28px Inter,sans-serif}
+.kv dd a{transition:opacity .3s}
+.addr{margin:0;font:400 clamp(20px,1.67vw,24px)/1.33 Inter,sans-serif}
+.lnk{display:inline-block;margin-top:16px;transition:opacity .3s}
+.map{display:block;margin:0 var(--g);aspect-ratio:1400/560}
+.mapcap{display:flex;gap:20px;margin:12px var(--g) 80px;color:var(--mute)}
+.mapcap b{font-weight:500;color:var(--ink)}
+.map .pin{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;background:var(--red)}
+.mgr{display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;align-items:center}
+.mgr .pic{width:80px;height:80px}
+.mgr b{display:block;font:400 20px/28px Inter,sans-serif;font-weight:400}
+.mgr .acts{display:flex;gap:24px;margin-top:4px}
+.mgr .acts a{transition:opacity .3s}.mgr .acts a:hover{opacity:.55}
+.last{padding-bottom:140px}
+@media(max-width:900px){.l5,.r6{grid-column:1/-1}.crow .l5{margin-bottom:12px}.chead .lede{padding-left:0}.kv dt,.kv dd{grid-column:1/-1}}
+
+.cta-block{position:relative;background:#101010;color:#fff;min-height:390px;padding:62px var(--g) 62px}
+.cta-block h2{position:absolute;left:var(--g);top:62px;width:min(592px,calc(var(--ct) - var(--g) - var(--gut)));margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.cta-side{margin-left:calc(var(--ct) - var(--g));max-width:806.667px}
+.cta-side>p{margin:0;max-width:592px;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
+.cta-form{margin-top:80px}
+.cta-row{display:flex}
+.cta-row input{flex:1;min-width:0;height:68px;padding:0 24px;border:1px solid rgba(255,255,255,.7);border-right:0;background:transparent;color:#fff;font:500 14px/22px Inter,sans-serif;border-radius:0;outline:none}
+.cta-row input::placeholder{color:rgba(255,255,255,.7);font-size:14px}
+.cta-row input:focus{border-color:#fff}
+.cta-row button{flex:none;width:280px;height:68px;border:1px solid #fff;background:#fff;color:#101010;font:400 20px/28px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.cta-row button:hover{background:var(--red);border-color:var(--red);color:#fff}
+.cta-ok{display:flex;align-items:center;gap:8px;margin-top:16px;color:rgba(255,255,255,.7);cursor:pointer;position:relative}
+.cta-ok input{position:absolute;opacity:0;width:20px;height:20px;margin:0}
+.cta-ok .box{flex:none;width:20px;height:20px;border:1px solid #fff;display:grid;place-items:center}
+.cta-ok input:checked+.box::after{content:"";width:10px;height:10px;background:#fff}
+.cta-ok input:focus-visible+.box{outline:2px solid #fff;outline-offset:2px}
+.cta-msg{margin:12px 0 0;min-height:22px;color:#fff}
+.cta-contacts{position:absolute;left:var(--g);bottom:62px;display:grid;gap:4px;font:400 clamp(20px,1.67vw,24px)/1.33 Inter,sans-serif;color:rgba(255,255,255,.7)}
+.cta-contacts a{color:#fff}
+
+/* подвал */
+.ft{background:var(--red);color:#fff;padding:72px var(--g) 28px}
+.ft-top{display:grid;grid-template-columns:calc(var(--ct) - var(--g)) calc(var(--cc) - var(--ct)) 1fr;gap:0}
+.ft-brand svg{display:block;width:142px;height:20px;fill:#fff}
+.ft-brand p{margin:16px 0 0;max-width:300px;color:rgba(255,255,255,.7)}
+.ft-col{display:flex;flex-direction:column;gap:6px}
+.ft-col b{font-weight:500;color:rgba(255,255,255,.7);margin-bottom:10px}
+.ft-col a{transition:opacity .3s}.ft-col a:hover{opacity:.55}
+.ft-col span{color:rgba(255,255,255,.7)}
+.ft-bot{display:grid;grid-template-columns:calc(var(--ct) - var(--g)) minmax(0,1fr) auto;gap:0;margin-top:96px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.7)}
+.ft-bot a:hover{color:#fff}
+
+
+@media(max-width:900px){
+  .hdr{gap:20px}.nav,.down{display:none}.cta{padding:0 20px}
+  .grid2{grid-template-columns:minmax(0,1fr)}.grid2>:first-child,.grid2>:nth-child(2){grid-column:1}
+  .head{padding-top:132px}
+  .side{position:static;order:2}.share{margin-top:12px}
+  
+  .row{height:auto;padding:12px var(--g) 20px;display:grid;gap:8px}
+  .row .pic,.row .yr,.row h2,.row .tp,.row .ci,.row .kl,.row .arr{position:static;width:auto}
+  .row .pic{width:100%}.row .arr{display:none}
+  .news{grid-template-columns:minmax(0,1fr)}
+  .cta-block h2{position:static;width:auto;margin-bottom:20px}
+  .cta-side{margin:0}.cta-form{margin-top:40px}
+  .cta-contacts{position:static;margin-top:40px;font-size:20px;line-height:28px}.cta-row{flex-direction:column}.cta-row input{border-right:1px solid rgba(255,255,255,.7)}.cta-row button{width:100%}
+  .ft-top{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:600px){.ft-bot{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.pic{clip-path:none}.pic img{transform:none}}
+.crumb{position:absolute;left:var(--g);top:100px;z-index:2;transition:opacity .3s}.crumb:hover{opacity:.55}
+.chead{position:relative}
+
+/* ═══ сетка 9 колонок (макет «сетка 9 колонок · все макеты») ═══ */
+:root{--ct:calc(652.889 * var(--k));--cc:calc(969.333 * var(--k));--cl:calc(1127.556 * var(--k));--c3:calc(336.444 * var(--k))}
+@media(min-width:901px){
+.cta-block h2{width:calc(var(--ct) - var(--g) - var(--gut))}
+.ft{padding:72px var(--g) 28px}
+.ft-logo{display:block;margin-top:96px;color:#fff}
+.ft-logo svg{display:block;width:100%;height:auto;fill:currentColor}
+}
+@media(min-width:901px){
+.g12{grid-template-columns:repeat(9,minmax(0,1fr))}
+.l5{grid-column:1/span 4}.r6{grid-column:5/span 4}
+.kv>div{grid-template-columns:repeat(4,minmax(0,1fr))}.kv dt{grid-column:1/span 2}.kv dd{grid-column:3/span 2}
+.chead .lede{max-width:calc(var(--ct) - var(--g) + 767.111 * var(--k))}
+}
+
+/* футер S9/Footer */
+.f9.ft{padding:40px var(--g) 20px;background:var(--red,#FF1D2E);color:#fff}
+.f9-top{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) calc(var(--cc) - var(--ct) - var(--gut)) 1fr;column-gap:var(--gut);align-items:start}
+.f9-addr{margin:0;font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
+.f9-col{display:flex;flex-direction:column;gap:4px;font:500 14px/22px Inter,sans-serif}
+.f9-con{display:flex;flex-direction:column;gap:12px;font:400 24px/32px Inter,sans-serif}
+.f9-con .f9-mail{font:400 40px/40px Inter,sans-serif}
+.f9 a{color:inherit;text-decoration:none;transition:opacity .3s}.f9 a:hover{opacity:.55}
+.f9-logo{display:block;margin-top:100px;color:#fff}.f9-logo:hover{opacity:1!important}
+.f9-logo svg{display:block;width:100%;height:auto;fill:currentColor}
+.f9-bot{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) 1fr auto;column-gap:var(--gut);margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.f9-top,.f9-bot{grid-template-columns:1fr;row-gap:24px}}
+
+/* ===== страница «создание музеев» · сетка 9 колонок ===== */
+.t100{font:400 clamp(44px,6.95vw,100px)/.9 Inter,sans-serif;letter-spacing:-.03em;margin:0}
+.t60{font:400 clamp(34px,4.17vw,60px)/1 Inter,sans-serif;margin:0}
+.t40{font:400 clamp(26px,2.78vw,40px)/1 Inter,sans-serif;margin:0}
+.t24{font:400 24px/32px Inter,sans-serif;margin:0}
+.t20{font:400 20px/28px Inter,sans-serif;margin:0}
+.t14{font:500 14px/22px Inter,sans-serif;margin:0}
+.mute{color:var(--mute)}
+.ph{background:#deded9}
+a.btn-o,.btn-o{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border:1px solid #101010;background:none;color:#101010;font:500 14px/22px Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.btn-o:hover{background:#101010;color:#fff}
+a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 20px;background:#101010;color:#fff;font:500 14px/22px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .3s}
+.btn:hover{background:var(--red)}
+.btn-o.light{color:#fff;border-color:rgba(255,255,255,.6)}.btn-o.light:hover{background:#fff;color:#101010}
+.mz-sec{padding:140px var(--g)}
+.mz-h{display:grid;grid-template-columns:calc(var(--ct) - var(--g) - var(--gut)) 1fr;column-gap:var(--gut);align-items:end;margin-bottom:64px}
+.mz-h>div{display:flex;flex-direction:column;gap:16px}.mz-h>p{max-width:calc(608.89 * var(--k))}
+.mz-dark{background:#101010;color:#fff}
+/* hero → карусель */
+.mz-hero{position:relative;height:calc(100vh + 150vh)}
+.mz-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.mz-top{position:absolute;left:0;right:0;top:0;padding:0 var(--g);will-change:transform,opacity}
+.mz-top .crumb{position:absolute;left:var(--g);top:100px}
+.mz-top h1{position:absolute;left:var(--g);top:calc(276 * var(--k));width:calc(1083.56 * var(--k))}
+.mz-lede{position:absolute;left:var(--cc);top:calc(412 * var(--k));width:calc(450.67 * var(--k))}
+.mz-car{position:absolute;left:0;top:0;width:100%}
+.mz-track{display:flex;gap:calc(10 * var(--k));width:max-content;will-change:transform;user-select:none}
+.mz-sl{position:relative;flex:0 0 calc(743 * var(--k));height:calc(557 * var(--k));overflow:hidden;display:block;color:#fff;text-decoration:none;opacity:var(--o,1)}
+.mz-sl.big{flex-basis:calc(990 * var(--k))}
+.mz-sl img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.mz-sl::after{content:"";position:absolute;inset:0;background:#101010;opacity:0;transition:opacity .4s}
+.mz-cap{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;opacity:0;transition:opacity .4s}
+.mz-cap .t14{opacity:.8}
+.mz-hero.done .mz-sl:hover::after{opacity:.4}.mz-hero.done .mz-sl:hover .mz-cap{opacity:1}
+.mz-car-b{display:flex;justify-content:space-between;align-items:center;padding:24px var(--g) 0;opacity:var(--o,1)}
+.mz-top h1 span{color:inherit}
+.tp{position:relative;background:#fff;z-index:2;padding-top:20vh;padding-bottom:80px;display:grid;grid-template-columns:calc(652.89 * var(--k)) 1fr;align-items:start}
+.tp-ph{position:sticky;top:20vh;margin-left:calc(178.22 * var(--k));width:calc(450.67 * var(--k));aspect-ratio:451/560;background:#deded9;overflow:hidden;opacity:0;transition:opacity .45s}
+.tp.is-active .tp-ph{opacity:1}
+.tp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.tp-ph img.on{visibility:visible}
+.tp-l{list-style:none;margin:0;padding:35vh var(--g) max(40px,calc(559.6 * var(--k) - 30vh - 43px)) 0;display:flex;flex-direction:column;gap:100px}
+.tp-i{transition:opacity .4s}
+.tp.is-active .tp-i:not(.on){opacity:.2}
+.tp-i button{all:unset;cursor:pointer;display:block;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif;color:#101010}
+.tp-r{display:grid;grid-template-columns:calc(var(--cl) - 652.89 * var(--k)) 1fr;column-gap:0;margin-top:23px;font:500 14px/22px Inter,sans-serif}
+.tp-r .ro{color:#8c8c8c}.tp-i.on .tp-r .ro{color:#101010}
+.tp-r .pl,.tp-r .pv{opacity:0;transition:opacity .4s}.tp-i.on .tp-r .pl,.tp-i.on .tp-r .pv{opacity:1}
+.tp-r .pv{color:#101010;text-decoration:none;border-bottom:1px solid transparent}.tp-r .pv:hover{border-color:currentColor}
+.tp-n{position:fixed;right:var(--g);bottom:20px;font:500 14px/22px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}.tp.is-active .tp-n{opacity:1}
+@media(max-width:900px){.tp{display:block;padding:80px 0}.tp-ph,.tp-n{display:none}.tp-l{padding:0 var(--g)}.tp-i{opacity:1!important}.tp-r{grid-template-columns:1fr;row-gap:2px}.tp-r .pl,.tp-r .pv{opacity:1}}
+/* 03 замысел и проект */
+.mz-plan{padding:0}.mz-center{padding:0 var(--g)}
+/* стадии — как akaru/expertises: блок закреплён на экран (заголовок поверх), стадии лежат стопкой.
+   Фото квадратное, прибито к низу экрана, размер min(35vw, 60vh) — как у akaru; текст слева и теги справа центрированы по фото.
+   Следующая стадия открывается снизу (clip-path inset сверху 100%→0), её фото — из щели (по бокам ¼ от верхнего отступа) с зумом 1→1.3; шаг = экран */
+.mz-stw{position:relative;height:calc(var(--n) * 100vh)}
+.mz-stp{position:sticky;top:0;height:100vh;overflow:hidden;--ph:min(calc(600 * var(--k)),calc(100vh - 300px))}
+.mz-plan-h{position:absolute;left:0;right:0;top:0;z-index:5;padding:120px var(--g) 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;pointer-events:none}
+.mz-plan-h p{max-width:calc(608.89 * var(--k))}
+.mz-st{position:absolute;inset:0;background:var(--bg,#fff);will-change:clip-path}
+.mz-st:nth-of-type(1){--bg:#fff}.mz-st:nth-of-type(2){--bg:#f4f3f0}.mz-st:nth-of-type(3){--bg:#ebe9e4}.mz-st:nth-of-type(4){--bg:#e1dfd9}
+.mz-st:not(:nth-of-type(1)){clip-path:inset(100% 0 0)}
+/* по макету 10 · блок 03: текст кол. 1–3, фото кол. 4–6 (451×600, прибито к низу экрана), теги кол. 8–9; текст и теги — по центру фото */
+.mz-st-h,.mz-tags{position:absolute;bottom:calc(var(--ph) / 2);transform:translateY(50%)}
+.mz-st-h{left:var(--g);width:calc(450.67 * var(--k));display:grid;grid-template-columns:16px 1fr;column-gap:24px;align-items:start}.mz-st-h .num{margin-top:calc(clamp(26px,2.78vw,40px) / 2 - 11px)}
+.mz-st-h p{margin-top:12px;max-width:calc(343 * var(--k))}
+.mz-tags{left:var(--tagX,var(--cl));width:calc(100% - var(--tagX,var(--cl)) - var(--g))}
+.mz-st-p{position:absolute;left:calc(494.67 * var(--k));bottom:0;margin:0}
+.mz-imc{position:relative;height:var(--ph);width:calc(var(--ph) * 451 / 600);overflow:hidden;will-change:clip-path}
+.mz-imc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.mz-st:not(:nth-of-type(1)) .mz-imc{clip-path:inset(100% 25% 0)}
+.mz-center{margin-top:140px;text-align:center}
+.mz-st-p{margin:0}.mz-st-p figcaption{margin-top:12px}
+.mz-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
+.mz-center{text-align:center}
+/* 04 стройка */
+.mz-build{padding-top:120px;padding-bottom:120px;background:#101010;color:#fff}
+.mz-state.mz-fill{margin:0 0 100px;max-width:calc(1242 * var(--k));line-height:1}
+.mz-fill span{color:#3d3d3d;transition:color .35s}
+.mz-fill span.on{color:#fff}
+.mz-cols{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
+.mz-col-h{display:flex;align-items:center;gap:24px}
+.mz-col-h .t14{line-height:18px;min-width:16px}
+.mz-col-h h3{margin:0;line-height:40px}
+.mz-col ul{list-style:none;margin:20px 0 0;padding:0 0 0 44px;display:flex;flex-direction:column;gap:12px}
+.mz-col li{line-height:28px}
+.mz-strip{padding-bottom:140px;overflow:hidden;background:#101010}
+.mz-strip-t{display:flex;gap:8px;width:max-content;animation:mzMarq 60s linear infinite;pointer-events:none;user-select:none}
+@keyframes mzMarq{to{transform:translateX(calc(-50% - 4px))}}
+@media(prefers-reduced-motion:reduce){.mz-strip-t{animation:none}}
+.mz-strip-t .pic{flex:0 0 calc(587 * var(--k));height:calc(440 * var(--k))}
+/* 05 открытие */
+.mz-open .mz-state{margin-top:0;color:#fff}
+.mz-open-g{display:grid;grid-template-columns:calc(608.89 * var(--k)) calc(292.44 * var(--k)) 1fr;column-gap:var(--gut);align-items:end}
+.mz-open-big{height:100%;min-height:calc(560 * var(--k))}.mz-open-sm{height:calc(390 * var(--k))}
+.mz-ast{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.25)}
+.mz-ast li{display:grid;grid-template-columns:calc(134.22 * var(--k)) 1fr;column-gap:var(--gut);align-items:center;padding:40px 0;border-top:1px solid rgba(255,255,255,.25)}
+.mz-open-b{margin-top:64px;padding-left:calc(var(--cc) - var(--g))}
+/* 06 годы спустя */
+.mz-years{display:grid;grid-template-columns:calc(608.89 * var(--k)) 1fr;column-gap:var(--gut)}
+.mz-years-p{margin:0}.mz-years-p .pic{height:calc(800 * var(--k))}.mz-years-p figcaption{margin-top:12px}
+.mz-years-t{display:flex;flex-direction:column;gap:24px}
+.mz-facts{margin:56px 0 0}
+.mz-facts div{display:grid;grid-template-columns:calc(292.44 * var(--k)) 1fr;column-gap:var(--gut);padding:16px 0 32px;border-top:1px solid #101010}
+.mz-facts dd{margin:0}
+/* 07 команда */
+.mz-team-g{display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gut)}
+.mz-tm{display:flex;flex-direction:column;gap:16px}.mz-tm .pic{height:calc(560 * var(--k))}.mz-tm>div{display:flex;flex-direction:column;gap:4px}
+.mz-team-b{margin-top:64px;padding-left:calc(var(--ct) - var(--g));display:flex;flex-direction:column;align-items:flex-start;gap:32px}.mz-team-b p{max-width:calc(767 * var(--k))}
+/* 08 стоимость */
+.mz-fac{list-style:none;margin:0;padding:0;border-bottom:1px solid #101010}
+.mz-fac li{display:grid;grid-template-columns:calc(134.22 * var(--k)) calc(450.67 * var(--k)) calc(608.89 * var(--k));column-gap:var(--gut);padding:24px 0;border-top:1px solid #101010}
+.mz-first{margin-top:64px;padding-left:calc(var(--ct) - var(--g));display:flex;flex-direction:column;align-items:flex-start;gap:32px}.mz-first p{max-width:calc(767 * var(--k))}
+/* 09 вопросы */
+.mz-faq{display:grid;grid-template-columns:calc(608.89 * var(--k)) 1fr;column-gap:var(--gut);align-items:start}
+.mz-faq-l{position:sticky;top:120px;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.mz-faq-l h2{margin-top:0}.mz-faq-l .t20{max-width:calc(450.67 * var(--k))}
+.mz-faq-c a{color:inherit;text-decoration:none}
+.mz-acc{border-bottom:1px solid #101010}
+.mz-acc details{border-top:1px solid #101010;padding:24px 0}
+.mz-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px}
+.mz-acc summary::-webkit-details-marker{display:none}
+.mz-acc .pm{flex:none;position:relative;width:22px;height:22px;margin-top:5px;margin-right:15px}.mz-acc .pm::before,.mz-acc .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.76,0,.24,1)}.mz-acc .pm::after{transform:rotate(90deg)}.mz-acc details[open] .pm::after{transform:rotate(0)}
+.mz-acc details p{margin-top:16px;max-width:calc(608.89 * var(--k))}
+/* 10 форма */
+.mz-f{margin-left:calc(var(--ct) - var(--g));display:flex;flex-direction:column;gap:24px}
+.mz-f2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut)}
+.mz-f label{display:flex;flex-direction:column;gap:8px}
+.mz-f input:not([type=checkbox]),.mz-f textarea{background:none;border:0;border-bottom:1px solid #8c8c8c;color:#fff;padding:12px 0;outline:none;resize:vertical;font-family:Inter,sans-serif}
+.mz-f input::placeholder,.mz-f textarea::placeholder{color:#8c8c8c}
+.mz-f input:focus,.mz-f textarea:focus{border-bottom-color:#fff}
+.mz-f .mz-ok{flex-direction:row;align-items:center;gap:12px;color:#8c8c8c}
+.mz-f button{align-self:flex-start;background:none;cursor:pointer}
+.mz-msg{min-height:22px}.mz-msg.err{color:var(--red)}
+.pic.ph{clip-path:none}
+@media(max-width:900px){.mz-stw{height:auto}.mz-stp{position:static;height:auto;overflow:visible}.mz-st{position:static;clip-path:none!important;height:auto;padding:60px var(--g)}.mz-imc{clip-path:none!important}.mz-hero{height:auto}.mz-stage{position:relative;height:auto;padding-top:140px}.mz-top,.mz-car{position:static}.mz-top .crumb,.mz-top h1,.mz-lede{position:static;width:auto}.mz-fly{display:none}.mz-sl.first{visibility:visible}
+ .mz-h,.mz-st,.mz-cols,.mz-open-g,.mz-years,.mz-team-g,.mz-fac li,.mz-faq,.mz-f2{grid-template-columns:1fr;row-gap:24px}.mz-f,.mz-first,.mz-team-b,.mz-open-b{margin-left:0;padding-left:0}.mz-faq-l{position:static}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <a class="logo" href="#" aria-label="Ascreen"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
+  <nav class="nav"><a href="#" aria-current="page">создание музеев</a><a href="#">AV-интеграция</a><a href="#">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#" >связаться</a><a href="#" data-calc>калькулятор</a></nav>
+  <button class="down" id="down" type="button" aria-label="Вниз">↓</button>
+</header>
+<a class="cta" href="#ctaBlock" id="ctaTop">обсудить проект</a>
+
+
+<main>
+  <section class="mz-hero" id="mzHero" aria-label="Создание музеев и экспозиций">
+    <div class="mz-stage" id="mzStage">
+      <header class="chead mz-top" id="mzTop">
+        <a class="crumb" href="../index.html">← главная</a>
+        <h1 class="t100" data-split="ch">создание музеев и экспозиций</h1>
+      </header>
+      <div class="mz-car" id="mzCar">
+        <div class="mz-track" id="mzTrack">
+          <a class="mz-sl" data-n="6" href="../kejsy/index.html#fakel" draggable="false"><img src="img/fakel.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">музей ВК «Факел Ямал»</span><span class="t14">Новый Уренгой</span></span></a><a class="mz-sl big" data-n="1" href="../kejsy/index.html#epribor" draggable="false"><img src="img/epribor.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">точность, за которой стоят люди</span><span class="t14">ИВЦ «Электроприбор», Тамбов</span></span></a><a class="mz-sl" data-n="2" href="../kejsy/index.html#gps" draggable="false"><img src="img/gps.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">у каждого свой Петербург</span><span class="t14">Газпром школа, Санкт-Петербург</span></span></a><a class="mz-sl" data-n="3" href="../kejsy/index.html#boldino" draggable="false"><img src="img/boldino.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">музей-заповедник «Болдино»</span><span class="t14">Большое Болдино</span></span></a><a class="mz-sl" data-n="4" href="../kejsy/index.html#staraya-ladoga" draggable="false"><img src="img/ladoga.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">«Старая Ладога»</span><span class="t14">Стрелочная башня</span></span></a><a class="mz-sl" data-n="5" href="../kejsy/index.html#teatr-chelyabinsk" draggable="false"><img src="img/teatr.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">музей театра оперы и балета</span><span class="t14">Челябинск</span></span></a>
+        </div>
+        <div class="mz-car-b"><span class="t14" id="mzCount">01 / 06</span><a class="btn-o" href="../proekty/index.html">все проекты →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mz-sec mz-plan" aria-labelledby="mzPlanH">
+    <div class="mz-stw" style="--n:4"><div class="mz-stp">
+    <div class="mz-plan-h">
+      <h2 class="t60" id="mzPlanH" data-split="ch">от идеи до чертежей</h2>
+      <p class="t20" data-split="ln">Сначала исследуем, пишем сценарий и проектируем — потом строим. Результат каждой стадии остаётся у вас.</p>
+    </div>
+    <article class="mz-st">
+      <div class="mz-st-h"><span class="t14 num">01</span><div><h3 class="t40">исследование</h3><p class="t14">Изучаем архивы, коллекции и интервью, работаем с историками и специалистами отрасли. Находим героев и сюжеты.</p></div></div>
+      <figure class="mz-st-p"><div class="mz-imc ph" role="img" aria-label="Место для фото"></div></figure>
+      <ul class="mz-tags t14"><li>/ аналитическая записка</li><li>/ банк материалов</li><li>/ герои и сюжеты</li><li>/ обмерный план</li><li>/ анализ здания</li></ul>
+    </article>
+    <article class="mz-st">
+      <div class="mz-st-h"><span class="t14 num">02</span><div><h3 class="t40">концепция и сценарий</h3><p class="t14">Формулируем главную идею, строим маршрут как повествование и решаем, где нужен предмет, где графика, а где медиа.</p></div></div>
+      <figure class="mz-st-p"><div class="mz-imc"><img src="img/epribor.jpg" alt="" loading="lazy"></div></figure>
+      <ul class="mz-tags t14"><li>/ концепция</li><li>/ тематическая структура</li><li>/ сценарий посещения</li><li>/ эскизы ключевых зон</li><li>/ оценка бюджета</li></ul>
+    </article>
+    <article class="mz-st">
+      <div class="mz-st-h"><span class="t14 num">03</span><div><h3 class="t40">дизайн-проект</h3><p class="t14">Превращаем сценарий в пространство: архитектура, свет, графика, витрины, места для мультимедиа и оборудования.</p></div></div>
+      <figure class="mz-st-p"><div class="mz-imc"><img src="img/boldino.jpg" alt="" loading="lazy"></div></figure>
+      <ul class="mz-tags t14"><li>/ планировки и развёртки</li><li>/ визуализации</li><li>/ графический язык</li><li>/ спецификация мультимедиа</li><li>/ смета на реализацию</li></ul>
+    </article>
+    <article class="mz-st">
+      <div class="mz-st-h"><span class="t14 num">04</span><div><h3 class="t40">рабочая документация</h3><p class="t14">Готовим чертежи и схемы, по которым строят, производят и монтируют. Согласуем со службами объекта.</p></div></div>
+      <figure class="mz-st-p"><div class="mz-imc"><img src="img/ladoga.jpg" alt="" loading="lazy"></div></figure>
+      <ul class="mz-tags t14"><li>/ рабочие чертежи</li><li>/ схемы электрики и слаботочки</li><li>/ задания строителям</li><li>/ график монтажа</li></ul>
+    </article>
+    </div></div>
+  </section>
+
+  <section class="mz-sec mz-build" aria-label="Стройка">
+    <p class="t60 mz-state mz-fill" id="mzFill"><span>Основные</span> <span>деньги</span> <span>и риски</span> <span>проекта —</span> <span>на стройке.</span> <span>Мы не передаём</span> <span>чертежи</span> <span>и не исчезаем:</span> <span>ведём</span> <span>экспозицию</span> <span>вместе</span> <span>с генподрядчиком</span> <span>и следим,</span> <span>чтобы</span> <span>построенное</span> <span>совпало</span> <span>с задуманным.</span> </p>
+    <div class="mz-cols">
+      <div class="mz-col"><div class="mz-col-h"><span class="t14">01</span><h3 class="t40">сопровождение</h3></div><ul class="t20"><li>технические условия строителям</li><li>работа с генподрядчиком</li><li>приёмка помещения под экспозицию</li><li>авторский надзор по дизайн-проекту</li><li>согласование изменений на площадке</li><li>координация смежников: свет, вентиляция, слаботочка</li></ul></div>
+      <div class="mz-col"><div class="mz-col-h"><span class="t14">02</span><h3 class="t40">контроль</h3></div><ul class="t20"><li>контроль монтажа</li><li>кураторский надзор</li><li>контроль производства витрин и конструкций</li><li>проверка закладных и кабельных трасс</li><li>пусконаладка мультимедиа</li><li>приёмка и исполнительная документация</li></ul></div>
+      <div class="mz-col"><div class="mz-col-h"><span class="t14">03</span><h3 class="t40">допуски</h3></div><ul class="t20"><li>СРО на проектирование</li><li>СРО на строительство</li><li>лицензия Минкультуры на работы на объектах культурного наследия</li><li>лицензия МЧС на монтаж систем безопасности</li></ul></div>
+    </div>
+  </section>
+  <section class="mz-strip" aria-label="Кадры из кейсов">
+    <div class="mz-strip-t" id="mzStrip"><div class="pic on"><img src="img/epribor.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/gps.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/boldino.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/ladoga.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/teatr.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/fakel.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/epribor.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/gps.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/boldino.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/ladoga.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/teatr.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/fakel.jpg" alt="" draggable="false"></div></div>
+  </section>
+
+  <section class="mz-sec mz-dark mz-open" aria-label="Открытие">
+    <p class="t60 mz-state" data-split="ln">Проекции, звук, интерактив и управление — там, где они помогают рассказу. Подбираем их под содержание и помещение и связываем с остальной экспозицией.</p>
+    <div class="mz-open-g">
+      <div class="pic rv mz-open-big"><img src="img/fizika.jpg" alt="" loading="lazy"></div>
+      <div class="pic rv mz-open-sm"><img src="img/gps.jpg" alt="" loading="lazy"></div>
+      <ul class="mz-ast"><li><span class="t40">✱</span><span class="t24">проекции и видеомэппинг</span></li><li><span class="t40">✱</span><span class="t24">интерактивные столы и экраны</span></li><li><span class="t40">✱</span><span class="t24">иммерсивные залы и круговое кино</span></li><li><span class="t40">✱</span><span class="t24">симуляторы и игры</span></li><li><span class="t40">✱</span><span class="t24">AR и VR</span></li><li><span class="t40">✱</span><span class="t24">контент и приложения</span></li></ul>
+    </div>
+    <div class="mz-open-b"><a class="btn-o light" href="#">мультимедийное направление →</a></div>
+  </section>
+
+  <section class="mz-sec mz-years" aria-label="Годы спустя">
+    <figure class="mz-years-p"><div class="pic rv"><img src="img/ladoga.jpg" alt="" loading="lazy"></div><figcaption class="t14 mute">экспозиция «Старая Ладога» — [ДАННЫЕ: год открытия, на обслуживании ли сейчас]</figcaption></figure>
+    <div class="mz-years-t">
+      <span class="t14 mute">06 · годы спустя</span>
+      <p class="t40" data-split="ln">После открытия мы остаёмся. Сервисная служба следит за техникой, обновляет контент и обучает новых сотрудников музея — экспозиция живёт столько, сколько её смотрят.</p>
+      <dl class="mz-facts">
+        <div><dt class="t14 mute">объектов на обслуживании</dt><dd class="t40">[ДАННЫЕ: N]</dd></div>
+        <div><dt class="t14 mute">первый музей</dt><dd class="t40">[ДАННЫЕ: объект, заказчик, год открытия]</dd></div>
+        <div><dt class="t14 mute">что делает сервис</dt><dd class="t40">техника, контент, обучение персонала</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mz-sec mz-team" aria-labelledby="mzTeamH" style="padding-bottom:0">
+    <div class="mz-h"><div><span class="t14 mute">07 · команда</span><h2 class="t60" id="mzTeamH" data-split="ch">у музея будет автор</h2></div><p class="t20" data-split="ln">С вами работает команда проекта, а не отдел продаж. Креативный директор ведёт музей от первого исследования до открытия.</p></div>
+
+  </section>
+  <section class="tp" id="tp" aria-label="Люди команды">
+  <div class="tp-ph" id="tpPh"><img src="../img/team/abramenko.jpg" alt="Виктор Абраменко" decoding="async" class="on"><img src="../img/team/tarzyan.jpg" alt="Карен Тарзян" decoding="async"><img src="../img/team/churuksaev.jpg" alt="Евгений Чуруксаев" decoding="async"><img src="../img/team/nadezhdina.jpg" alt="Анастасия Надеждина" decoding="async"><img src="../img/team/zhivotenko.jpg" alt="Иван Животенко" decoding="async"><img src="../img/team/semenova.jpg" alt="Екатерина Семенова" decoding="async"></div>
+  <ol class="tp-l" id="tpL">
+    <li class="tp-i" data-i="0"><button type="button">Виктор Абраменко</button><div class="tp-r"><span class="ro">руководитель музейного департамента</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="../kejsy/index.html#boldino" tabindex="-1">музей-заповедник «Болдино»</a></span></div></li>
+    <li class="tp-i" data-i="1"><button type="button">Карен Тарзян</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="../kejsy/index.html#staraya-ladoga" tabindex="-1">«Старая Ладога»</a></span></div></li>
+    <li class="tp-i" data-i="2"><button type="button">Евгений Чуруксаев</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="../kejsy/index.html#lukoil" tabindex="-1">музей ЛУКОЙЛ</a></span></div></li>
+    <li class="tp-i" data-i="3"><button type="button">Анастасия Надеждина</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="../kejsy/index.html#epribor" tabindex="-1">ИВЦ «Электроприбор»</a></span></div></li>
+    <li class="tp-i" data-i="4"><button type="button">Иван Животенко</button><div class="tp-r"><span class="ro">ведущий архитектор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="../kejsy/index.html#gps" tabindex="-1">«Культурный код Петербурга»</a></span></div></li>
+    <li class="tp-i" data-i="5"><button type="button">Екатерина Семенова</button><div class="tp-r"><span class="ro">куратор музейных проектов</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="../kejsy/index.html#fakel" tabindex="-1">музей ВК «Факел Ямал»</a></span></div></li>
+  </ol>
+  <span class="tp-n" id="tpN" aria-hidden="true">01 / 06</span>
+</section>
+
+  <section class="mz-sec mz-cost" aria-labelledby="mzCostH">
+    <div class="mz-h"><div><span class="t14 mute">08 · стоимость</span><h2 class="t60" id="mzCostH" data-split="ch">от чего зависит бюджет</h2></div><p class="t20" data-split="ln">Одинаковая площадь не значит одинаковую стоимость. Цену складывают четыре фактора — точную сумму назовём после первой встречи и исходных данных.</p></div>
+    <ol class="mz-fac"><li><span class="t14 mute">01</span><span class="t24">площадь</span><span class="t20">Сколько залов и метров, как идёт маршрут, сколько зон нужно оформить.</span></li><li><span class="t14 mute">02</span><span class="t24">насыщенность инсталляциями</span><span class="t20">Сколько мультимедиа, интерактива и собственного контента — видео, графики, приложений.</span></li><li><span class="t14 mute">03</span><span class="t24">здание</span><span class="t20">Состояние помещения, исторический объект или новостройка, доступ для монтажа, инженерия.</span></li><li><span class="t14 mute">04</span><span class="t24">стадия проекта</span><span class="t20">Начинаем с нуля или уже есть концепция, проект, коллекция, архивы.</span></li></ol>
+    <div class="mz-first"><span class="t14 mute">первый шаг</span><p class="t24">Начните с концепции. Это отдельный договор с понятным результатом: идея, сценарий, эскизы ключевых зон и оценка бюджета на реализацию.</p><a class="btn" href="#ctaBlock">начать с концепции</a></div>
+  </section>
+
+  <section class="mz-sec mz-faq" aria-labelledby="mzFaqH">
+    <aside class="mz-faq-l">
+      <h2 class="t60" id="mzFaqH" data-split="ch">что спрашивают заказчики музеев</h2>
+      <p class="t20">Не нашли ответ? Спросите напрямую — ответит команда проекта, а не отдел продаж.</p>
+      <a class="btn" href="#ctaBlock">задать вопрос</a>
+    </aside>
+    <div class="mz-acc">
+      <details open><summary class="t24">Можно обновить действующую экспозицию, а не строить новую?<span class="pm" aria-hidden="true"></span></summary><p class="t20">Да. Начинаем с аудита: что из экспонатов и техники сохранить, какие зоны переделать и что добавить. Обновлять можно по частям, не закрывая музей целиком.</p></details>
+      <details><summary class="t24">Можно сделать выставку, которая будет ездить по городам?<span class="pm" aria-hidden="true"></span></summary><p class="t20">Да. Проектируем модульные конструкции, которые разбираются, перевозятся и собираются на новой площадке, — так «Я пуна хаёда» ездила по Ямалу.</p></details>
+      <details><summary class="t24">Можно заказать только концепцию?<span class="pm" aria-hidden="true"></span></summary><p class="t20">Да, концепция — отдельный договор. Вы получаете сценарий, эскизы и оценку бюджета и дальше решаете, с кем реализовывать.</p></details>
+      <details><summary class="t24">Работаете по 44-ФЗ и 223-ФЗ?<span class="pm" aria-hidden="true"></span></summary><p class="t20">[ДАННЫЕ: подтвердить опыт закупок и перечень документов] Помогаем подготовить техническое задание и обоснование цены для конкурса.</p></details>
+      <details><summary class="t24">С чего начать, если есть только идея?<span class="pm" aria-hidden="true"></span></summary><p class="t20">Опишите тему, задачу и будущих посетителей. Если уже есть помещение, коллекция или архив, расскажите о них — этого достаточно для первого разговора.</p></details>
+      <details><summary class="t24">Кто будет обслуживать музей после открытия?<span class="pm" aria-hidden="true"></span></summary><p class="t20">Наша сервисная служба: регламентное обслуживание техники, обновление контента и обучение сотрудников. Условия фиксируем в договоре сопровождения.</p></details>
+    </div>
+  </section>
+
+  <section class="mz-sec mz-dark mz-form" id="ctaBlock" aria-labelledby="mzFormH">
+    <div class="mz-h"><div><span class="t14 mute">10 · обсудить проект</span><h2 class="t60" id="mzFormH" data-split="ch">расскажите о музее</h2></div><p class="t20" data-split="ln">Опишите тему, город и помещение, что уже подготовлено и к какой дате нужен результат. Если пока есть только идея — этого достаточно.</p></div>
+    <form class="mz-f" id="mzForm" novalidate>
+      <div class="mz-f2"><label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться" autocomplete="name"></label>
+      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru" autocomplete="email"></label></div>
+      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+      <label><textarea class="t20" name="msg" rows="3" aria-label="Комментарий" placeholder="Комментарий: тема музея, город, помещение, сроки"></textarea></label>
+      <label class="mz-ok t14"><input type="checkbox" name="ok"> Я согласен на обработку персональных данных и с политикой конфиденциальности</label>
+      <button class="btn-o light" type="submit">отправить заявку</button>
+      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="ft f9">
+  <div class="f9-top">
+    <p class="f9-addr">Санкт-Петербург,<br>Торфяная дорога, 7Ф, офис 1114</p>
+    <div class="f9-col"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#">проекты</a><a href="#">компания</a></div>
+    <div class="f9-col"><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></div>
+    <div class="f9-con"><a href="tel:+78124570862">+7 (812) 457-08-62 (СПб)</a><a href="tel:+74951330163">+7 (495) 133-01-63 (МСК)</a><a class="f9-mail" href="mailto:info@ascreen.ru">info@ascreen.ru</a></div>
+  </div>
+  <a class="f9-logo" href="#top" aria-label="Ascreen — наверх"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
+  <div class="f9-bot"><a href="https://ascreen.ru">политика конфиденциальности</a><a href="#">cookies</a><span>ООО «Аскрин» © 2001–2026</span><a href="#top" id="toTop">наверх ↑</a></div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const NB=' ', WS=/[ \t\r\n\f\v]+/g;
+const typo=t=>{for(let i=0;i<2;i++)t=t.replace(/(^|[  («„">])([а-яёА-ЯЁa-zA-Z]{1,2}|\d+)[ ]+/g,(m,a,w)=>a+w+NB);return t.replace(/[ ]+([—–])/g,NB+'$1')};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function splitCh(el){
+  if(!el.dataset.src)el.dataset.src=typo(el.innerHTML.replace(WS,' ').trim());
+  el.setAttribute('aria-label',el.textContent.replace(/\s+/g,' ').trim());
+  let i=0;
+  el.innerHTML=el.dataset.src.split(/<br\s*\/?>/i).map(part=>part.trim().split(/ +/).map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="ch" style="transition-delay:calc(var(--d,0ms) + ${(i++)*30}ms)">${esc(c)}</span>`).join('')}</span>`).join(' ')).join('<br>');
+  el.classList.add('split');
+}
+function splitLn(el){
+  if(!el.dataset.src){const d=document.createElement('div');d.innerHTML=el.innerHTML.replace(/<br\s*\/?>/gi,'   ');el.dataset.src=typo(d.textContent.replace(WS,' ').trim())}
+  const was=el.classList.contains('on');
+  el.innerHTML=el.dataset.src.split(' ').map(w=>w===' '?'<br>':`<span class="m">${esc(w)}</span>`).join(' ');
+  const lines=[];let top=null;
+  el.querySelectorAll('.m').forEach(m=>{const t=m.offsetTop;if(top===null||t>top+2){lines.push([]);top=t}lines[lines.length-1].push(m.textContent)});
+  el.innerHTML=lines.map((l,i)=>`<span class="lw"><span class="l" style="transition-delay:calc(var(--d,0ms) + ${i*80}ms)">${esc(l.join(' '))}</span></span>`).join('');
+  el.classList.add('split'); if(was)el.classList.add('on');
+}
+
+/* колонки сетки vol.6: 9 колонок, промежуток 24, поля 20 — линии: кол. 5 (--ct), кол. 7 (--cc), кол. 8 (--cl) */
+function measureCols(){
+  const rs=document.documentElement.style;
+  if(innerWidth>900){const W=document.documentElement.clientWidth,G=20,U=24,cw=(W-2*G-8*U)/9,col=i=>G+i*(cw+U);
+    rs.setProperty('--ct',col(4)+'px');rs.setProperty('--cc',col(6)+'px');rs.setProperty('--cl',col(7)+'px');rs.setProperty('--c3',col(2)+'px');rs.setProperty('--colw',cw+'px')}
+  else ['--ct','--cc','--cl','--c3','--colw'].forEach(v=>rs.removeProperty(v));
+}
+measureCols();
+
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.row').forEach(p=>io.observe(p));
+
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
+  document.querySelectorAll('[data-split=ch]').forEach(splitCh);
+  document.querySelectorAll('[data-split=ln]').forEach(splitLn);
+  requestAnimationFrame(()=>document.querySelectorAll('.chead [data-split]').forEach(e=>e.classList.add('on')));
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));io2.unobserve(e.target)}}),{threshold:.25});
+  const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io3.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('main [data-split]').forEach(x=>{if(!x.closest('.chead'))io3.observe(x)});
+});
+let rz;addEventListener('resize',()=>{measureCols();clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('[data-split=ln].split').forEach(splitLn),200)});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.1,smoothWheel:true}):null;
+if(lenis){const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+function scrollToY(y){if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+const hdr=document.getElementById('hdr'),ctaB=document.getElementById('ctaBlock');
+const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggle('plain',[ctaB,ftEl].some(el=>{const r=el.getBoundingClientRect();return r.top<81&&r.bottom>0}))};
+
+/* ===== создание музеев: первый экран → карусель, перетаскивание, форма ===== */
+{
+const hero=document.getElementById('mzHero'),top=document.getElementById('mzTop'),car=document.getElementById('mzCar'),track=document.getElementById('mzTrack'),cnt=document.getElementById('mzCount');
+const slides=[...track.children],first=slides[0];
+const cl=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let dx=0;
+function hero0(){const k=document.documentElement.clientWidth/1440;return {x:20,y:520*k,w:document.documentElement.clientWidth-40,h:788*k}}
+/* фаза 1: крупное фото (1400×788) сжимается до 990×557, соседи подтягиваются, заголовок уходит вверх и сереет;
+   фаза 2: та же лента слайдов просто едет влево по скроллу, пока последний слайд не дойдёт до правого края */
+const h1=top.querySelector('h1'),lede=top.querySelector('.mz-lede'),crumb=top.querySelector('.crumb'),big=track.querySelector('.big'),cb=car.querySelector('.mz-car-b');
+let P1=0,SH=0;
+function layout(){
+  if(innerWidth<=900){hero.style.height='';return}
+  const k=document.documentElement.clientWidth/1440,cw=document.documentElement.clientWidth;
+  const by=Math.max(260*k,Math.min(401*k,innerHeight-557*k-70));
+  car.style.top=by+'px';
+  track.style.marginLeft=((cw-990*k)/2-big.offsetLeft)+'px';
+  track.style.transformOrigin=big.offsetLeft+'px 0';
+  SH=Math.max(0,track.scrollWidth+parseFloat(track.style.marginLeft)-(cw-20));
+  P1=innerHeight;hero.style.height=(innerHeight+P1+SH)+'px';
+}
+function frame(){
+  if(innerWidth<=900){hero.classList.add('done');return}
+  const k=document.documentElement.clientWidth/1440,cw=document.documentElement.clientWidth;
+  const y=-hero.getBoundingClientRect().top,p1=ease(cl(y/P1)),sx=cl((y-P1)/Math.max(1,SH))*SH;
+  const by=parseFloat(car.style.top)||401*k,B={x:(cw-990*k)/2,y:by,w:990*k},A=hero0();
+  const s=lerp(A.w/B.w,1,p1),tx=lerp(A.x-B.x,0,p1),ty=lerp(A.y-B.y,0,p1);
+  track.style.transform=`translate3d(${tx-sx}px,${ty}px,0) scale(${s})`;
+  [...track.children].forEach(el=>{if(el!==big)el.style.setProperty('--o',cl(p1*6))});
+  top.style.transform=`translate3d(0,${-236*k*p1}px,0)`;
+  const g=Math.round(lerp(16,200,p1));h1.style.color=`rgb(${g},${g},${g})`;
+  crumb.style.opacity=1-p1;
+  cb.style.setProperty('--o',cl(p1*2-1));
+  /* счётчик — слайд ближе всего к центру экрана */
+  let best=big,bd=1e9;[...track.children].forEach(el=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cw/2);if(d<bd){bd=d;best=el}});
+  cnt.textContent=String(best.dataset.n).padStart(2,'0')+' / '+String(track.children.length).padStart(2,'0');
+  hero.classList.toggle('done',p1>=1);
+}
+addEventListener('load',layout);addEventListener('resize',layout);layout();setTimeout(layout,500);
+function drag(el,get,set){let sx=0,s0=0,on=false,moved=0;
+  el.addEventListener('pointerdown',e=>{on=true;moved=0;sx=e.clientX;s0=get();el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!on)return;moved=Math.max(moved,Math.abs(e.clientX-sx));set(s0+e.clientX-sx)});
+  el.addEventListener('pointerup',()=>{on=false;el.classList.remove('drag')});
+  el.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true)}
+/* силовая линия: теги стадий начинаются там же, где текст «обсудить проект» в шапке (сверяем каждый кадр — шапка меняет вид на узких окнах и после загрузки шрифта) */
+{const root=document.documentElement;let tx=null;
+ (function f(){const c=document.querySelector('a.cta'),t=[...document.querySelectorAll('.mz-tags')].find(x=>x.offsetWidth);
+  if(c&&t){const rg=document.createRange();rg.selectNodeContents(c);const cr=rg.getBoundingClientRect(),tr=t.getBoundingClientRect(),d=cr.left-tr.left;
+   if(Math.abs(d)>.5&&tr.width){const sc=t.offsetWidth/tr.width,cur=parseFloat(getComputedStyle(t).left)||0;tx=cur+d*sc;root.style.setProperty('--tagX',tx+'px')}}
+  requestAnimationFrame(f)})()}
+/* ---- люди команды: активное — имя, ближайшее к центру экрана (как dontmatter.eu/about) ---- */
+{
+const tp=document.getElementById('tp'), tpItems=[...tp.querySelectorAll('.tp-i')], tpImgs=[...document.querySelectorAll('#tpPh img')], tpN=document.getElementById('tpN');
+let tpAct=-1;
+/* логика dontmatter.eu/about: пока секция на экране, активен человек, чья строка ближе к центру экрана
+   (с порогом 32px против дрожания); при входе — сразу, дальше — по одному шагу не чаще 260 мс; при выходе — всё гаснет */
+let tpIn=false,tpQ=-1,tpLast=0;
+function tpSet(i){tpAct=i;tpLast=performance.now();
+  tpItems.forEach((li,k)=>{li.classList.toggle('on',k===i);li.querySelector('.pv').tabIndex=k===i?0:-1});
+  tpImgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+  tpN.textContent=String(i+1).padStart(2,'0')+' / '+String(tpItems.length).padStart(2,'0')}
+function tpFrame(now){
+  const r=tp.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=innerHeight){
+    if(tpIn){tpIn=false;tpAct=-1;tp.classList.remove('is-active');tpItems.forEach(li=>li.classList.remove('on'))}
+  }else{
+    const c=innerHeight/2,mid=li=>{const b=li.getBoundingClientRect();return b.top+b.height/2};
+    let best=0,bd=1e9;tpItems.forEach((li,i)=>{const d=Math.abs(mid(li)-c);if(d<bd){bd=d;best=i}});
+    if(tpAct>=0&&best!==tpAct&&bd>=Math.abs(mid(tpItems[tpAct])-c)-32)best=tpAct;
+    if(!tpIn){tpIn=true;tp.classList.add('is-active');tpSet(best)}
+    else if(best!==tpAct&&now-tpLast>=260)tpSet(tpAct+(best>tpAct?1:-1));
+  }
+  requestAnimationFrame(tpFrame);
+}
+tpItems.forEach(li=>li.firstElementChild.addEventListener('click',()=>{const b=li.getBoundingClientRect(),y=scrollY+b.top+b.height/2-innerHeight/2;
+  try{if(typeof lenis!=='undefined'&&lenis){lenis.scrollTo(y,{duration:1});return}}catch(e){} scrollTo({top:y,behavior:'smooth'})}));
+requestAnimationFrame(tpFrame);
+}
+/* 04 стройка: заявление заливается чёрным по словам по мере прокрутки */
+{const fp=document.getElementById('mzFill');if(fp){const ws=[...fp.querySelectorAll('span')];
+ (function f(){const r=fp.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h*.85-r.top)/(h*.85-h*.35+r.height*.3)));
+  const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n));requestAnimationFrame(f)})()}}
+
+/* стадии: шаг = innerHeight скролла; p — доля открытия очередной стадии (линейно от скролла, плавность — от Lenis, как у akaru) */
+const stw=document.querySelector('.mz-stw'), stg=[...document.querySelectorAll('.mz-st')];
+function stFrame(){
+  if(innerWidth<=900)return;
+  const H=innerHeight, y=-stw.getBoundingClientRect().top;
+  stg.forEach((st,i)=>{if(!i)return;
+    const p=cl((y-(i-1)*H)/H), t=(1-p)*100;
+    st.style.clipPath=`inset(${t.toFixed(3)}% 0% 0%)`;
+    const ic=st.querySelector('.mz-imc');ic.style.clipPath=`inset(${t.toFixed(3)}% ${(t/4).toFixed(3)}% 0%)`;
+    const im=ic.querySelector('img');if(im)im.style.transform=`scale(${(1+.3*p).toFixed(4)})`;
+  });
+}
+const tick=()=>{frame();stFrame();requestAnimationFrame(tick)};requestAnimationFrame(tick);
+/* форма: проверка без отправки */
+const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
+fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
+  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Не получилось отправить. Попробуйте ещё раз или напишите на info@ascreen.ru.'});
+}
+
+if(lenis)lenis.on('scroll',onScroll); else addEventListener('scroll',onScroll,{passive:true});
+document.getElementById('down').addEventListener('click',()=>scrollToY(document.querySelector('.mz-plan').offsetTop-81));
+document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault();scrollToY(ctaB.offsetTop)});
+document.getElementById('toTop').addEventListener('click',e=>{e.preventDefault();scrollToY(0)});
+
+/* форма — маска телефона, демо-подтверждение */
+if(document.getElementById('ctaForm')){const f=document.getElementById('ctaForm'),ph=document.getElementById('ctaPhone'),ag=document.getElementById('ctaAgree'),msg=document.getElementById('ctaMsg');
+ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
+  const p=d.slice(1);let o='+7';if(p.length)o+=' ('+p.slice(0,3);if(p.length>=3)o+=')';if(p.length>3)o+=' '+p.slice(3,6);if(p.length>6)o+='-'+p.slice(6,8);if(p.length>8)o+='-'+p.slice(8,10);ph.value=o});
+f.addEventListener('submit',e=>{e.preventDefault();
+  if(ph.value.replace(/\D/g,'').length!==11){msg.textContent='введите номер телефона полностью';ph.focus();return}
+  if(!ag.checked){msg.textContent='нужно согласие на обработку персональных данных';return}
+  msg.textContent='спасибо! это демо-страница: заявка никуда не отправлена'});}
+
+}
+</script>
+<style>
+/* калькулятор — выезжающая панель справа, стили сайта: Inter, #101010, серые подписи, красный бренд */
+.calc-scrim{position:fixed;inset:0;z-index:60;background:rgba(16,16,16,.5);opacity:0;transition:opacity .5s var(--p3,ease)}
+.calc-scrim.on{opacity:1}
+.calc{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(50vw,100%);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#101010;padding:20px 20px 56px;transform:translateX(101%);visibility:hidden;transition:transform .7s var(--io,cubic-bezier(.76,0,.24,1)),visibility 0s .7s;font:500 14px/22px Inter,system-ui,sans-serif;outline:none}
+.calc.on{transform:none;visibility:visible;transition:transform .7s var(--io,cubic-bezier(.76,0,.24,1))}
+.calc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.calc-x{position:absolute;top:20px;right:20px;width:52px;height:52px;display:grid;place-items:center;border:1px solid #101010!important;font:400 24px/1 Inter,sans-serif!important;transition:background .3s,color .3s}
+.calc-x:hover{background:#101010!important;color:#fff!important}
+.calc-h{margin:56px 0 0;max-width:calc((100% - 72px) / 4 * 3 + 48px);font:400 40px/40px Inter,sans-serif}
+.calc-lead{margin:24px 0 0;max-width:calc((100% - 72px) / 4 * 3 + 48px);font:400 20px/28px Inter,sans-serif;color:#8c8c8c}
+.calc-step{margin-top:40px;padding-top:12px;border-top:1px solid #eaeaea}
+.calc-k{margin:0 0 20px;color:#8c8c8c}
+.calc-k span{margin-left:12px;color:#c4c4c4}
+
+.calc-area{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.calc-in{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #101010}
+.calc-in input{width:160px;border:0;padding:0 0 4px;background:none;color:#101010;font:400 40px/40px Inter,sans-serif;outline:none;-moz-appearance:textfield}
+.calc-in input::-webkit-inner-spin-button,.calc-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.calc-in span{font:400 20px/28px Inter,sans-serif;color:#8c8c8c}
+.calc-pre,.calc-depth{display:flex;gap:8px;margin-left:auto}
+.calc-pre button,.calc-depth button{height:40px;padding:0 16px!important;border:1px solid #d0d0d0!important;transition:border-color .3s,background .3s,color .3s}
+.calc-pre button:hover,.calc-depth button:hover{border-color:#101010!important}
+.calc-pre button.on,.calc-depth button.on{background:#101010!important;border-color:#101010!important;color:#fff!important}
+.calc-depth{margin:20px 0 0}
+
+.calc-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.calc-tiers button{border:1px solid #eaeaea!important;background:#fff!important;text-align:left;padding:16px!important;display:flex;flex-direction:column;gap:4px;min-height:148px;transition:background .3s,color .3s}
+.calc-tiers b{font:400 40px/40px Inter,sans-serif;margin-bottom:12px}
+.calc-tiers span{color:#8c8c8c;transition:color .3s}
+.calc-tiers button:hover{background:#f4f4f2!important}
+.calc-tiers button[aria-checked="true"]{background:#101010!important;color:#fff!important}
+.calc-tiers button[aria-checked="true"] span{color:rgba(255,255,255,.7)}
+.calc-ex{margin:16px 0 0;min-height:44px;color:#8c8c8c}
+.calc-ex b{font-weight:500;color:#101010}
+
+.calc-prod{border-bottom:1px solid #eaeaea}
+.calc-prod:last-child{border-bottom:0}
+.calc-ph{display:flex;align-items:center;gap:20px;padding:16px 0}
+.calc-chk{flex:1;display:flex!important;align-items:center;gap:16px;text-align:left;font:400 20px/28px Inter,sans-serif!important}
+.calc-chk i{flex:none;width:20px;height:20px;border:1px solid #101010;display:grid;place-items:center}
+.calc-prod.on .calc-chk i::after{content:"";width:10px;height:10px;background:#101010}
+.calc-pr{white-space:nowrap;color:#8c8c8c}
+.calc-prod.on .calc-pr{color:#101010}
+.calc-more{height:32px;padding:0 12px!important;border:1px solid #d0d0d0!important;transition:border-color .3s}
+.calc-more:hover,.calc-more[aria-expanded="true"]{border-color:#101010!important}
+.calc-body{display:none;padding:0 0 24px 36px}
+.calc-prod.open .calc-body{display:block}
+.calc-desc{margin:0;max-width:none;font:500 14px/22px Inter,sans-serif}
+.calc-dnote{margin:12px 0 0;color:#8c8c8c}
+.calc-sub{margin-top:24px;padding-left:16px;border-left:1px solid #101010}
+.calc-sub h3{margin:0 0 4px;font:500 14px/22px Inter,sans-serif}
+.calc-sub p{margin:0 0 8px;color:#8c8c8c}
+.calc-sub ul{margin:0;padding:0;list-style:none}
+.calc-sub li{position:relative;padding-left:16px}
+.calc-sub li::before{content:"—";position:absolute;left:0;color:#8c8c8c}
+
+.calc-total{margin-top:40px;padding:24px;background:#101010;color:#fff}
+.calc-total .calc-k{color:rgba(255,255,255,.7);margin-bottom:12px}
+.calc-val{margin:0;font:400 40px/40px Inter,sans-serif}
+.calc-hint{margin:12px 0 0;color:rgba(255,255,255,.7)}
+.calc-btn{display:flex;align-items:center;justify-content:center;height:68px;background:var(--red,#FF1D2E);color:#fff;font:400 20px/28px Inter,sans-serif;transition:background .3s}
+.calc-btn:hover{background:#101010}
+
+.calc-pres{display:flex;gap:20px;align-items:center;padding:20px;border:1px solid #eaeaea;transition:border-color .3s}
+.calc-pres:hover{border-color:#101010}
+.calc-pi{flex:none;width:40px;height:52px;border:1px solid #101010;display:grid;place-items:center;font-size:16px}
+.calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
+.calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
+.calc-person{display:flex;gap:20px;align-items:center}
+.calc-av{flex:none;width:80px;height:80px;background:#deded9}
+.calc-person span span{display:block;color:#8c8c8c}
+.calc-open{overflow:hidden}
+@media (max-width:900px){.calc{padding:24px 20px 40px;width:100%}.calc-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-pre{margin-left:0}}
+/* состав раздела — аккордеоны */
+.calc-accs{margin-top:20px;border-top:1px solid #eaeaea}
+.calc-acc{border-bottom:1px solid #eaeaea}
+.calc-acc summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:12px 0;cursor:pointer;list-style:none;font:500 14px/22px Inter,sans-serif;color:#101010}
+.calc-acc summary::-webkit-details-marker{display:none}
+.calc-acc summary i{flex:none;position:relative;width:12px;height:12px}
+.calc-acc summary i::before,.calc-acc summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .3s}
+.calc-acc summary i::after{transform:rotate(90deg)}
+.calc-acc[open] summary i::after{transform:rotate(0)}
+.calc-acc summary:hover{opacity:.6}
+.calc-acc p{margin:0;padding:0 36px 16px 0;color:#8c8c8c}
+
+/* попап по сетке: окно с колонки 6 (линия --ct) до правого края, шапка сайта остаётся видна поверх */
+.calc{left:calc(var(--ct,50vw) - var(--gut,24px))!important;right:0!important;width:auto!important;padding:140px var(--g,20px) 56px var(--gut,24px)!important}
+.calc-scrim{background:rgba(16,16,16,.6)!important}
+.calc-x{display:none!important}
+.calc-h{margin-top:0!important}
+html.calc-open .hdr{z-index:1002!important;mix-blend-mode:normal!important;color:#fff!important}
+html.calc-open .hdr .hlink.hcalc,html.calc-open .hdr .burger{color:#101010!important}
+html.calc-open .cta{z-index:1003!important}
+html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
+/* две гарнитурные ступени: 40/40 и 14/22 */
+.calc-lead,.calc-chk,.calc-btn,.calc-pres b,.calc-person b,.calc-in span{font:500 14px/22px Inter,sans-serif!important}
+.calc-in input{font:400 40px/40px Inter,sans-serif!important}
+.calc-chk i{width:16px!important;height:16px!important}
+.calc-prod.on .calc-chk i::after{width:8px!important;height:8px!important}
+.calc-chk{gap:12px!important}
+.calc-body{padding-left:28px!important}
+@media(max-width:900px){.calc{left:0!important;padding:96px 20px 40px!important}}
+</style>
+<!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
+<div class="calc-scrim" id="calcScrim" hidden></div>
+<aside class="calc" id="calc" role="dialog" aria-modal="true" aria-labelledby="calcH" aria-hidden="true" data-lenis-prevent tabindex="-1">
+  <button class="calc-x" type="button" data-calc-close aria-label="Закрыть калькулятор">×</button>
+  <h2 class="calc-h" id="calcH">калькулятор вашего наследия</h2>
+  <p class="calc-lead">Порядок цифр можно назвать сразу — по&nbsp;площади, глубине проработки и&nbsp;составу работ. Точный бюджет считается на&nbsp;проектировании.</p>
+
+  <section class="calc-step">
+    <p class="calc-k">площадь<span>шаг 1</span></p>
+    <div class="calc-area">
+      <label class="calc-in"><input id="calcArea" type="number" value="400" min="10" step="10" inputmode="numeric" aria-label="Площадь, м²"><span>м²</span></label>
+      <div class="calc-pre" role="group" aria-label="Быстрый выбор площади">
+        <button type="button" data-a="150">150</button><button type="button" data-a="400">400</button><button type="button" data-a="700">700</button><button type="button" data-a="1500">1500</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">класс объекта<span>шаг 2</span></p>
+    <div class="calc-tiers" role="radiogroup" aria-label="Класс объекта">
+      <button type="button" role="radio" data-t="0"><b>S</b><strong>до 150 м²</strong><span>входная зона, точечная инсталляция</span></button>
+      <button type="button" role="radio" data-t="1"><b>M</b><strong>150–400 м²</strong><span>корпоративный музей</span></button>
+      <button type="button" role="radio" data-t="2"><b>L</b><strong>400–1000 м²</strong><span>музей с&nbsp;изготовленными механизмами</span></button>
+      <button type="button" role="radio" data-t="3"><b>XL</b><strong>от 1000 м²</strong><span>музейный комплекс, павильон</span></button>
+    </div>
+    <p class="calc-ex" id="calcEx" aria-live="polite"></p>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">что входит<span>шаг 3</span></p>
+
+    <div class="calc-prod on" data-p="0">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>концепция</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Первый оплачиваемый этап: о&nbsp;чём пространство и&nbsp;как оно устроено — до&nbsp;сметы.</p>
+        <div class="calc-depth" role="group" aria-label="Глубина проработки"><button type="button" data-d="0" class="on">эскизная</button><button type="button" data-d="1">полная</button></div>
+        <p class="calc-dnote" id="calcDnote"></p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>содержание<i aria-hidden="true"></i></summary><p>Цели и&nbsp;аудитория, анализ фондов, главная идея и&nbsp;структура, сценарий и&nbsp;драматургия, тематико-экспозиционный план.</p></details>
+        <details class="calc-acc"><summary>архитектура и&nbsp;дизайн<i aria-hidden="true"></i></summary><p>Обмеры и&nbsp;зонирование, экспонирование и&nbsp;витрины, графика и&nbsp;интерфейсы, визуализация и&nbsp;3D, свет, фирменный стиль экспозиции.</p></details>
+        <details class="calc-acc"><summary>инсталляции и&nbsp;контент<i aria-hidden="true"></i></summary><p>Перечень и&nbsp;сценарии инсталляций, конструктив и&nbsp;оборудование, цифровой и&nbsp;нецифровой контент, промдизайн до&nbsp;прототипа.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod on" data-p="1">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>проектирование</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Стадия П и&nbsp;рабочая документация — по&nbsp;ним строят и&nbsp;закупают.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>проект мультимедиа<i aria-hidden="true"></i></summary><p>Пояснительная записка, функциональные схемы, планы оборудования, ведомости.</p></details>
+        <details class="calc-acc"><summary>задания смежникам<i aria-hidden="true"></i></summary><p>Электроснабжение, ЛВС, микроклимат, освещение, аппаратная.</p></details>
+        <details class="calc-acc"><summary>координация со&nbsp;зданием<i aria-hidden="true"></i></summary><p>Нагрузки, перегородки, полы и&nbsp;потолки, инженерные системы, серверные.</p></details>
+        <details class="calc-acc"><summary>рабочая документация<i aria-hidden="true"></i></summary><p>Чертежи нетиповых изделий для&nbsp;производства.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod on" data-p="2">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="true"><i></i>реализация</button><span class="calc-pr">____ ₽/м²</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Изготовление, поставка, монтаж и&nbsp;пусконаладка — основная часть бюджета и&nbsp;срока.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>производство<i aria-hidden="true"></i></summary><p>Инсталляции и&nbsp;нетиповые механизмы на&nbsp;собственной базе.</p></details>
+        <details class="calc-acc"><summary>оборудование<i aria-hidden="true"></i></summary><p>Мультимедиа и&nbsp;витринные комплексы.</p></details>
+        <details class="calc-acc"><summary>контент<i aria-hidden="true"></i></summary><p>Видео, графика, приложения, озвучивание.</p></details>
+        <details class="calc-acc"><summary>монтаж и&nbsp;запуск<i aria-hidden="true"></i></summary><p>Монтаж, пусконаладка, оформление пространства, обучение персонала.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-prod" data-p="3">
+      <div class="calc-ph"><button type="button" class="calc-chk" aria-pressed="false"><i></i>сервис</button><span class="calc-pr">____ ₽/м² в год</span><button type="button" class="calc-more" aria-expanded="false">состав</button></div>
+      <div class="calc-body">
+        <p class="calc-desc">Абонентское обслуживание той&nbsp;же службой, что проектировала и&nbsp;монтировала объект.</p>
+        <div class="calc-accs">
+        <details class="calc-acc"><summary>гарантия<i aria-hidden="true"></i></summary><p>Гарантийные обязательства и&nbsp;плановая профилактика.</p></details>
+        <details class="calc-acc"><summary>поддержка и&nbsp;ремонт<i aria-hidden="true"></i></summary><p>Техническая поддержка и&nbsp;ремонт.</p></details>
+        <details class="calc-acc"><summary>обновления<i aria-hidden="true"></i></summary><p>Программная часть и&nbsp;контент.</p></details>
+        <details class="calc-acc"><summary>модернизация<i aria-hidden="true"></i></summary><p>Замена снятого с&nbsp;производства оборудования.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="calc-total">
+    <p class="calc-k">порядок бюджета</p>
+    <p class="calc-val">от ____ до ____ ₽</p>
+    <p class="calc-hint" id="calcHint" aria-live="polite"></p>
+  </div>
+  <a class="calc-btn" href="#">заполнить бриф — восемь вопросов</a>
+
+  <section class="calc-step">
+    <p class="calc-k">если считать пока рано</p>
+    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a>
+  </section>
+
+  <section class="calc-step">
+    <p class="calc-k">поговорить с&nbsp;человеком</p>
+    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div>
+  </section>
+</aside>
+<script>
+/* калькулятор: открытие из шапки, выбор класса, состав работ */
+(()=>{
+  const box=document.getElementById('calc'),scrim=document.getElementById('calcScrim');
+  if(!box)return;
+  const L=()=>{try{return typeof lenis!=='undefined'?lenis:null}catch(e){return null}};
+  let back=null;
+  const open=e=>{e&&e.preventDefault();if(box.classList.contains('on')){shut();return}back=document.activeElement;scrim.hidden=false;
+    requestAnimationFrame(()=>{scrim.classList.add('on');box.classList.add('on')});
+    box.setAttribute('aria-hidden','false');document.documentElement.classList.add('calc-open');
+    const l=L();l&&l.stop&&l.stop();setTimeout(()=>box.focus(),50)};
+  const shut=()=>{if(!box.classList.contains('on'))return;
+    scrim.classList.remove('on');box.classList.remove('on');box.setAttribute('aria-hidden','true');
+    document.documentElement.classList.remove('calc-open');const l=L();l&&l.start&&l.start();
+    setTimeout(()=>{scrim.hidden=true},500);back&&back.focus&&back.focus()};
+  document.querySelectorAll('[data-calc]').forEach(a=>a.addEventListener('click',open));
+  box.querySelector('[data-calc-close]').addEventListener('click',shut);
+  scrim.addEventListener('click',shut);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+  const EX=['<b>примеры:</b> зона ресепшен ГК «Дикси» — 18&nbsp;м², входная зона центрального офиса ТГК-1',
+    '<b>примеры:</b> музей ВК «Факел Ямал», ИВЦ ПАО «Электроприбор», музей авиадвигателей «ОДК-Климов»',
+    '<b>примеры:</b> музей ФК «Спартак-Москва», павильон «Нефть» на&nbsp;ВДНХ, корпоративный музей «Лукойл»',
+    '<b>примеры:</b> «Вселенная воды» — 1500&nbsp;м², музей «Газпром трансгаз Томск», экспозиция «История денег»'];
+  const DEPTH=['Эскизная — 30 позиций: идея, структура, зонирование, стайлборд, перечень инсталляций, 3D.','Полная — 90 позиций: плюс партитура, развёртки, состав каждой инсталляции, контент и&nbsp;координация со&nbsp;зданием.'];
+  let ct=1,cd=0;
+  const tiers=[...box.querySelectorAll('[data-t]')],prods=[...box.querySelectorAll('.calc-prod')],
+    area=box.querySelector('#calcArea'),pres=[...box.querySelectorAll('[data-a]')],depth=[...box.querySelectorAll('[data-d]')];
+  const calc=()=>{
+    tiers.forEach((b,i)=>b.setAttribute('aria-checked',i===ct));
+    box.querySelector('#calcEx').innerHTML=EX[ct];
+    box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
+    depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
+    const a=parseInt(area.value,10)||0;
+    pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
+    const n=prods.filter(p=>p.classList.contains('on')).length;
+    box.querySelector('#calcHint').textContent=n?`площадь ${a} м², класс ${['S','M','L','XL'][ct]}, выбрано разделов: ${n}. Цены подставляются позже — структура готова.`:'Выберите хотя бы один раздел.';
+  };
+  tiers.forEach((b,i)=>b.addEventListener('click',()=>{ct=i;calc()}));
+  depth.forEach((b,i)=>b.addEventListener('click',()=>{cd=i;calc()}));
+  pres.forEach(b=>b.addEventListener('click',()=>{area.value=b.dataset.a;calc()}));
+  area.addEventListener('input',calc);
+  prods.forEach(p=>{
+    const c=p.querySelector('.calc-chk'),m=p.querySelector('.calc-more');
+    c.addEventListener('click',()=>{c.setAttribute('aria-pressed',p.classList.toggle('on'));calc()});
+    m.addEventListener('click',()=>m.setAttribute('aria-expanded',p.classList.toggle('open')));
+  });
+  calc();
+})();
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
