@@ -107,6 +107,23 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 .rows{margin:0 calc(-1 * var(--g))}
 .row.on .yr,.row.on h2,.row.on .tp,.row.on .ci,.row.on .kl{opacity:1;transform:none}
+/* ---- новости: лента карточек как dontmatter.eu «What's new» — перетаскивание с инерцией, карточки в 2 колонки сетки, разная высота фото ---- */
+.nw{position:relative;z-index:2;background:#fff;padding:160px 0 160px;overflow:hidden}
+.nw-hd{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--g);margin-bottom:40px;font:500 14px/22px Inter,sans-serif}
+.nw-hd h2{margin:0;font:400 clamp(40px,4.17vw,60px)/1 Inter,sans-serif;letter-spacing:-.02em}
+.nw-all{margin-right:15px;color:#101010;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .3s}.nw-all:hover{border-color:currentColor}
+.nw-vp{padding:0 var(--g);cursor:grab;touch-action:pan-y}.nw-vp.drag{cursor:grabbing}
+.nw-t{display:flex;align-items:flex-start;gap:24px;width:max-content;will-change:transform;user-select:none}
+.nw-c{flex:0 0 calc(292.44 * var(--k))}
+.nw-c a{display:flex;flex-direction:column;color:#101010;text-decoration:none}
+.nw-im{position:relative;overflow:hidden;background:#deded9}
+.nw-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.215,.61,.355,1);pointer-events:none}
+.nw-c a:hover .nw-im img{transform:scale(1.05)}
+.nw-c h3{margin:20px 0 0;font:400 18px/24px Inter,sans-serif}
+.nw-cut{margin:12px 0 0;font:500 14px/22px Inter,sans-serif;color:#8c8c8c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw-m{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font:500 14px/22px Inter,sans-serif}.nw-m time{color:#8c8c8c}.nw-m span{color:#101010}
+.nw-rd{display:inline-flex;align-items:center;gap:8px}.nw-rd i{width:11px;height:11px;transition:transform .3s}.nw-rd svg{display:block;width:100%;height:100%;fill:currentColor}.nw-c a:hover .nw-rd i{transform:translate(2px,-2px)}
+@media(max-width:900px){.nw{padding:100px 0}.nw-c{flex-basis:72vw}.nw-all{position:static}}
 /* 05 другие новости */
 .more{padding:140px var(--g) 140px;border-top:1px solid #eaeaea}
 .more-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
@@ -226,7 +243,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     <div class="grid2 article">
       <aside class="side" aria-labelledby="sideH">
         <span class="muted" id="sideH">другие новости</span>
-        <ul class="nlist"><li><a href="https://ascreen.ru/tpost/k7dz9u69n1-samii-sovremennii-muzei-gaza-v-mire-nach" target="_blank" rel="noopener"><span class="muted">29 мая 2025</span>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</a></li><li><a href="https://ascreen.ru/tpost/jnrfog8z01-proekti-ascreen-stali-nominantami-vii-na" target="_blank" rel="noopener"><span class="muted">16 мая 2025</span>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</a></li><li><a href="https://ascreen.ru/tpost/pbnevajeo1-blokadnii-memorial-kamernaya-installyats" target="_blank" rel="noopener"><span class="muted">7 мая 2025</span>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</a></li><li><a href="https://ascreen.ru/tpost/yl383sor81-av-evolyutsiya-2025-v-sovremennih-multim" target="_blank" rel="noopener"><span class="muted">24 апреля 2025</span>AV-эволюция 2025 в современных мультимедийных пространствах</a></li><li><a href="https://ascreen.ru/tpost/jjin12t261-ekspert-ascreen-o-buduschem-media-kak-vr" target="_blank" rel="noopener"><span class="muted">7 апреля 2025</span>Эксперт Ascreen о будущем медиа: как VR-телеприсутствие, ИИ-контент и 3D-сканирование заменят реальность</a></li><li><a href="https://ascreen.ru/tpost/u03s4t7de1-v-novom-urengoe-otkrilsya-pervii-v-rossi" target="_blank" rel="noopener"><span class="muted">11 марта 2025</span>В Новом Уренгое открылся первый в России музей волейбола с виртуальными симуляторами и цифровым интерактивом</a></li></ul>
+        <ul class="nlist"><li><a href="index.html"><span class="muted">29 мая 2025</span>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</a></li><li><a href="index.html"><span class="muted">16 мая 2025</span>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</a></li><li><a href="index.html"><span class="muted">7 мая 2025</span>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</a></li><li><a href="index.html"><span class="muted">24 апреля 2025</span>AV-эволюция 2025 в современных мультимедийных пространствах</a></li><li><a href="index.html"><span class="muted">7 апреля 2025</span>Эксперт Ascreen о будущем медиа: как VR-телеприсутствие, ИИ-контент и 3D-сканирование заменят реальность</a></li><li><a href="index.html"><span class="muted">11 марта 2025</span>В Новом Уренгое открылся первый в России музей волейбола с виртуальными симуляторами и цифровым интерактивом</a></li></ul>
         <a class="all" href="../novosti/index.html">все новости →</a>
       </aside>
       <div class="text">
@@ -256,14 +273,17 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
     </div>
   </section>
 
-  <section class="more" aria-labelledby="mh">
-    <div class="more-h"><h2 id="mh">другие новости</h2><a href="../novosti/index.html">все новости →</a></div>
-    <div class="news">
-      <a class="nc" href="https://ascreen.ru/tpost/k7dz9u69n1-samii-sovremennii-muzei-gaza-v-mire-nach" target="_blank" rel="noopener"><div class="pic rv"><img src="img/o1.jpg" alt="" loading="lazy"></div><span class="d">29 мая 2025 · проекты</span><h3>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</h3></a>
-      <a class="nc" href="https://ascreen.ru/tpost/jnrfog8z01-proekti-ascreen-stali-nominantami-vii-na" target="_blank" rel="noopener"><div class="pic rv"><img src="img/o2.jpg" alt="" loading="lazy"></div><span class="d">16 мая 2025 · награды</span><h3>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</h3></a>
-      <a class="nc" href="https://ascreen.ru/tpost/pbnevajeo1-blokadnii-memorial-kamernaya-installyats" target="_blank" rel="noopener"><div class="pic rv"><img src="img/o3.jpg" alt="" loading="lazy"></div><span class="d">7 мая 2025 · проекты</span><h3>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</h3></a>
-    </div>
-  </section>
+  <section class="nw" id="nw" aria-labelledby="nwH">
+  <div class="nw-hd"><h2 id="nwH">другие новости</h2><a class="nw-all" href="../novosti/index.html">все новости →</a></div>
+  <div class="nw-vp" id="nwVp"><div class="nw-t" id="nwT">
+    <article class="nw-c"><a href="index.html" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="../novosti/img/o1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</h3><p class="nw-cut">В Новом Уренгое готовятся к созданию Музея газа по инициативе губернатора ЯНАО, экспозицию разрабатывает Ascreen. Открытие запланировано на середину 2026 года, к 50-летию города.</p><div class="nw-m"><time>29 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="index.html" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="../novosti/img/o2.jpg" alt="" loading="lazy" draggable="false"></div><h3>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</h3><p class="nw-cut">В число номинантов вошли музей ВК «Факел Ямал» в Новом Уренгое и информационно-выставочный центр завода «Электроприбор» в Тамбове. Итоги премии объявят осенью.</p><div class="nw-m"><time>16 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="../novosti/img/o3.jpg" alt="" loading="lazy" draggable="false"></div><h3>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</h3><p class="nw-cut">В «Левашовском хлебозаводе» открылась бесплатная экспозиция о блокаде Ленинграда. Видеомэппинг, архивы и звук показывают, как за годы блокады исчезли 3442 жителя соседних домов.</p><div class="nw-m"><time>7 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="index.html" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="../kejsy/img/spbgu.jpg" alt="" loading="lazy" draggable="false"></div><h3>AV-эволюция 2025 в современных мультимедийных пространствах</h3><p class="nw-cut">Виталий Морачевский подводит итоги выставки InfoComm China 2025. Главные тренды — качество и энергоэффективность LED-экранов и ИИ в AV-продуктах.</p><div class="nw-m"><time>24 апреля 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="../kejsy/img/nazarbaev.jpg" alt="" loading="lazy" draggable="false"></div><h3>Эксперт Ascreen о будущем медиа: как VR-телеприсутствие, ИИ-контент и 3D-сканирование заменят реальность</h3><p class="nw-cut">Андрей Клавдиев — о трендах выставки CPS 2025: ИИ-контенте, VR-телеприсутствии и 3D-сканировании. Технологии сокращают сроки и бюджеты, но рынку не хватает специалистов.</p><div class="nw-m"><time>7 апреля 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="index.html" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="../novosti/img/fakel.jpg" alt="" loading="lazy" draggable="false"></div><h3>В Новом Уренгое открылся первый в России музей волейбола с виртуальными симуляторами и цифровым интерактивом</h3><p class="nw-cut">Во Дворце спорта «Звездный» открылся музей ВК «Факел Ямал» площадью 211 м². Посетители могут отработать удар нападающего и сыграть матч против цифрового двойника.</p><div class="nw-m"><time>11 марта 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+  </div></div>
+</section>
 
   <section class="cta-block" id="ctaBlock" aria-label="Оставить заявку">
     <h2 data-split="ln">обсудим ваш<br>проект?</h2>
@@ -333,13 +353,28 @@ const intro=TX.intro.split('. ').slice(2).join('. ');
 const PULL=`<figure class="pull"><blockquote>«Технологии в буквальном смысле этого слова „заговорили“ с аудиторией на её языке»</blockquote><figcaption>Любовь Позднышева, заведующий ИВЦ</figcaption></figure>`;
 document.getElementById('text').innerHTML=`<p>${esc(typo(intro))}</p>`+TX.qa.map(([q,a],i)=>`<section class="qa"><h2>${esc(typo(q))}</h2><p>${esc(typo(a))}</p></section>`+(i===2?PULL:'')).join('');
 
+/* ---- новости: перетаскивание ленты с инерцией (как Swiper freeMode на dontmatter), горизонтальное колесо тачпада ---- */
+{
+const vp=document.getElementById('nwVp'),t=document.getElementById('nwT');
+let x=0,v=0,drag=false,sx=0,x0=0,lx=0,lt=0,moved=0;
+const min=()=>Math.min(0,vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)*2-t.scrollWidth);
+vp.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;sx=lx=e.clientX;x0=x;v=0;lt=performance.now();vp.classList.add('drag');vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();moved=Math.max(moved,Math.abs(e.clientX-sx));
+  let nx=x0+e.clientX-sx;const m=min();if(nx>0)nx*=.35;if(nx<m)nx=m+(nx-m)*.35;x=nx;v=(e.clientX-lx)/Math.max(1,now-lt)*16;lx=e.clientX;lt=now});
+const up=()=>{if(!drag)return;drag=false;vp.classList.remove('drag')};
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+vp.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+vp.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x-=e.deltaX;v=0}},{passive:false});
+(function f(){if(!drag){x+=v;v*=.92;const m=min();if(x>0){x+=(0-x)*.15;v=0}if(x<m){x+=(m-x)*.15;v=0}if(Math.abs(v)<.05)v=0}
+  t.style.transform=`translate3d(${x.toFixed(2)}px,0,0)`;requestAnimationFrame(f)})();
+}
 /* список «другие новости» начинается на уровне первого абзаца — под блоком автора */
 const sideEl=document.querySelector('.side'),txt0=document.querySelector('#text');
 const alignSide=()=>{sideEl.style.marginTop=innerWidth>900?(txt0.getBoundingClientRect().top-document.querySelector('.text').getBoundingClientRect().top)+'px':''};
 alignSide();addEventListener('resize',alignSide);if(document.fonts)document.fonts.ready.then(alignSide);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv,.row').forEach(p=>io.observe(p));
-document.querySelectorAll('.news .rv').forEach((p,i)=>{p.style.transitionDelay=p.querySelector('img').style.transitionDelay=i*90+'ms'});
+
 
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
   document.querySelectorAll('[data-split=ln]').forEach(splitLn);

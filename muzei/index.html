@@ -218,6 +218,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 .tp-r .pv{color:#101010;text-decoration:none;border-bottom:1px solid transparent}.tp-r .pv:hover{border-color:currentColor}
 .tp-n{position:fixed;right:var(--g);bottom:20px;font:500 14px/22px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}.tp.is-active .tp-n{opacity:1}
 @media(max-width:900px){.tp{display:block;padding:80px 0}.tp-ph,.tp-n{display:none}.tp-l{padding:0 var(--g)}.tp-i{opacity:1!important}.tp-r{grid-template-columns:1fr;row-gap:2px}.tp-r .pl,.tp-r .pv{opacity:1}}
+.mz-th{display:flex;flex-direction:column;gap:32px}.mz-th p{max-width:calc(608.89 * var(--k))}
 /* 03 замысел и проект */
 .mz-plan{padding:0}.mz-center{padding:0 var(--g)}
 /* стадии — как akaru/expertises: блок закреплён на экран (заголовок поверх), стадии лежат стопкой.
@@ -260,12 +261,12 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 @media(prefers-reduced-motion:reduce){.mz-strip-t{animation:none}}
 .mz-strip-t .pic{flex:0 0 calc(587 * var(--k));height:calc(440 * var(--k))}
 /* 05 открытие */
-.mz-open .mz-state{margin-top:0;color:#fff}
-.mz-open-g{display:grid;grid-template-columns:calc(608.89 * var(--k)) calc(292.44 * var(--k)) 1fr;column-gap:var(--gut);align-items:end}
-.mz-open-big{height:100%;min-height:calc(560 * var(--k))}.mz-open-sm{height:calc(390 * var(--k))}
-.mz-ast{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(255,255,255,.25)}
-.mz-ast li{display:grid;grid-template-columns:calc(134.22 * var(--k)) 1fr;column-gap:var(--gut);align-items:center;padding:40px 0;border-top:1px solid rgba(255,255,255,.25)}
-.mz-open-b{margin-top:64px;padding-left:calc(var(--cc) - var(--g))}
+.mz-open .mz-state{margin:0 0 80px;color:#101010}
+.mz-open-g{display:grid;grid-template-columns:calc(var(--ct) - var(--g) - var(--gut)) 1fr;column-gap:var(--gut);align-items:end}
+.mz-open-big{height:100%;min-height:calc(560 * var(--k))}
+.mz-ast{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(16,16,16,.2)}
+.mz-ast li{display:grid;grid-template-columns:calc(134.22 * var(--k)) 1fr;column-gap:var(--gut);align-items:center;padding:40px 0;border-top:1px solid rgba(16,16,16,.2)}
+.mz-open-b{margin-top:64px;padding-left:calc(var(--ct) - var(--g))}
 /* 06 годы спустя */
 .mz-years{display:grid;grid-template-columns:calc(608.89 * var(--k)) 1fr;column-gap:var(--gut)}
 .mz-years-p{margin:0}.mz-years-p .pic{height:calc(800 * var(--k))}.mz-years-p figcaption{margin-top:12px}
@@ -373,31 +374,18 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
     <div class="mz-strip-t" id="mzStrip"><div class="pic on"><img src="img/epribor.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/gps.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/boldino.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/ladoga.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/teatr.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/fakel.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/epribor.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/gps.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/boldino.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/ladoga.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/teatr.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/fakel.jpg" alt="" draggable="false"></div></div>
   </section>
 
-  <section class="mz-sec mz-dark mz-open" aria-label="Открытие">
+  <section class="mz-sec mz-open" aria-label="Открытие">
     <p class="t60 mz-state" data-split="ln">Проекции, звук, интерактив и управление — там, где они помогают рассказу. Подбираем их под содержание и помещение и связываем с остальной экспозицией.</p>
     <div class="mz-open-g">
       <div class="pic rv mz-open-big"><img src="img/fizika.jpg" alt="" loading="lazy"></div>
-      <div class="pic rv mz-open-sm"><img src="img/gps.jpg" alt="" loading="lazy"></div>
       <ul class="mz-ast"><li><span class="t40">✱</span><span class="t24">проекции и видеомэппинг</span></li><li><span class="t40">✱</span><span class="t24">интерактивные столы и экраны</span></li><li><span class="t40">✱</span><span class="t24">иммерсивные залы и круговое кино</span></li><li><span class="t40">✱</span><span class="t24">симуляторы и игры</span></li><li><span class="t40">✱</span><span class="t24">AR и VR</span></li><li><span class="t40">✱</span><span class="t24">контент и приложения</span></li></ul>
     </div>
-    <div class="mz-open-b"><a class="btn-o light" href="#">мультимедийное направление →</a></div>
+    <div class="mz-open-b"><a class="btn-o" href="#">мультимедийное направление →</a></div>
   </section>
 
-  <section class="mz-sec mz-years" aria-label="Годы спустя">
-    <figure class="mz-years-p"><div class="pic rv"><img src="img/ladoga.jpg" alt="" loading="lazy"></div><figcaption class="t14 mute">экспозиция «Старая Ладога» — [ДАННЫЕ: год открытия, на обслуживании ли сейчас]</figcaption></figure>
-    <div class="mz-years-t">
-      <span class="t14 mute">06 · годы спустя</span>
-      <p class="t40" data-split="ln">После открытия мы остаёмся. Сервисная служба следит за техникой, обновляет контент и обучает новых сотрудников музея — экспозиция живёт столько, сколько её смотрят.</p>
-      <dl class="mz-facts">
-        <div><dt class="t14 mute">объектов на обслуживании</dt><dd class="t40">[ДАННЫЕ: N]</dd></div>
-        <div><dt class="t14 mute">первый музей</dt><dd class="t40">[ДАННЫЕ: объект, заказчик, год открытия]</dd></div>
-        <div><dt class="t14 mute">что делает сервис</dt><dd class="t40">техника, контент, обучение персонала</dd></div>
-      </dl>
-    </div>
-  </section>
 
   <section class="mz-sec mz-team" aria-labelledby="mzTeamH" style="padding-bottom:0">
-    <div class="mz-h"><div><span class="t14 mute">07 · команда</span><h2 class="t60" id="mzTeamH" data-split="ch">у музея будет автор</h2></div><p class="t20" data-split="ln">С вами работает команда проекта, а не отдел продаж. Креативный директор ведёт музей от первого исследования до открытия.</p></div>
+    <div class="mz-th"><h2 class="t60" id="mzTeamH" data-split="ch">у музея будет автор</h2><p class="t20" data-split="ln">С вами работает команда проекта, а не отдел продаж. Креативный директор ведёт музей от первого исследования до открытия.</p></div>
 
   </section>
   <section class="tp" id="tp" aria-label="Люди команды">
