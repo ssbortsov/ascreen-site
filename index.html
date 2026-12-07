@@ -182,7 +182,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .wv-a{height:200vh}
 .wv-pin{position:sticky;top:0;height:100vh;z-index:2;pointer-events:none}
 .wv-frame{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#101010}
-.wv-list{position:relative;z-index:1;height:calc((1680 - 280 + 280) / 1440 * 100vw + 160px);margin-top:calc(-100vh + 280 / 1440 * 100vw)}
+.wv-list{position:relative;z-index:1;height:0}
 .wv-it{position:absolute;width:calc(454 / 1440 * 100vw);height:calc(280 / 1440 * 100vw);overflow:hidden;background:#eaeaea}
 .wv-it i{position:absolute;left:0;right:0;top:-15%;bottom:-15%;background:center/cover no-repeat;will-change:transform}
 @media(max-width:900px){.wv-it{width:calc(100vw - 40px);height:calc((100vw - 40px) * 280 / 454)}}
@@ -413,6 +413,44 @@ a.aw-a{cursor:pointer}
   .hdr,.cta{opacity:1;transition:none}
 }
 </style>
+<style id="mob">/* ===== мобильная версия главной (≤900px) ===== */
+@media(max-width:900px){
+html{overflow-x:clip}
+/* услуги: описание не налезает на «подробнее» */
+.txt{bottom:76px!important}
+.txt p{font-size:15px;line-height:1.45}
+/* кейсы: название переносится, внизу — только год и счётчик */
+.cs-t{font-size:34px!important;line-height:1.05!important}
+.cs-meta .c-k{display:none!important}
+/* как мы работаем: карточки идут стопкой одна под другой */
+.stages{padding:100px var(--g) 40px}
+.stages>h2{font-size:32px;line-height:1;margin-bottom:24px}
+.st{position:relative!important;top:auto!important;height:auto!important;padding:24px 0 40px;border-top:1px solid #eaeaea}
+.st-head,.st-img,.st-desc,.st-ex,.st-num{position:static!important;width:auto!important;left:auto!important;top:auto!important;bottom:auto!important}
+.st h3{font-size:28px;line-height:1.05;margin-bottom:8px}
+.st-img{height:auto!important;aspect-ratio:16/10;margin:20px 0}
+.st-desc{font-size:17px;line-height:1.45}
+.st-ex{margin-top:12px}
+.st-num{display:block;margin-top:12px;color:#8c8c8c}
+.st-hold{display:none}
+/* шторка с фото команды на телефоне не нужна — фото стоит над списком людей */
+.cur-fix{display:none!important}
+.tp{padding-top:0!important}
+.tp::before{content:"наша команда";display:flex;align-items:flex-end;box-sizing:border-box;height:75vh;padding:0 var(--g) 24px;margin-bottom:56px;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45)),url(img/team.jpg) 50% 30%/cover;color:#fff;font:400 40px/1 Inter,sans-serif;letter-spacing:-.02em}
+/* вопрос-ответ и форма: текст на всю ширину */
+.fq-l p,.fq-acc details p{max-width:none}
+.fq-acc summary{font-size:20px;line-height:28px}
+.fq-acc details p{font-size:17px;line-height:26px}
+.mz-form{padding:100px var(--g)!important}
+.mz-form .mz-h{margin-bottom:40px}
+.mz-form .mz-h>p{max-width:none}
+.mz-form .t60{font-size:36px}
+.mz-form .mz-f2{column-gap:0}
+.aw h2,.nw-hd h2,.prs h2{font-size:36px}
+.aw h2{margin-bottom:40px}
+.nw-hd{align-items:flex-end}
+}
+</style>
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true">
@@ -526,7 +564,7 @@ a.aw-a{cursor:pointer}
   <div class="st-list">
     <article class="st" style="--i:0">
       <div class="st-head"><h3 data-split="ln">сценарий</h3><div class="st-term" data-split="ln" style="--d:120ms">срок: 1–2 месяца</div></div>
-      <div class="st-img" id="stFirst"><img src="img/wave/w8.jpg" alt="" decoding="async"></div>
+      <div class="st-img" id="stFirst"><img src="img/wave/door.jpg" alt="" decoding="async"></div>
       <p class="st-desc" data-split="ln" style="--d:160ms">Изучаем архивы, коллекции и интервью, находим героев и сюжет. Выстраиваем драматургию маршрута: где посетитель входит в историю, где она поворачивает, чем заканчивается. Для AV-проектов на этом этапе описываем сценарии использования зала.</p>
       <p class="st-ex" data-split="ln" style="--d:260ms">Пример: в музее ЛУКОЙЛ ротонды керосина и бензина стали поворотами маршрута.</p>
       <span class="st-num">01</span>
@@ -936,72 +974,39 @@ let histDist=0;
 function sizeHist(){histDist=Math.max(0,histTrack.scrollWidth-innerWidth);hist.style.height=`calc(100vh + ${histDist}px)`}
 sizeHist();addEventListener('resize',sizeHist);
 const histIntro=histTrack.querySelector('.hist-intro'), histBreak=histTrack.querySelector('.hist-break i'), histDoor=histTrack.querySelector('.hist-door i'), hPin=hist.querySelector('.hist-pin');
-/* ---- волна фото (Frame 123, как на savor): крупный кадр сжимается в первое фото, остальные идут лесенкой и скроллятся ---- */
+/* ---- переход в «как мы работаем»: крупное фото двери сжимается на месте и становится фото первой карточки этапов ---- */
 const wvA=document.getElementById('wvA'), wvFrame=document.getElementById('wvFrame'), wvList=document.getElementById('wvList');
-const WV=[[256,280,2],[375,560,3],[493,840,4],[374,1120,5],[256,1400,6],[138,1680,7]]; // x, y (Frame 123), файл
-wvList.innerHTML=WV.map(([x,y,n])=>`<div class="wv-it" style="--x:${x};--y:${y - 280}"><i style="background-image:url('img/wave/w${n}.jpg')"></i></div>`).join('');
-const wvIts=[...wvList.children];
+const wvImg=wvFrame.firstChild, stFirstEl=document.getElementById('stFirst'), stFirstImg=stFirstEl.querySelector('img');
+const stH2=document.querySelector('.stages>h2'), stCard1=stFirstEl.closest('.st');
+let wvLand=0;
 function layoutWave(){
-  const k=innerWidth/1440, mob=innerWidth<=900;
-  wvIts.forEach((el,i)=>{const [x,y]=WV[i];
-    if(mob){const h=(innerWidth-40)*280/454;el.style.left='20px';el.style.top=(i*h)+'px'}
-    else{el.style.left=x*k+'px';el.style.top=(y-280)*k+'px'}});
-  // последнее фото волны (Frame 123: 375, 1960, 569×360) — это фото первой карточки «как мы работаем»:
-  // блок этапов подложен так, чтобы его первое фото встало ровно в этот слот волны
-  if(mob)wvList.style.height=(WV.length*(innerWidth-40)*280/454+120)+'px';
-  else{const st=document.querySelector('.stages'), im=document.getElementById('stFirst');
-    const off=im.getBoundingClientRect().top-st.getBoundingClientRect().top;
-    wvList.style.height=Math.max(0,(1960-280)*k-off)+'px'}
+  // этапы подложены под закреплённый кадр так, что к концу сжатия фото первой карточки стоит внизу экрана (80px до края)
+  const H=innerHeight, st=document.querySelector('.stages'), mob=innerWidth<=900;
+  const off=mob?stFirstEl.getBoundingClientRect().top-st.getBoundingClientRect().top
+    :parseFloat(getComputedStyle(st).paddingTop)+stH2.offsetHeight+parseFloat(getComputedStyle(stH2).marginBottom)+stFirstEl.offsetTop;
+  const land=wvLand=mob?Math.round(H*.3):H-stFirstEl.offsetHeight-80;
+  wvList.style.height='0px';wvList.style.marginTop=(land-off-H)+'px';
 }
 layoutWave();addEventListener('resize',layoutWave);
-// после загрузки шрифтов высота заголовка этапов меняется — пересчитываем стык, чтобы фото шли вплотную
 fontsReady.then(()=>requestAnimationFrame(()=>requestAnimationFrame(layoutWave)));addEventListener('load',layoutWave);
-/* переход волна → «как мы работаем»: когда фото первой карточки (последнее фото волны) поднимается к своему месту,
-   фото волны выше гаснут, а тексты раздела проявляются; при скролле назад — наоборот */
-const stH2=document.querySelector('.stages>h2'), stCard1=document.getElementById('stFirst').closest('.st');
-let wvGlue=0, wvFold=0, wvExtra=0;
-function renderWaveHandoff(){
-  const H=innerHeight, top=document.getElementById('stFirst').getBoundingClientRect().top;
-  // склейка: волна всегда стоит вплотную над фото этапа — сдвигаем её на точную разницу (пока карточка не прилипла)
-  if(innerWidth>900&&stCard1.getBoundingClientRect().top>96.5){
-    const nat=wvIts[wvIts.length-1].getBoundingClientRect().bottom-wvGlue-wvExtra; wvGlue=top-nat}
-  else if(innerWidth<=900)wvGlue=0;
-  // фото волны сворачиваются справа налево, пока фото этапа встаёт на место
-  wvFold=cl((H*.8-top)/(H*.45));
-  const on=wvFold>.6;
-  // заголовок раздела проявляется, только когда фото волны над ним уже свернулись, и гаснет сразу, как только волна возвращается
-  setOn(stH2,innerWidth<=900||wvFold>.96); stCard1.querySelectorAll('[data-split]').forEach(el=>setOn(el,on));
-  stCard1.querySelectorAll('.st-head,.st-desc,.st-ex,.st-num').forEach(el=>{el.style.opacity=on?'':'0';el.style.transition='opacity .5s'});
-  // серые разделители этапов тоже появляются только в момент передачи — до этого фото ещё часть волны
-  [stCard1,stCard1.nextElementSibling].forEach(c=>{if(!c)return;c.style.transition='border-color .5s,box-shadow .5s';
-    c.style.borderTopColor=on?'':'transparent';c.style.boxShadow=on?'':'none'});
-  // белый фон карточки (22px над фото) до передачи прозрачный — иначе он перекрывает низ последнего фото волны и выглядит как зазор
-  stCard1.style.background=on?'':'transparent';
-}
 function renderWave(){
-  renderWaveHandoff();
-  const H=innerHeight, W=innerWidth, k=W/1440, mob=W<=900, r=wvA.getBoundingClientRect();
-  if(r.bottom<-H||r.top>H){if(wvList.getBoundingClientRect().bottom<0||r.top>H){if(r.top<-H){wvExtra=0;wvList.style.transform=wvGlue?`translate3d(0,${wvGlue.toFixed(2)}px,0)`:''}return}}
-  const t=cl(-r.top/H), e=t<.5?4*t*t*t:1-(-2*t+2)**3/2;
-  const fin=mob?[20,0,W-40,(W-40)*280/454]:[138*k,wvGlue,454*k,280*k]; // финал сжатия учитывает склейку — первое фото встаёт ровно над вторым
-  const box=[0,0,W,H].map((v,j)=>lerp(v,fin[j],e));
-  // волна: x каждого кадра зависит от того, где он сейчас на экране (Frame 123: 138 → 493 → 138 за 1680px),
-  // поэтому при скролле кадры не просто едут вверх, а «змейкой» перетекают вбок
-  const waveX=y=>(138+355*(1-Math.cos(2*Math.PI*y/(1680*k)))/2)*k;
-  if(!mob&&t>=1)box[0]=waveX(wvFrame.parentNode.getBoundingClientRect().top);
-  Object.assign(wvFrame.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});
-  // пока первое фото сжимается, фото волны снизу прижаты к его нижнему краю — без разрыва
-  const nat0=wvIts[0].getBoundingClientRect().top-wvGlue-wvExtra;
-  wvExtra=t<1?(wvFrame.parentNode.getBoundingClientRect().top+box[1]+box[3])-(nat0+wvGlue):0;
-  const sh=wvGlue+wvExtra; wvList.style.transform=sh?`translate3d(0,${sh.toFixed(2)}px,0)`:'';
-  const fd=cl(wvFold*1.5), fde=fd*fd*(3-2*fd); wvFrame.style.clipPath=fde>0?`inset(0 ${(fde*100).toFixed(2)}% 0 0)`:'';
-  wvIts.forEach((el,i)=>{const b=el.getBoundingClientRect();if(b.bottom<-H*.5||b.top>H*1.5)return;
-    if(!mob)el.style.left=waveX(b.top).toFixed(1)+'px';
-    // кадр разворачивается слева направо, пока поднимается от нижнего края до ~середины экрана
-    const rv=cl((H-b.top)/(H*.5)), re=1-(1-rv)**3;
-    const fi=cl(wvFold*1.5-(i+1)*.07), fie=fi*fi*(3-2*fi); // сворачивание справа налево, сверху вниз с небольшим отставанием
-    el.style.clipPath=`inset(0 ${(Math.max(1-re,fie)*100).toFixed(2)}% 0 0)`;
-    const pr=(b.top+b.height/2-H/2)/H;el.firstChild.style.transform=`translate3d(0,${(-pr*12).toFixed(2)}%,0)`})
+  const H=innerHeight, r=wvA.getBoundingClientRect(), t=cl(-r.top/H);
+  const e=t<.5?4*t*t*t:1-(-2*t+2)**3/2, done=t>=1;
+  if(r.top<H&&r.bottom>-H&&!done){
+    const s=stFirstEl.getBoundingClientRect(), tgt=[s.left,wvLand,s.width,s.height]; // кадр сжимается в неподвижную точку экрана, куда к концу приезжает карточка
+    const box=[0,0,innerWidth,H].map((v,j)=>lerp(v,tgt[j],e));
+    Object.assign(wvFrame.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'});
+    // поле параллакса (±10%) из ленты истории сходится к нулю — в конце кадрирование совпадает с фото карточки
+    wvImg.style.left=wvImg.style.right=(-10*(1-e)).toFixed(3)+'%';wvImg.style.transform='none';
+  }
+  wvFrame.style.visibility=done?'hidden':'';
+  // передача: пока фото сжимается, карточка этапа прозрачна и пуста; встало на место — проявляются заголовок и тексты
+  stFirstImg.style.visibility=done?'':'hidden'; stFirstEl.style.background=done?'':'transparent';
+  setOn(stH2,done); stCard1.querySelectorAll('[data-split]').forEach(el=>setOn(el,done));
+  stCard1.querySelectorAll('.st-head,.st-desc,.st-ex,.st-num').forEach(el=>{el.style.opacity=done?'':'0';el.style.transition='opacity .5s'});
+  [stCard1,stCard1.nextElementSibling].forEach(c=>{if(!c)return;c.style.transition='border-color .5s,box-shadow .5s';
+    c.style.borderTopColor=done?'':'transparent';c.style.boxShadow=done?'':'none'});
+  stCard1.style.background=done?'':'transparent';
 }
 function renderHist(){
   const top=hist.getBoundingClientRect().top;
@@ -1229,8 +1234,8 @@ addEventListener('scroll',()=>{if(!on)return;const el=document.elementFromPoint(
 const vp=document.getElementById('nwVp'),t=document.getElementById('nwT');
 let x=0,v=0,drag=false,sx=0,x0=0,lx=0,lt=0,moved=0;
 const min=()=>Math.min(0,vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)*2-t.scrollWidth);
-vp.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;sx=lx=e.clientX;x0=x;v=0;lt=performance.now();vp.classList.add('drag');vp.setPointerCapture(e.pointerId)});
-vp.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();moved=Math.max(moved,Math.abs(e.clientX-sx));
+vp.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;sx=lx=e.clientX;x0=x;v=0;lt=performance.now();vp._pid=e.pointerId});
+vp.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();moved=Math.max(moved,Math.abs(e.clientX-sx));if(moved>6&&!vp.classList.contains('drag')){vp.classList.add('drag');try{vp.setPointerCapture(vp._pid)}catch(_){}}if(moved<=6)return;
   let nx=x0+e.clientX-sx;const m=min();if(nx>0)nx*=.35;if(nx<m)nx=m+(nx-m)*.35;x=nx;v=(e.clientX-lx)/Math.max(1,now-lt)*16;lx=e.clientX;lt=now});
 const up=()=>{if(!drag)return;drag=false;vp.classList.remove('drag')};
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);

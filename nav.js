@@ -85,7 +85,7 @@ html.mopen .mnu li a{transform:none;transition-delay:calc(.25s + var(--i) * 50ms
 .mnu .ms a{color:#fff;text-decoration:none;transition:opacity .3s}.mnu .ms a:hover{opacity:.55}
 html.mopen .mnu .mc,html.mopen .mnu .ms{opacity:1}
 html.mopen{overflow:hidden}
-@media(max-width:900px){html.hb .cta{right:calc(var(--g,20px) + 52px + 12px)!important}.hlink{display:none!important}.mnu ol{left:20px;top:110px}.mnu .mc{display:none}.mnu .ms{left:20px}}
+@media(max-width:900px){html.hb .cta{left:auto!important;right:calc(var(--g,20px) + 52px + 8px)!important;top:29px!important;height:22px!important;padding:0!important;background:none!important;color:#fff!important;mix-blend-mode:difference!important}html.hb .cta span{mix-blend-mode:normal!important}html.mopen.hb .cta{mix-blend-mode:normal!important}.hlink{display:none!important}.mnu ol{left:20px;top:110px}.mnu .mc{display:none}.mnu .ms{left:20px}}
 `;
   document.head.appendChild(css);
   if(mode==='burger')document.documentElement.classList.add('hb');
@@ -126,3 +126,17 @@ html.mopen{overflow:hidden}
     else if(k)k.style.marginLeft='';
     requestAnimationFrame(f)})();
 })();
+
+/* «сделано в REB8T» — самая нижняя строка футера, мелко, по линии «обсудить проект» */
+(function(){
+  const bot=document.querySelector('.f9-bot');if(!bot||document.querySelector('.f9-made'))return;
+  const st=document.createElement('style');st.textContent='.f9-made{display:block;margin-top:16px;font:500 12px/16px Inter,sans-serif;color:rgba(255,255,255,.6)}.f9-made a{color:inherit;text-decoration:none;transition:color .3s}.f9-made a:hover{color:#fff;opacity:1}';document.head.appendChild(st);
+  const m=document.createElement('p');m.className='f9-made';m.style.margin='16px 0 0';m.innerHTML='<a href="https://rebooot.me" target="_blank" rel="noopener">сделано в REB8T</a>';bot.after(m);
+  (function f(){const c=document.querySelector('a.cta');
+    if(c&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);const cr=rg.getBoundingClientRect();const a=m.firstChild;const ar=a.getBoundingClientRect(),d=cr.left-ar.left;
+      if(Math.abs(d)>.5&&ar.width){const sc=a.offsetWidth/ar.width;m.style.paddingLeft=((parseFloat(m.style.paddingLeft)||0)+d*sc)+'px'}}
+    else m.style.paddingLeft='';
+    requestAnimationFrame(f)})();
+})();
+/* мобильная версия: общие поправки для всех страниц (≤900px) */
+(function(){const st=document.createElement('style');st.id='mob-common';st.textContent='@media(max-width:900px){html{overflow-x:clip}.filters .chip{flex:none}.nhead h1{max-width:none!important;font-size:44px!important;line-height:1!important}.ncut{max-width:none!important}.cta-row input{flex:none!important;height:56px!important;border-right:1px solid rgba(255,255,255,.7)!important}.cta-row button{height:56px}.filters{scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}';document.head.appendChild(st)})();

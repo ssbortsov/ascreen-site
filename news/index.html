@@ -358,8 +358,8 @@ document.getElementById('text').innerHTML=`<p>${esc(typo(intro))}</p>`+TX.qa.map
 const vp=document.getElementById('nwVp'),t=document.getElementById('nwT');
 let x=0,v=0,drag=false,sx=0,x0=0,lx=0,lt=0,moved=0;
 const min=()=>Math.min(0,vp.clientWidth-parseFloat(getComputedStyle(vp).paddingLeft)*2-t.scrollWidth);
-vp.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;sx=lx=e.clientX;x0=x;v=0;lt=performance.now();vp.classList.add('drag');vp.setPointerCapture(e.pointerId)});
-vp.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();moved=Math.max(moved,Math.abs(e.clientX-sx));
+vp.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=true;moved=0;sx=lx=e.clientX;x0=x;v=0;lt=performance.now();vp._pid=e.pointerId});
+vp.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();moved=Math.max(moved,Math.abs(e.clientX-sx));if(moved>6&&!vp.classList.contains('drag')){vp.classList.add('drag');try{vp.setPointerCapture(vp._pid)}catch(_){}}if(moved<=6)return;
   let nx=x0+e.clientX-sx;const m=min();if(nx>0)nx*=.35;if(nx<m)nx=m+(nx-m)*.35;x=nx;v=(e.clientX-lx)/Math.max(1,now-lt)*16;lx=e.clientX;lt=now});
 const up=()=>{if(!drag)return;drag=false;vp.classList.remove('drag')};
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);

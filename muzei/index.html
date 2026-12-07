@@ -307,6 +307,54 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 @media(max-width:900px){.mz-stw{height:auto}.mz-stp{position:static;height:auto;overflow:visible}.mz-st{position:static;clip-path:none!important;height:auto;padding:60px var(--g)}.mz-imc{clip-path:none!important}.mz-hero{height:auto}.mz-stage{position:relative;height:auto;padding-top:140px}.mz-top,.mz-car{position:static}.mz-top .crumb,.mz-top h1,.mz-lede{position:static;width:auto}.mz-fly{display:none}.mz-sl.first{visibility:visible}
  .mz-h,.mz-st,.mz-cols,.mz-open-g,.mz-years,.mz-team-g,.mz-fac li,.mz-faq,.mz-f2{grid-template-columns:1fr;row-gap:24px}.mz-f,.mz-first,.mz-team-b,.mz-open-b{margin-left:0;padding-left:0}.mz-faq-l{position:static}}
 </style>
+<style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
+@media(max-width:900px){
+html{overflow-x:clip}
+/* тексты на всю ширину: десктопные ограничения по колонкам сетки снимаем */
+.mz-sec p,.mz-sec .t20,.mz-sec .t24,.mz-th p,.mz-h>p,.mz-plan-h p,.mz-st-h p,.mz-acc details p,.mz-faq-l .t20,.mz-first p{max-width:none!important}
+.t60{font-size:34px!important;line-height:1.05!important}
+.t40{font-size:26px!important}
+.mz-sec{padding:80px var(--g)}
+/* первый экран: заголовок, под ним лента кейсов листается пальцем */
+.mz-stage{padding-top:110px!important}
+.mz-top h1{font-size:44px!important;line-height:.95!important;margin:12px 0 0}
+.mz-car{margin-top:32px}
+.mz-track{margin-left:0!important;transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 var(--g)!important;gap:8px!important;width:auto!important}
+.mz-track::-webkit-scrollbar{display:none}
+.mz-sl,.mz-sl.big{flex:0 0 80vw!important;height:60vw!important;scroll-snap-align:start;opacity:1!important}
+.mz-hero.done .mz-sl .mz-cap{opacity:1}.mz-sl::after{opacity:.35!important}
+.mz-cap .t24{font-size:18px;line-height:24px}
+.mz-car-b{padding-top:16px!important}
+/* от идеи до чертежей: стадии одна под другой */
+.mz-plan-h{position:static!important;padding:80px var(--g) 0!important;text-align:left!important;align-items:flex-start!important}
+.mz-st{padding:40px var(--g)!important}
+.mz-st-h,.mz-tags,.mz-st-p{position:static!important;transform:none!important;width:auto!important;left:auto!important;bottom:auto!important}
+.mz-st-h{margin-bottom:24px}
+.mz-st-p{margin:0 0 24px!important}
+.mz-imc{width:100%!important;height:auto!important;aspect-ratio:451/600}
+.mz-tags{gap:4px 16px!important}
+/* стройка */
+.mz-build{padding:80px var(--g)!important}
+.mz-state.mz-fill{margin-bottom:56px!important}
+.mz-cols{row-gap:48px!important}
+.mz-col ul{padding-left:40px!important}
+.mz-strip{padding-bottom:80px}
+.mz-strip-t .pic{flex-basis:70vw!important;height:52vw!important}
+/* мультимедиа */
+.mz-open .mz-state{margin-bottom:40px}
+.mz-open-big{min-height:0!important;aspect-ratio:4/5}
+.mz-ast li{grid-template-columns:40px 1fr!important;padding:20px 0!important}
+.mz-ast .t40{font-size:24px!important}
+.mz-ast .t24{font-size:18px;line-height:26px}
+.mz-open-b{padding-left:0!important;margin-top:40px}
+/* стоимость */
+.mz-fac li{padding:20px 0}
+/* вопрос-ответ */
+.mz-acc summary.t24{font-size:20px;line-height:28px}
+.mz-acc details p{font-size:17px;line-height:26px}
+}
+@media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
+</style>
 </head>
 <body>
 <header class="hdr" id="hdr">
