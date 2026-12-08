@@ -393,14 +393,15 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 /* первый шаг — как переход двери на главной: фото последней карточки «стадия проекта» отрывается от стопки и, пока страница
    едет, летит (fixed) из своего места в стопке в точку композиции; блок «сделайте первый шаг» подъезжает снизу так,
    что его фото-слот приходит ровно в эту точку — фото встаёт на место, дальше всё скроллится как обычно */
-.mz-first{position:relative;margin:0 calc(-1 * var(--g));height:100vh;min-height:700px;background:#fff}
+.mz-first{position:relative;margin:0 calc(-1 * var(--g));height:100vh;min-height:700px}
+.mz-fk-c{z-index:2}.mz-first-h,.mz-first-t{z-index:3}
 .mz-first-p{position:absolute;inset:0}
 .mz-first-h{position:absolute;left:var(--g);top:calc(126 * var(--k) + 20px)}
 .mz-first-img{position:absolute;left:calc(var(--g) + var(--cc) - 610px);top:calc(278 * var(--k) + 20px);width:569px;height:360px;overflow:hidden;background:#eaeaea} /* та же колонка и размер, что у фото в карточках */
 .mz-first-img img,.mz-fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mz-first-t{position:absolute;left:var(--cc);top:calc(535 * var(--k) + 20px);width:calc(377 * var(--k) + 20px)}
 .mz-first-t .btn{margin-top:calc(56 * var(--k) + 16px);height:52px;min-width:calc(203 * var(--k));padding:0 32px}
-.mz-fly{position:fixed;left:0;top:0;z-index:15;overflow:hidden;pointer-events:none;visibility:hidden;will-change:transform,width,height}
+.mz-fly{position:fixed;left:0;top:0;z-index:1;overflow:hidden;pointer-events:none;visibility:hidden;will-change:transform,width,height}
 @media(max-width:900px){.mz-first{margin:60px 0 0;height:auto;min-height:0}.mz-first-p{position:static;display:flex;flex-direction:column;gap:24px}
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 </style>
@@ -550,7 +551,7 @@ html{overflow-x:clip}
     <div class="mz-fk"><article class="mz-fk-c" style="--i:0"><h3 class="t40" data-split="ln">площадь</h3><div class="mz-fk-img"><img src="img/ladoga.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Сколько залов и метров, как идёт маршрут, сколько зон нужно оформить.</p><span class="t14 mz-fk-n">01</span></article><article class="mz-fk-c" style="--i:1"><h3 class="t40" data-split="ln">насыщенность инсталляциями</h3><div class="mz-fk-img"><img src="img/vef-25.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Сколько мультимедиа, интерактива и собственного контента — видео, графики, приложений.</p><span class="t14 mz-fk-n">02</span></article><article class="mz-fk-c" style="--i:2"><h3 class="t40" data-split="ln">здание</h3><div class="mz-fk-img"><img src="img/teatr.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Состояние помещения, исторический объект или новостройка, доступ для монтажа, инженерия.</p><span class="t14 mz-fk-n">03</span></article><article class="mz-fk-c" style="--i:3"><h3 class="t40" data-split="ln">стадия проекта</h3><div class="mz-fk-img"><img src="img/gps.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Начинаем с нуля или уже есть концепция, проект, коллекция, архивы.</p><span class="t14 mz-fk-n">04</span></article></div>
     <div class="mz-first" id="mzFirst"><div class="mz-first-p">
       <h2 class="t60 mz-first-h">сделайте<br>первый шаг</h2>
-      <div class="mz-first-img" id="mzFirstImg"><img src="img/gps.jpg" alt="" loading="lazy"></div>
+      <div class="mz-first-img" id="mzFirstImg"><img src="img/epribor.jpg" alt="" loading="lazy"></div>
       <div class="mz-first-t"><p class="t20">Начните с концепции. Это отдельный договор с понятным результатом: идея, сценарий, эскизы ключевых зон и оценка бюджета на реализацию.</p><a class="btn mz-first-b" href="#ctaBlock">давайте начнём</a></div>
     </div></div>
   </section>
@@ -661,7 +662,7 @@ const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggl
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
  document.querySelectorAll('.mz-fk-c').forEach(c=>io.observe(c))}
 
-/* первый шаг: фото из последней карточки фактора бюджета летит в центр композиции (как дверь на главной) */
+/* первый шаг: из-под фото последней карточки выезжает другое фото и по скроллу приходит в слот блока (как дверь на главной) */
 {const sec=document.getElementById('mzFirst'),slot=document.getElementById('mzFirstImg'),fk=document.querySelector('.mz-fk');
  if(sec&&slot&&fk){const cards=[...fk.querySelectorAll('.mz-fk-c')],last=cards[cards.length-1],src=last.querySelector('.mz-fk-img');
   const fly=document.createElement('div');fly.className='mz-fly';fly.innerHTML=slot.innerHTML;document.body.appendChild(fly);
@@ -677,7 +678,6 @@ const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggl
       const B=A.map((v,i)=>L(v,T[i],e)), on=sy>ys&&sy<ye;
       fly.style.visibility=on?'visible':'hidden';
       if(on){fly.style.transform=`translate3d(${B[0]}px,${B[1]}px,0)`;fly.style.width=B[2]+'px';fly.style.height=B[3]+'px'}
-      src.style.visibility=sy>ys?'hidden':'';
       slot.style.visibility=sy<ye?'hidden':'';
     }else{fly.style.visibility='hidden';src.style.visibility='';slot.style.visibility=''}
     requestAnimationFrame(f)})();
