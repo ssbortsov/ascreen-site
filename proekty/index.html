@@ -198,6 +198,51 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .f9-logo svg{display:block;width:100%;height:auto;fill:currentColor}
 .f9-bot{display:grid;grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) 1fr auto;column-gap:var(--gut);margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}
 @media(max-width:900px){.f9-top,.f9-bot{grid-template-columns:1fr;row-gap:24px}}
+
+/* форма заявки — единая для всех страниц (как на главной) */
+.mz-form{background:#101010;color:#fff;padding:140px var(--g)}
+.mz-form{--mute:#8c8c8c}
+.mz-form .t60{font:400 clamp(34px,4.17vw,60px)/1 Inter,sans-serif;margin:0}
+.mz-form .t20{font:400 20px/28px Inter,sans-serif;margin:0}
+.mz-form .t14{font:500 14px/22px Inter,sans-serif;margin:0}
+.mz-form .mute{color:var(--mute)}
+.mz-form a.btn-o,.mz-form .btn-o{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 20px;border:1px solid #101010;background:none;color:#101010;font:500 14px/22px Inter,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .3s,color .3s}
+.mz-form .btn-o:hover{background:#101010;color:#fff}
+.mz-form .btn-o.light{color:#fff;border-color:rgba(255,255,255,.6)}
+.mz-form .btn-o.light:hover{background:#fff;color:#101010}
+.mz-form .mz-h{display:grid;grid-template-columns:calc(var(--ct) - var(--g) - var(--gut)) 1fr;column-gap:var(--gut);align-items:end;margin-bottom:64px}
+.mz-form .mz-h>div{display:flex;flex-direction:column;gap:16px}
+.mz-form .mz-h>p{max-width:calc(608.89 * var(--k))}
+.mz-form .mz-cap .t14{opacity:.8}
+.mz-form .mz-col-h .t14{line-height:18px;min-width:16px}
+.mz-form .mz-faq-l .t20{max-width:calc(450.67 * var(--k))}
+.mz-form .mz-f{margin-left:calc(var(--ct) - var(--g));display:flex;flex-direction:column;gap:24px}
+.mz-form .mz-f2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut)}
+.mz-form .mz-f label{display:flex;flex-direction:column;gap:8px}
+.mz-form .mz-f input:not([type=checkbox]),.mz-form .mz-f textarea{background:none;border:0;border-bottom:1px solid #8c8c8c;color:#fff;padding:12px 0;outline:none;resize:vertical;font-family:Inter,sans-serif}
+.mz-form .mz-f input::placeholder,.mz-form .mz-f textarea::placeholder{color:#8c8c8c}
+.mz-form .mz-f input:focus,.mz-form .mz-f textarea:focus{border-bottom-color:#fff}
+.mz-form .mz-f .mz-ok{flex-direction:row;align-items:center;gap:12px;color:#8c8c8c}
+.mz-form .mz-f button{align-self:flex-start;background:none;cursor:pointer}
+.mz-form .mz-msg{min-height:22px}
+.mz-form .mz-msg.err{color:var(--red)}
+@media(max-width:900px){.mz-form .mz-h,.mz-form .mz-f2{grid-template-columns:1fr;row-gap:24px}.mz-form .mz-f{margin-left:0;padding-left:0}}
+/* форма заявки: слева заголовок и пояснение, справа поля; согласие — белый квадрат; кнопка белая, справа */
+.mz-form{display:grid!important;grid-template-columns:calc(var(--ct) - var(--g) - var(--gut)) 1fr;column-gap:var(--gut);align-items:start}
+.mz-form .mz-h{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:24px;margin:0!important}
+.mz-form .mz-h>p{max-width:calc(450.67 * var(--k) + 40px)!important}
+.mz-form .mz-f{margin:calc(clamp(34px,4.17vw,60px) * 2 + 24px + 28px) 0 0!important;gap:32px!important}
+.mz-form .mz-f input:not([type=checkbox]),.mz-form .mz-f textarea{border-bottom-color:rgba(255,255,255,.35)!important}
+.mz-form .mz-f input::placeholder,.mz-form .mz-f textarea::placeholder{color:#5c5c5c!important}
+.mz-form .mz-f input:focus,.mz-form .mz-f textarea:focus{border-bottom-color:#fff!important}
+.mz-form .mz-ok{flex-direction:row!important;align-items:center;gap:16px!important;color:#8c8c8c;cursor:pointer}
+.mz-form .mz-ok input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;background:#fff;border:0;border-radius:0;display:grid;place-items:center;cursor:pointer}
+.mz-form .mz-ok input:checked::after{content:"";width:10px;height:10px;background:#101010}
+.mz-form .mz-ok input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mz-form .mz-f button{align-self:flex-end!important;height:52px;padding:0 28px;background:#fff!important;color:#101010!important;border:1px solid #fff!important;transition:background .3s,color .3s}
+.mz-form .mz-f button:hover{background:transparent!important;color:#fff!important}
+.mz-form .mz-msg{align-self:flex-end;text-align:right}
+@media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 </style>
 </head>
 <body>
@@ -222,21 +267,17 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="more"><button class="btn-o" id="moreBtn" type="button">показать ещё</button><span id="moreInfo"></span></div>
   </section>
 
-  <section class="cta-block" id="ctaBlock" aria-label="Оставить заявку">
-    <h2 data-split="ln">обсудим ваш<br>проект?</h2>
-    <div class="cta-side">
-      <p data-split="ln" style="--d:150ms">расскажите о задаче — подберём похожие проекты</p>
-      <form class="cta-form" id="ctaForm" novalidate>
-        <div class="cta-row">
-          <label class="sr" for="ctaPhone">Телефон</label>
-          <input id="ctaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (9__) ___-__-__" required>
-          <button type="submit">оставить заявку</button>
-        </div>
-        <label class="cta-ok"><input type="checkbox" id="ctaAgree" required><span class="box" aria-hidden="true"></span><span>я соглашаюсь с политикой обработки персональных данных ООО «Аскрин»</span></label>
-        <p class="cta-msg" id="ctaMsg" role="status"></p>
-      </form>
-      <div class="cta-contacts"><a href="mailto:info@ascreen.ru">info@ascreen.ru</a><span>+7 (812) 457-08-62 · СПб</span><span>+7 (495) 133-01-63 · Москва</span></div>
-    </div>
+  <section class="mz-sec mz-dark mz-form" id="ctaBlock" aria-labelledby="mzFormH">
+    <div class="mz-h"><h2 class="t60" id="mzFormH">расскажите<br>о вашей идее</h2><p class="t20">Опишите тему, город и помещение, что уже подготовлено и к какой дате нужен результат. Если пока есть только идея — этого достаточно.</p></div>
+    <form class="mz-f" id="mzForm" novalidate>
+      <div class="mz-f2"><label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться" autocomplete="name"></label>
+      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru" autocomplete="email"></label></div>
+      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+      <label><textarea class="t20" name="msg" rows="3" aria-label="Комментарий" placeholder="Комментарий: тема музея, город, помещение, сроки"></textarea></label>
+      <label class="mz-ok t14"><input type="checkbox" name="ok"> Я согласен на обработку персональных данных и с политикой конфиденциальности</label>
+      <button class="btn-o light" type="submit">отправить заявку</button>
+      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite"></p>
+    </form>
   </section>
 </main>
 
@@ -351,13 +392,14 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 document.getElementById('toTop').addEventListener('click',e=>{e.preventDefault();scrollToY(0)});
 
 /* форма — маска телефона, демо-подтверждение */
-const f=document.getElementById('ctaForm'),ph=document.getElementById('ctaPhone'),ag=document.getElementById('ctaAgree'),msg=document.getElementById('ctaMsg');
-ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
+
+/* форма заявки: проверка без отправки */
+{const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
+ if(fm){const ph=fm.tel;ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(!d){ph.value='';return}if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
   const p=d.slice(1);let o='+7';if(p.length)o+=' ('+p.slice(0,3);if(p.length>=3)o+=')';if(p.length>3)o+=' '+p.slice(3,6);if(p.length>6)o+='-'+p.slice(6,8);if(p.length>8)o+='-'+p.slice(8,10);ph.value=o});
-f.addEventListener('submit',e=>{e.preventDefault();
-  if(ph.value.replace(/\D/g,'').length!==11){msg.textContent='введите номер телефона полностью';ph.focus();return}
-  if(!ag.checked){msg.textContent='нужно согласие на обработку персональных данных';return}
-  msg.textContent='спасибо! это демо-страница: заявка никуда не отправлена'});
+ fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
+  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Заполните имя, почту или телефон и отметьте согласие.'})}}
+
 }
 </script>
 <style>
