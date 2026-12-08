@@ -353,6 +353,11 @@ function cover(c,{next=false,meta=[]}={}){
     ${next?'<span class="m m5">смотреть кейс →</span>':'<button class="m m5" type="button" data-down>листайте ↓</button>'}
   </${tag}>`;
 }
+function nextMeta(c){ // как на главной: год · клиент · тип · город
+  const F=Object.fromEntries(c.facts),yr=(F['год открытия']||F['год']||'').replace(/^.*?(\d{4}).*$/,'$1');
+  const city=(F['адрес']||'').split(',')[0];
+  return [yr,F['клиент']||'',F['пространство']||F['формат']||'',city].map(v=>({full:v,short:SHORT[v]||v}));
+}
 function page(c){
   const F=Object.fromEntries(c.facts), i=D.indexOf(c), nx=D[(i+1)%D.length];
   const meta=[F['клиент'],F['пространство']||F['формат'],F['адрес']||F['событие'],F['год открытия']||F['год']||F['сроки']||F['стадия']].filter(Boolean).slice(0,4).map(v=>({full:v,short:SHORT[v]||v}));
@@ -372,7 +377,7 @@ function page(c){
   ${(()=>{const rest=imgs.slice(ii);if(!rest.length)return '';let o='',k=0,j=0;const P=[2,1];while(j<rest.length){const q=Math.min(P[k++%2],rest.length-j);o+=`<div class="brk b${q}">${rest.slice(j,j+q).map(u=>pic(u)).join('')}</div>`;j+=q}return `<section class="gal" aria-label="Фотографии проекта">${o}</section>`})()}
   <section class="g12 facts" aria-label="Служебная информация"><span class="l5 muted">о проекте</span>
     <div class="r6"><dl>${c.facts.map(([k,v])=>`<div class="frow"><dt>${esc(k)}</dt><dd>${esc(typo(v))}</dd></div>`).join('')}</dl><p class="copy">© Ascreen</p></div></section>`+
-  cover(nx,{next:true});
+  cover(nx,{next:true,meta:nextMeta(nx)});
 }
 function index(){
   return `<section class="index"><h1 data-split="ch">кейсы</h1><ul class="ilist">${D.map((c,i)=>`<li><a class="irow" href="#${c.slug}">${pic(c.img[0])}<div class="t"><span class="cnt">${String(i+1).padStart(2,'0')} / ${D.length}</span><h2>${esc(typo(c.title))}</h2><p>${esc(typo(c.desc))}</p></div></a></li>`).join('')}</ul></section>`;
@@ -525,6 +530,16 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .calc-chk{gap:12px!important}
 .calc-body{padding-left:28px!important}
 @media(max-width:900px){.calc{left:0!important;padding:96px 20px 40px!important}}
+
+/* обложка «следующего кейса» внизу страницы — как обложки кейсов на главной:
+   заголовок 60 по центру без подзаголовка, лёгкое затемнение, нижняя строка: год · клиент · тип · город · «смотреть кейс →» */
+.cover.next.has::after{background:rgba(0,0,0,.18)}
+.cover.next h2{font:400 clamp(36px,4.17vw,60px)/1 Inter,sans-serif!important;letter-spacing:0!important}
+.cover.next .desc,.cover.next .back{display:none}
+.cover.next .m{bottom:20px;font:500 14px/22px Inter,sans-serif;max-width:calc(250 * var(--k))}.cover.next .m3{max-width:calc(500 * var(--k))}
+.cover.next .m1{left:var(--g)}.cover.next .m2{left:calc(336 * var(--k))}.cover.next .m3{left:calc(610 * var(--k))}.cover.next .m4{left:calc(1130 * var(--k))}
+.cover.next .m5{left:auto;right:var(--g);text-align:right}
+@media(max-width:900px){.cover.next h2{font-size:34px!important}.cover.next .m2,.cover.next .m3,.cover.next .m4{display:none}.cover.next .m5{left:auto;right:var(--g)}}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
