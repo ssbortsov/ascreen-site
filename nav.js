@@ -100,7 +100,7 @@ html.mopen{overflow:hidden}
   const m=document.createElement('div');m.className='mnu';m.id='mnu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Меню');m.setAttribute('data-lenis-prevent','');
   const items=[...nav.querySelectorAll('a')];
   m.innerHTML=`<ol>${items.map((a,i)=>`<li><a href="${a.href}" style="--i:${i}"${a.hasAttribute('data-calc')?' data-mcalc':''}${a.getAttribute('aria-current')?' aria-current="page"':''}>${a.textContent.trim()}</a></li>`).join('')}</ol>
-<div class="mc"><span>контакты</span><a href="tel:+78124570862">+7 (812) 457-08-62</a><a href="tel:+74951330163">+7 (495) 133-01-63</a><a href="mailto:info@ascreen.ru">info@ascreen.ru</a></div>
+<div class="mc"><a href="tel:+78124570862">+7 (812) 457-08-62</a><a href="tel:+74951330163">+7 (495) 133-01-63</a><a href="mailto:info@ascreen.ru">info@ascreen.ru</a></div>
 <div class="ms"><a href="https://t.me/ascreengroup" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/ascreen" target="_blank" rel="noopener">VK</a><a href="https://rutube.ru/channel/49380340/" target="_blank" rel="noopener">Rutube</a></div>`;
   document.body.appendChild(m);
   const L=()=>{try{return typeof lenis!=='undefined'?lenis:null}catch(e){return null}};
@@ -127,15 +127,20 @@ html.mopen{overflow:hidden}
     requestAnimationFrame(f)})();
 })();
 
-/* «сделано в REB8T» — самая нижняя строка футера, мелко, по линии «обсудить проект» */
+/* «сделано в REB8T» — в нижней строке футера, мелко, в колонке «обсудить проект» (между копирайтом и «наверх») */
 (function(){
   const bot=document.querySelector('.f9-bot');if(!bot||document.querySelector('.f9-made'))return;
-  const st=document.createElement('style');st.textContent='.f9-made{display:block;margin-top:16px;font:500 12px/16px Inter,sans-serif;color:rgba(255,255,255,.6)}.f9-made a{color:inherit;text-decoration:none;transition:color .3s}.f9-made a:hover{color:#fff;opacity:1}';document.head.appendChild(st);
-  const m=document.createElement('p');m.className='f9-made';m.style.margin='16px 0 0';m.innerHTML='<a href="https://rebooot.me" target="_blank" rel="noopener">сделано в REB8T</a>';bot.after(m);
+  const st=document.createElement('style');st.textContent='.f9-bot{align-items:baseline}'+
+    '@media(min-width:901px){.f9-bot{grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) calc(var(--cl) - var(--ct) - var(--gut)) 1fr auto!important}}'+
+    '.f9-made{margin:0;font:500 12px/16px Inter,sans-serif;color:rgba(255,255,255,.6)}.f9-made a{color:inherit;text-decoration:none;transition:color .3s}.f9-made a:hover{color:#fff;opacity:1}'+
+    '@media(max-width:900px){.f9-made{order:9}}';document.head.appendChild(st);
+  const m=document.createElement('p');m.className='f9-made';m.innerHTML='<a href="https://rebooot.me" target="_blank" rel="noopener">сделано в REB8T</a>';
+  const top=bot.querySelector('#toTop');top?bot.insertBefore(m,top):bot.appendChild(m);
+  // в узком окне просмотра шапка перестраивается — держим начало строки точно под текстом «обсудить проект»
   (function f(){const c=document.querySelector('a.cta');
     if(c&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);const cr=rg.getBoundingClientRect();const a=m.firstChild;const ar=a.getBoundingClientRect(),d=cr.left-ar.left;
-      if(Math.abs(d)>.5&&ar.width){const sc=a.offsetWidth/ar.width;m.style.paddingLeft=((parseFloat(m.style.paddingLeft)||0)+d*sc)+'px'}}
-    else m.style.paddingLeft='';
+      if(Math.abs(d)>.5&&ar.width){m.style.marginLeft=((parseFloat(m.style.marginLeft)||0)+d)+'px'}}
+    else m.style.marginLeft='';
     requestAnimationFrame(f)})();
 })();
 /* мобильная версия: общие поправки для всех страниц (≤900px) */

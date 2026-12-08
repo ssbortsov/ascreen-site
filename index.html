@@ -922,7 +922,9 @@ function render(s){
   Object.assign(P.pink.media.style,{top:top+'px',height:h+'px'});
   const pt=s<2?cl((s-1.55)/.45):1-cl((s-2)/.25);
   opa(P.pink.fades,pt);
-  setOn(T.t2,s>1.6&&s<2); // как только фото начинает расти вниз — описание сразу гаснет, чтобы не лечь на фото P.pink.num.style.opacity=(1-cl((s-2)/.3)).toFixed(3);
+  // на паузе второй услуги s ровно 2 — описание видно; как только фото начинает расти вниз (s>2), сразу гаснет, чтобы не лечь на фото
+  setOn(T.t2,s>1.6&&s<=2);
+  P.pink.num.style.opacity=(1-cl((s-2)/.3)).toFixed(3);
   P.pink.bg.style.opacity=(1-cl((s-2.05)/.4)).toFixed(3);
   // последняя услуга раскрылась на весь экран — по центру «наши кейсы»; уходит, как только начинает раскрываться первый кейс
   setOn(csIntroEl,s>2.9&&-list.getBoundingClientRect().top/H<.45);
