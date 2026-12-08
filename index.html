@@ -468,25 +468,26 @@ html{overflow-x:clip}
 .mz-form .mz-msg{align-self:flex-end;text-align:right}
 @media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 
-/* пуш-уведомление на первом экране: карточка новости + переключатель */
-.push{position:absolute;bottom:180px;right:20px;z-index:6;width:min(556px,calc(100% - 40px));opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:1.2s}
-.push.in{opacity:1;transform:none}
-.push-c{position:relative;display:grid;grid-template-columns:106px 1fr;grid-template-rows:auto 1fr auto;column-gap:24px;row-gap:28px;min-height:225px;box-sizing:border-box;padding:24px 24px 22px;background:#f1f1f1;border:1px solid #e3e3e3;color:#101010;text-decoration:none;overflow:hidden}
+/* пуш-уведомление на первом экране: маленькая карточка новости в белой колонке под «обсудить проект» + переключатель */
+.push{position:fixed;top:82px;left:calc(1119 * var(--k));right:20px;z-index:40;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),visibility .5s;visibility:hidden}
+.push.in{opacity:1;transform:none;visibility:visible}
+.push.in.gone{opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none}
+.push-c{position:relative;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:28px;min-height:0;box-sizing:border-box;padding:12px;background:#f1f1f1;border:1px solid #e3e3e3;color:#101010;text-decoration:none;overflow:hidden}
 .push-c::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:#101010}
 .push.run .push-c::before{width:100%;transition:width 7s linear}
-.push-im{grid-row:1/3;width:106px;height:106px;overflow:hidden;background:#ddd}
+.push-im{grid-row:1/2;width:56px;height:56px;overflow:hidden;background:#ddd}
 .push-im img{width:100%;height:100%;object-fit:cover;display:block}
-.push-t{grid-column:2;align-self:start;font:400 24px/1.25 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.push-d,.push-r{grid-row:3;font:400 20px/1.2 Inter,sans-serif}
-.push-d{grid-column:1/2;white-space:nowrap}
+.push-t{grid-column:2;align-self:start;font:500 14px/1.25 Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.push-d,.push-r{grid-row:2;font:500 14px/1.2 Inter,sans-serif}
+.push-d{grid-column:1/3;white-space:nowrap}
 .push-r{grid-column:2;justify-self:end}
-.push-c:hover .push-r{text-decoration:underline;text-underline-offset:4px}
-.push-im img,.push-t,.push-d{transition:opacity .35s}
+.push-c:hover .push-r{text-decoration:underline;text-underline-offset:3px}
+.push-im img,.push-t,.push-d{transition:opacity .3s}
 .push.sw .push-im img,.push.sw .push-t,.push.sw .push-d{opacity:0}
-.push-sw{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;color:#fff;font:500 14px/22px Inter,sans-serif}
-.push-sw button{width:32px;height:32px;display:grid;place-items:center;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:inherit;cursor:pointer}
-.push-sw button:hover{background:#fff;color:#101010}
-@media(max-width:900px){.push{top:72px;bottom:auto;left:12px;right:12px;width:auto}.push-c{grid-template-columns:64px 1fr;column-gap:14px;row-gap:16px;min-height:0;padding:14px}.push-im{width:64px;height:64px}.push-t{font-size:16px}.push-d,.push-r{font-size:14px}}
+.push-sw{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;color:#101010;font:500 12px/20px Inter,sans-serif}
+.push-sw button{width:22px;height:22px;display:grid;place-items:center;padding:0;background:none;border:1px solid #d0d0d0;color:#101010;font:inherit;cursor:pointer}
+.push-sw button:hover{background:#101010;color:#fff;border-color:#101010}
+@media(max-width:900px){.push{top:68px;left:12px;right:12px}.push-sw{color:#fff}.push-sw button{color:#fff;border-color:rgba(255,255,255,.6)}}
 </style>
 </head>
 <body>
@@ -496,6 +497,10 @@ html{overflow-x:clip}
   </mask></defs><rect width="100%" height="100%" fill="#fff" mask="url(#preMask)"/><g id="preRed" fill="#FF1D2E"><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></g></svg>
   <div class="pre-num" id="preNum">0%</div>
 </div>
+<aside class="push" id="push" aria-label="Новости" aria-live="polite">
+        <a class="push-c" id="pushCard" href="news/index.html"><i class="push-im"><img id="pushImg" src="novosti/img/n1.jpg" alt=""></i><b class="push-t" id="pushT"></b><time class="push-d" id="pushD"></time><span class="push-r">читать ↗</span></a>
+        <div class="push-sw"><button type="button" id="pushPrev" aria-label="Предыдущая новость">←</button><span id="pushN">1 / 4</span><button type="button" id="pushNext" aria-label="Следующая новость">→</button></div>
+      </aside>
 <header class="hdr" id="hdr">
   <a class="logo" href="#" aria-label="Ascreen"><svg viewBox="0 0 142 20" aria-hidden="true"><path d="M37.83 18.14c3.24 0 4.64-2.02 4.64-2.02h.15l.31 1.71h2.63V7.9c0-3.57-2.32-5.9-6.33-5.9-3.86 0-6.18 2.17-6.33 4.81h3.09c.15-.93 1.08-2.17 3.24-2.17 2.01 0 3.24 1.24 3.24 3.26v.31h-3.86c-4.32 0-6.33 2.02-6.33 5.12 0 2.79 2.16 4.81 5.56 4.81Zm.31-2.64c-1.85 0-2.78-.93-2.78-2.33 0-1.4 1.08-2.48 3.4-2.48h3.71v.62c0 2.64-1.55 4.19-4.32 4.19Z"/><path d="M54.98 18.14c4.32 0 6.33-2.17 6.33-4.66 0-2.64-1.54-4.16-4.48-4.65l-2.78-.47c-1.39-.28-2.32-.93-2.32-1.86 0-.93.93-1.86 3.09-1.86 2.32 0 3.24 1.24 3.24 2.17h3.09C61.16 5.1 59.3 2 54.83 2c-4.17 0-6.18 2.02-6.18 4.5 0 2.64 1.54 4 4.48 4.5l2.78.47c1.7.28 2.32.93 2.32 2.02 0 .93-.93 2.02-3.24 2.02-2.47 0-3.55-1.4-3.55-2.33h-3.09c0 1.71 1.7 4.97 6.64 4.97Z"/><path d="M71.36 18.14c4.63 0 6.64-3.41 7.1-5.74h-3.09c-.31 1.24-1.54 2.95-4.01 2.95-2.63 0-4.63-2.02-4.63-5.28s2.01-5.28 4.63-5.28c2.32 0 3.55 1.4 4.01 2.79h3.09C78 5.41 75.99 2 71.36 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Z"/><path d="M81.54 17.83h3.09v-9.5c0-2.14 1.08-3.23 3.24-3.23h2.47V2.31h-2.78c-1.85 0-2.47.78-2.93 1.4h-.15l-.31-1.4h-2.63v15.52Z"/><path d="M99.02 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C106.43 5.26 103.19 2 99.02 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07Zm-4.64-9.31c.46-2.48 2.01-4.19 4.64-4.19 2.47 0 4.17 1.71 4.48 4.19h-9.12Z"/><path d="M116.63 18.14c4.01 0 6.18-2.79 6.95-4.81h-3.24c-.46 1.09-1.85 2.17-3.71 2.17-2.47 0-4.32-1.71-4.63-4.35h11.89s.15-.62.15-1.55C124.04 5.26 120.8 2 116.63 2c-4.48 0-7.72 3.26-7.72 8.07s3.24 8.07 7.72 8.07ZM112 8.83c.46-2.48 2.01-4.19 4.63-4.19 2.47 0 4.17 1.71 4.48 4.19H112Z"/><path d="M127.29 17.83h3.09V8.52c0-2.02 1.7-3.72 4.01-3.72 2.16 0 3.71 1.71 3.71 3.72v9.31h3.09V8.52C141.19 4.48 138.72 2 135.01 2c-2.93 0-4.48 1.86-4.48 1.86h-.15l-.31-1.55h-2.78v15.52Z"/><path d="M8.48 0l9.83 20 6.69-1.9L16.03 0H8.48Z"/><path d="M0 15.85 8.42 20l4.72-8.02H3.94L0 15.85Z"/></svg></a>
   <nav class="nav"><a href="#">создание музеев</a><a href="#">AV-интеграция</a><a href="#list">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></nav>
@@ -510,10 +515,6 @@ html{overflow-x:clip}
       <div class="media"><div data-img="hero"></div></div>
       <h1 data-split="ch">строим<br>сцену истории</h1>
       <p class="lead" data-split="ln" style="--d:350ms">с 2001 года создаём музеи, выставки и мультимедийные пространства: находим историю, проектируем сцену, монтируем технику и обслуживаем её годами.</p>
-      <aside class="push" id="push" aria-label="Новости" aria-live="polite">
-        <a class="push-c" id="pushCard" href="news/index.html"><i class="push-im"><img id="pushImg" src="novosti/img/n1.jpg" alt=""></i><b class="push-t" id="pushT"></b><time class="push-d" id="pushD"></time><span class="push-r">читать ↗</span></a>
-        <div class="push-sw"><button type="button" id="pushPrev" aria-label="Предыдущая новость">←</button><span id="pushN">1 / 4</span><button type="button" id="pushNext" aria-label="Следующая новость">→</button></div>
-      </aside>
     </div></div>
 
     <div class="panel p-red" data-p="red"><div class="inner">
@@ -1408,6 +1409,7 @@ document.getElementById('down').addEventListener('click',()=>{
   document.getElementById('pushNext').addEventListener('click',()=>go(i+1));
   box.addEventListener('mouseenter',()=>{clearTimeout(tm);box.classList.remove('run')});
   box.addEventListener('mouseleave',run);
+  const chk=()=>box.classList.toggle('gone',scrollY>innerHeight*.25);addEventListener('scroll',chk,{passive:true});chk();
 })();
 </script>
 <link rel="stylesheet" href="calc/calc.css"><script src="calc/calc.js"></script><script src="nav.js"></script>
