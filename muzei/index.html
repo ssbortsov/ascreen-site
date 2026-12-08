@@ -317,6 +317,18 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 .mz-ast li{cursor:default;transition:opacity .3s}
 .mz-ast:hover li:not(:hover){opacity:.35}
 @media(prefers-reduced-motion:reduce){.mz-col,.mz-col li{opacity:1!important;transform:none!important}}
+
+/* стоимость: факторы — стопка карточек как «как мы работаем» на главной: заголовок слева, фото по центру, описание справа, номер внизу */
+.mz-fk{--st-top:96px;--peek:80px}
+.mz-fk-c{position:sticky;top:calc(var(--st-top) + var(--i) * var(--peek));height:399px;background:#fff;border-top:1px solid #eaeaea}
+.mz-fk-c h3{position:absolute;left:0;top:29px;width:calc(var(--cc) - 20px - 21px - 569px - 40px)}
+.mz-fk-img{position:absolute;top:22px;left:calc(var(--cc) - 20px - 21px - 569px);width:569px;height:360px;overflow:hidden;background:#eaeaea}
+.mz-fk-img img{display:block;width:100%;height:100%;object-fit:cover}
+.mz-fk-d{position:absolute;left:calc(var(--cc) - 20px);top:29px;width:min(453px,calc(100% - var(--cc) + 20px))}
+.mz-fk-n{position:absolute;left:0;bottom:14px}
+.mz-fk+.mz-first{margin-top:120px}
+@media(max-width:900px){.mz-fk-c{position:relative;top:auto;height:auto;padding:24px 0 40px}
+ .mz-fk-c h3,.mz-fk-img,.mz-fk-d,.mz-fk-n{position:static;width:auto}.mz-fk-img{height:auto;aspect-ratio:16/10;margin:20px 0}.mz-fk-n{display:block;margin-top:12px;color:#8c8c8c}}
 </style>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
@@ -439,7 +451,6 @@ html{overflow-x:clip}
       <div class="pic rv mz-open-big" id="mzOpenPh"><img src="img/fizika.jpg" alt="" loading="lazy" class="on"><img src="img/boldino.jpg" alt="" loading="lazy"><img src="img/transgaz-tomsk.jpg" alt="" loading="lazy"><img src="img/muzej-vody.jpg" alt="" loading="lazy"><img src="img/fakel.jpg" alt="" loading="lazy"><img src="img/vef-24.jpg" alt="" loading="lazy"><img src="img/tgk-1.jpg" alt="" loading="lazy"></div>
       <ul class="mz-ast" id="mzAst"><li data-i="1"><span class="t40">✱</span><span class="t24">проекции и видеомэппинг</span></li><li data-i="2"><span class="t40">✱</span><span class="t24">интерактивные столы и экраны</span></li><li data-i="3"><span class="t40">✱</span><span class="t24">иммерсивные залы и круговое кино</span></li><li data-i="4"><span class="t40">✱</span><span class="t24">симуляторы и игры</span></li><li data-i="5"><span class="t40">✱</span><span class="t24">AR и VR</span></li><li data-i="6"><span class="t40">✱</span><span class="t24">контент и приложения</span></li></ul>
     </div>
-    <div class="mz-open-b"><a class="btn-o" href="#">мультимедийное направление →</a></div>
   </section>
 
 
@@ -462,7 +473,7 @@ html{overflow-x:clip}
 
   <section class="mz-sec mz-cost" aria-labelledby="mzCostH">
     <div class="mz-h"><div><span class="t14 mute">08 · стоимость</span><h2 class="t60" id="mzCostH" data-split="ch">от чего зависит бюджет</h2></div><p class="t20" data-split="ln">Одинаковая площадь не значит одинаковую стоимость. Цену складывают четыре фактора — точную сумму назовём после первой встречи и исходных данных.</p></div>
-    <ol class="mz-fac"><li><span class="t14 mute">01</span><span class="t24">площадь</span><span class="t20">Сколько залов и метров, как идёт маршрут, сколько зон нужно оформить.</span></li><li><span class="t14 mute">02</span><span class="t24">насыщенность инсталляциями</span><span class="t20">Сколько мультимедиа, интерактива и собственного контента — видео, графики, приложений.</span></li><li><span class="t14 mute">03</span><span class="t24">здание</span><span class="t20">Состояние помещения, исторический объект или новостройка, доступ для монтажа, инженерия.</span></li><li><span class="t14 mute">04</span><span class="t24">стадия проекта</span><span class="t20">Начинаем с нуля или уже есть концепция, проект, коллекция, архивы.</span></li></ol>
+    <div class="mz-fk"><article class="mz-fk-c" style="--i:0"><h3 class="t40" data-split="ln">площадь</h3><div class="mz-fk-img"><img src="img/ladoga.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Сколько залов и метров, как идёт маршрут, сколько зон нужно оформить.</p><span class="t14 mz-fk-n">01</span></article><article class="mz-fk-c" style="--i:1"><h3 class="t40" data-split="ln">насыщенность инсталляциями</h3><div class="mz-fk-img"><img src="img/vef-25.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Сколько мультимедиа, интерактива и собственного контента — видео, графики, приложений.</p><span class="t14 mz-fk-n">02</span></article><article class="mz-fk-c" style="--i:2"><h3 class="t40" data-split="ln">здание</h3><div class="mz-fk-img"><img src="img/teatr.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Состояние помещения, исторический объект или новостройка, доступ для монтажа, инженерия.</p><span class="t14 mz-fk-n">03</span></article><article class="mz-fk-c" style="--i:3"><h3 class="t40" data-split="ln">стадия проекта</h3><div class="mz-fk-img"><img src="img/gps.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">Начинаем с нуля или уже есть концепция, проект, коллекция, архивы.</p><span class="t14 mz-fk-n">04</span></article></div>
     <div class="mz-first"><span class="t14 mute">первый шаг</span><p class="t24">Начните с концепции. Это отдельный договор с понятным результатом: идея, сценарий, эскизы ключевых зон и оценка бюджета на реализацию.</p><a class="btn" href="#ctaBlock">начать с концепции</a></div>
   </section>
 
@@ -567,6 +578,10 @@ const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggl
 {const ph=document.getElementById('mzOpenPh'),ast=document.getElementById('mzAst');if(ph&&ast){const ims=[...ph.querySelectorAll('img')];
   ims.slice(1).forEach(im=>{const i=new Image();i.src=im.src});
   ast.querySelectorAll('li').forEach(li=>li.addEventListener('mouseenter',()=>{const n=+li.dataset.i;ims.forEach((im,i)=>im.classList.toggle('on',i===n))}))}}
+
+/* стоимость: тексты карточки фактора проявляются, когда она въезжает */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
+ document.querySelectorAll('.mz-fk-c').forEach(c=>io.observe(c))}
 /* ===== создание музеев: первый экран → карусель, перетаскивание, форма ===== */
 {
 const hero=document.getElementById('mzHero'),top=document.getElementById('mzTop'),car=document.getElementById('mzCar'),track=document.getElementById('mzTrack'),cnt=document.getElementById('mzCount');
