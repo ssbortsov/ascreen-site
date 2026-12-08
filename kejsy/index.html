@@ -341,12 +341,13 @@ const SHORT={
  'Санкт-Петербург, 10-я линия В. О., 33–35':'СПб, 10-я линия В. О., 33–35',
  'сентябрь 2025 — январь 2026':'2025–2026'
 };
+const VID={'vef-25':1,'odk-klimov':1,gps:1,lukoil:1,boldino:1,epribor:1}; // видео-обложки (img/cases/c-<slug>.mp4)
 function cover(c,{next=false,meta=[]}={}){
   const img=c.img[0];
   const tag=next?'a':'section', attrs=next?`href="#${c.slug}" aria-label="Следующий кейс: ${esc(c.title)}"`:'';
   const H=next?'h2':'h1';
   return `<${tag} class="cover ${img?'has':''} ${next?'next':''}" data-dark ${attrs}>
-    <div class="bg" ${img?`style="background-image:url(${img})"`:''}></div>
+    <div class="bg" ${img?`style="background-image:url(${img})"`:''}>${VID[c.slug]?`<video src="../img/cases/c-${c.slug}.mp4" poster="../img/cases/c-${c.slug}-poster.jpg" muted autoplay loop playsinline preload="auto"></video>`:''}</div>
     ${next?'<span class="back">следующий кейс</span>':'<a class="back" href="#">← все проекты</a>'}
     <div class="mid"><${H} data-split="ch">${esc(c.title)}</${H}><p class="desc">${esc(typo(c.desc))}</p></div>
     ${meta.map((m,i)=>`<span class="m m${i+1}" title="${esc(m.full)}">${esc(m.short)}</span>`).join('')}
@@ -400,6 +401,7 @@ function route(){
   app.querySelectorAll('.rv').forEach(p=>io.observe(p));
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{
     app.querySelectorAll('[data-split=ch]').forEach(splitCh);
+    app.querySelectorAll('.cover video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
     requestAnimationFrame(()=>{const h=app.querySelector('.cover:not(.next) [data-split],.index [data-split]');h&&h.classList.add('on');app.querySelector('.cover')?.classList.add('ready')});
     const nh=app.querySelector('.cover.next [data-split]');if(nh){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){nh.classList.add('on');o.disconnect()}},{threshold:.3});o.observe(nh)}
   });
@@ -545,6 +547,8 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .cover.next .m1{left:var(--g)}.cover.next .m2{left:calc(336 * var(--k))}.cover.next .m3{left:calc(610 * var(--k))}.cover.next .m4{left:calc(1130 * var(--k))}
 .cover.next .m5{left:auto;right:var(--g);text-align:right}
 @media(max-width:900px){.cover.next h2{font-size:34px!important}.cover.next .m2,.cover.next .m3,.cover.next .m4{display:none}.cover.next .m5{left:auto;right:var(--g)}}
+
+.cover .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>

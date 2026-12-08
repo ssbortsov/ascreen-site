@@ -752,16 +752,18 @@ const fill=(el,src,ph)=>{
 };
 document.querySelectorAll('[data-img]').forEach(el=>{const k=el.dataset.img;fill(el,IMG[k],PH[k])});
 
-const cases=[
-  {y:'2021',t:'мир навигационного<br>приборостроения',type:'Информационно-выставочный центр',city:'Тамбов',client:'ИВЦ «Электроприбор»',img:2,v:'img/cases/elektropribor.mp4'},
-  {y:'2024',t:'история русской нефти',type:'Информационно-выставочный центр',city:'Тамбов',client:'ИВЦ «Электроприбор»',img:0,v:'img/cases/neft.mp4'},
-  {y:'2024',t:'музей истории денег',type:'Информационно-выставочный центр',city:'Тамбов',client:'ИВЦ «Электроприбор»',img:3},
-  {y:'2024',t:'у каждого свой петербург',type:'Пополняемая экспозиция',city:'Санкт-Петербург',client:'Газпром-школа',img:1,v:'img/cases/peterburg.mp4'}
+const cases=[ // обложки-видео кейсов; h — страница кейса
+  {y:'2025',t:'магаданская область<br>на ВЭФ 2025',type:'Выставочный павильон',city:'Владивосток',client:'Правительство Магадан. обл.',img:0,v:'img/cases/c-vef-25.mp4',h:'vef-25'},
+  {y:'',t:'музей авиадвигателей<br>«ОДК-Климов»',type:'Корпоративный музей',city:'Санкт-Петербург',client:'АО «ОДК-Климов»',img:1,v:'img/cases/c-odk-klimov.mp4',h:'odk-klimov'},
+  {y:'2025',t:'у каждого<br>свой петербург',type:'Пополняемая экспозиция',city:'Санкт-Петербург',client:'Газпром школа',img:2,v:'img/cases/c-gps.mp4',h:'gps'},
+  {y:'',t:'большая история нефти',type:'Корпоративный музей',city:'',client:'ЛУКОЙЛ',img:3,v:'img/cases/c-lukoil.mp4',h:'lukoil'},
+  {y:'',t:'музей-заповедник<br>«Болдино»',type:'Литературно-мемориальный музей',city:'Большое Болдино',client:'Музей-заповедник «Болдино»',img:0,v:'img/cases/c-boldino.mp4',h:'boldino'},
+  {y:'2024',t:'мир навигационного<br>приборостроения',type:'Информационно-выставочный центр',city:'Тамбов',client:'ПАО «Электроприбор»',img:2,v:'img/cases/c-epribor.mp4',h:'epribor'}
 ];
 const list=document.getElementById('list'), csStage=document.getElementById('csStage'), csTitles=document.getElementById('csTitles');
 const NC=cases.length, pad2=n=>String(n).padStart(2,'0');
 list.style.height=`calc(200vh + ${NC-1} * 110vh + 400vh)`; // +400vh — переход к «что мы уже построили»
-csStage.insertAdjacentHTML('afterbegin',cases.map((c,i)=>`<a class="cs-slide${i?'':' cur'}" href="#" aria-label="${c.t.replace(/<br>/g,' ')}"><i class="cs-media" data-ci="${c.img}"></i></a>`).join(''));
+csStage.insertAdjacentHTML('afterbegin',cases.map((c,i)=>`<a class="cs-slide${i?'':' cur'}" href="kejsy/index.html#${c.h}" aria-label="${c.t.replace(/<br>/g,' ')}"><i class="cs-media" data-ci="${c.img}"></i></a>`).join(''));
 csStage.querySelectorAll('.cs-slide [data-ci]').forEach((el,i)=>fill(el,cases[i].v||IMG.cases[el.dataset.ci],PH.cases[el.dataset.ci])); // v — видео кейса, иначе фото
 csTitles.innerHTML=cases.map(c=>{let i=0;const parts=c.t.split(/<br>/);const n=c.t.replace(/<br>| /g,'').length;
   return `<h3 class="cs-t" aria-hidden="true" style="--n:${n}">`+parts.map(p=>p.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(ch=>`<span class="c" style="--i:${i++}">${ch}</span>`).join('')}</span>`).join(' ')).join('<br>')+'</h3>'}).join('');
