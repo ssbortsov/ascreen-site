@@ -116,32 +116,22 @@ html.mopen{overflow:hidden}
     const h=a.getAttribute('href')||'';if(h.endsWith('#')||h.includes('#')&&new URL(h).pathname===location.pathname){set(false)}
   });
 })();
-/* силовая линия «обсудить проект» (колонка --cl): контакты в футере начинаются по её левому краю — чистым CSS, без замеров */
+/* футер по макету: адрес — поле, разделы — колонки «презентация» и «калькулятор», контакты прижаты к правому краю
+   (почта первой, все строки одного размера); в нижней строке «сделано в REB8T» — в колонке --cc, «наверх» — справа */
 (function(){
-  const st=document.createElement('style');st.textContent='@media(min-width:901px){.f9-con{font-size:clamp(14px,1.39vw,20px);line-height:1.4;white-space:nowrap}.f9-con .f9-mail{font-size:clamp(22px,2.22vw,32px);line-height:1.25}}';document.head.appendChild(st);
-  /* сдвиг контактов = разница между левым краем «обсудить проект» и контактов; сверяем каждый кадр */
-  (function f(){const c=document.querySelector('a.cta'),k=document.querySelector('.f9-con');
-    if(c&&k&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);const cr=rg.getBoundingClientRect(),kr=k.getBoundingClientRect(),d=cr.left-kr.left;
-      if(Math.abs(d)>.5&&kr.width){const sc=k.offsetWidth/kr.width;k.style.marginLeft=((parseFloat(getComputedStyle(k).marginLeft)||0)+d*sc)+'px'}}
-    else if(k)k.style.marginLeft='';
-    requestAnimationFrame(f)})();
-})();
-
-/* «сделано в REB8T» — в нижней строке футера, мелко, в колонке «обсудить проект» (между копирайтом и «наверх») */
-(function(){
-  const bot=document.querySelector('.f9-bot');if(!bot||document.querySelector('.f9-made'))return;
-  const st=document.createElement('style');st.textContent='.f9-bot{align-items:baseline}'+
-    '@media(min-width:901px){.f9-bot{grid-template-columns:calc(var(--c3) - var(--g) - var(--gut)) calc(var(--ct) - var(--c3) - var(--gut)) calc(var(--cl) - var(--ct) - var(--gut)) 1fr auto!important}}'+
-    '.f9-made{margin:0;font:500 12px/16px Inter,sans-serif;color:rgba(255,255,255,.6)}.f9-made a{color:inherit;text-decoration:none;transition:color .3s}.f9-made a:hover{color:#fff;opacity:1}'+
-    '@media(max-width:900px){.f9-made{order:9}}';document.head.appendChild(st);
-  const m=document.createElement('p');m.className='f9-made';m.innerHTML='<a href="https://rebooot.me" target="_blank" rel="noopener">сделано в REB8T</a>';
-  const top=bot.querySelector('#toTop');top?bot.insertBefore(m,top):bot.appendChild(m);
-  // в узком окне просмотра шапка перестраивается — держим начало строки точно под текстом «обсудить проект»
-  (function f(){const c=document.querySelector('a.cta');
-    if(c&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);const cr=rg.getBoundingClientRect();const a=m.firstChild;const ar=a.getBoundingClientRect(),d=cr.left-ar.left;
-      if(Math.abs(d)>.5&&ar.width){m.style.marginLeft=((parseFloat(m.style.marginLeft)||0)+d)+'px'}}
-    else m.style.marginLeft='';
-    requestAnimationFrame(f)})();
+  const st=document.createElement('style');st.textContent=
+    '@media(min-width:901px){.f9-top{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr!important;column-gap:24px!important}'+
+    '.f9-con{justify-self:end;align-items:flex-end;text-align:right;margin-left:0!important;gap:12px!important;font:400 clamp(18px,1.67vw,24px)/1.33 Inter,sans-serif!important;white-space:nowrap}'+
+    '.f9-con .f9-mail{font:inherit!important}'+
+    '.f9-bot{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr auto!important;column-gap:24px!important}}'+
+    '.f9-bot{align-items:baseline}'+
+    '.f9-made{margin:0;font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}.f9-made a{color:inherit;text-decoration:none;transition:opacity .3s}.f9-made a:hover{opacity:.55}'+
+    '@media(max-width:900px){.f9-made{order:9}.f9-con .f9-mail{font-size:24px}}';
+  document.head.appendChild(st);
+  const k=document.querySelector('.f9-con');if(k){const m=k.querySelector('.f9-mail');if(m&&k.firstElementChild!==m)k.insertBefore(m,k.firstElementChild);k.style.marginLeft=''}
+  const bot=document.querySelector('.f9-bot');if(bot&&!document.querySelector('.f9-made')){
+    const m=document.createElement('p');m.className='f9-made';m.innerHTML='<a href="https://rebooot.me" target="_blank" rel="noopener">сделано в REB8T</a>';
+    const top=bot.querySelector('#toTop');top?bot.insertBefore(m,top):bot.appendChild(m);}
 })();
 /* мобильная версия: общие поправки для всех страниц (≤900px) */
 (function(){const st=document.createElement('style');st.id='mob-common';st.textContent='@media(max-width:900px){html{overflow-x:clip}.filters .chip{flex:none}.nhead h1{max-width:none!important;font-size:44px!important;line-height:1!important}.ncut{max-width:none!important}.cta-row input{flex:none!important;height:56px!important;border-right:1px solid rgba(255,255,255,.7)!important}.cta-row button{height:56px}.filters{scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}';document.head.appendChild(st)})();
