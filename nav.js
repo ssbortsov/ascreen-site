@@ -149,8 +149,11 @@ html.mopen{overflow:hidden}
   const st=document.createElement('style');st.textContent=
     '.px-band{position:relative;z-index:1;display:grid;grid-template-rows:repeat(var(--pxr,5),var(--pxh));pointer-events:none}'+
     '.px-row{display:flex}.px-row i{display:block;height:100%;transition:background-color .18s steps(1,end)}'+
+    '.px-d{display:block;height:var(--pxdh)}.px-d canvas{display:block;width:100%;height:100%;image-rendering:pixelated}'+
     '@media(prefers-reduced-motion:reduce){.px-row i{transition:none}}';
   document.head.appendChild(st);
+  // вариант перехода: dither (по умолчанию) — мелкие пиксели с упорядоченным дизерингом; blocks — крупные клетки рядами. ?px=blocks|dither, запоминается
+  let PXV='dither';try{const q=new URLSearchParams(location.search).get('px');if(q)localStorage.setItem('ascreenPx',q);PXV=localStorage.getItem('ascreenPx')||'dither'}catch(e){}
   const bands=[];
   const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
   const LV=[0,.1,.22,.36,.5,.64,.78,.9,1],NL=LV.length-1,ROWS=5;
@@ -166,7 +169,29 @@ html.mopen{overflow:hidden}
       el.appendChild(row)}
     return{el,cells,top,bot,last:''};
   }
+  const BAYER=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v=>(v+.5)/64);
+  function dband(top,bot){
+    const el=document.createElement('div');el.className='px-band px-d';el.setAttribute('aria-hidden','true');
+    const cv=document.createElement('canvas');el.appendChild(cv);
+    return{el,cv,top,bot,dither:1,jit:null};
+  }
+  function dpaint(B,p){
+    const W=B.el.clientWidth,H=B.el.clientHeight;if(!W||!H)return;
+    const cs=innerWidth<900?12:Math.max(14,Math.round(W/72)),cols=Math.ceil(W/cs),rows=Math.ceil(H/cs);
+    // порог на клетку: половина — матрица Байера (ровная фактура), половина — случай (живой, «рассыпающийся» край)
+    if(B.cv.width!==cols||B.cv.height!==rows){B.cv.width=cols;B.cv.height=rows;B.th=new Float32Array(cols*rows).map((_,k)=>.5*BAYER[((Math.floor(k/cols))%8)*8+(k%cols)%8]+.5*Math.random())}
+    const ctx=B.cv.getContext('2d'),img=ctx.createImageData(cols,rows),d=img.data;
+    const MID=B.top.map((v,i)=>v+(B.bot[i]-v)*.5);
+    const sh=(p-.5)*.35;
+    for(let y=0;y<rows;y++){let g=(y+.5)/rows+sh;g=Math.max(0,Math.min(1,g));g=g*g*(3-2*g);
+      for(let x=0;x<cols;x++){const k=y*cols+x,t=B.th[k];
+        // три тона: верхний цвет, средний серый, нижний; серый появляется на краю перехода
+        const c=g>t?(g-t<.12?MID:B.bot):(t-g<.12?MID:B.top);
+        d[k*4]=c[0];d[k*4+1]=c[1];d[k*4+2]=c[2];d[k*4+3]=255}}
+    ctx.putImageData(img,0,0);
+  }
   function paint(B,p){
+    if(B.dither)return dpaint(B,p);
     for(const c of B.cells){const v=Math.max(0,Math.min(NL,Math.round(c.b+(p-.5)*c.k)));
       const col=mix(B.top,B.bot,LV[v]);if(c.v!==v){c.v=v;c.i.style.backgroundColor=col}}
   }
@@ -180,15 +205,15 @@ html.mopen{overflow:hidden}
         if(a.tagName==='MAIN'||b.tagName==='MAIN'||b.tagName==='FOOTER')continue;
         const ca=bgOf(a),cb=bgOf(b),la=lum(ca),lb=lum(cb);
         if(!((la>.85&&lb<.15)||(la<.15&&lb>.85)))continue;
-        const B=band(ca,cb);a.after(B.el);bands.push(B);paint(B,0);
+        const B=PXV==='blocks'?band(ca,cb):dband(ca,cb);a.after(B.el);bands.push(B);paint(B,0);
         // отступ между блоками переносим над полосой, чтобы полоса вплотную касалась тёмного/светлого блока
         const mt=parseFloat(getComputedStyle(b).marginTop)||0,mb=parseFloat(getComputedStyle(a).marginBottom)||0;
         if(lum(cb)<.15&&mt){B.el.style.marginTop=mt+'px';b.style.marginTop='0'}
         if(lum(ca)<.15&&mb){B.el.style.marginBottom=mb+'px';a.style.marginBottom='0'}
       }
     });
-    const h=()=>document.documentElement.style.setProperty('--pxh',(innerWidth<900?innerWidth/10:Math.min(innerWidth/20,96))+'px');h();
-    addEventListener('resize',h);
+    const h=()=>document.documentElement.style.setProperty('--pxh',(innerWidth<900?innerWidth/10:Math.min(innerWidth/20,96))+'px');document.documentElement.style.setProperty('--pxdh',(innerWidth<900?220:Math.min(innerHeight*.55,480))+'px');h();
+    addEventListener('resize',()=>{h();tick()});
     if(bands.length)dispatchEvent(new Event('resize'));
   }
   let raf=0;
