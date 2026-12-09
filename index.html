@@ -469,7 +469,7 @@ html{overflow-x:clip}
 @media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 
 /* пуш-уведомление на первом экране: маленькая карточка новости в белой колонке под «обсудить проект» + переключатель */
-.push{position:fixed;top:82px;left:calc(1119 * var(--k));right:20px;z-index:40;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),visibility .5s;visibility:hidden}
+.push{position:fixed;top:82px;left:calc(1119 * var(--k));right:20px;z-index:18;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),visibility .5s;visibility:hidden}
 .push.in{opacity:1;transform:none;visibility:visible}
 .push.in.gone{opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none}
 .push-c{position:relative;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:28px;min-height:0;box-sizing:border-box;padding:12px;background:#f1f1f1;border:1px solid #e3e3e3;color:#101010;text-decoration:none;overflow:hidden}
