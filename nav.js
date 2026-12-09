@@ -147,27 +147,27 @@ html.mopen{overflow:hidden}
     if(ch&&ch.offsetHeight>=el.offsetHeight*.4){c=rgb(getComputedStyle(ch).backgroundColor);if(c)return c}return[255,255,255]};
   const ok=el=>el&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName)&&el.offsetHeight>60&&getComputedStyle(el).position!=='fixed'&&!el.classList.contains('px-band');
   const st=document.createElement('style');st.textContent=
-    '.px-band{position:relative;z-index:1;display:grid;grid-template-rows:repeat(2,var(--pxh));pointer-events:none}'+
+    '.px-band{position:relative;z-index:1;display:grid;grid-template-rows:repeat(var(--pxr,5),var(--pxh));pointer-events:none}'+
     '.px-row{display:flex}.px-row i{display:block;height:100%;transition:background-color .18s steps(1,end)}'+
     '@media(prefers-reduced-motion:reduce){.px-row i{transition:none}}';
   document.head.appendChild(st);
   const bands=[];
   const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
-  const LV=[.1,.3,.55,.78,.93];
+  const LV=[0,.1,.22,.36,.5,.64,.78,.9,1],NL=LV.length-1,ROWS=5;
   function band(top,bot){
     const el=document.createElement('div');el.className='px-band';el.setAttribute('aria-hidden','true');
-    const cols=innerWidth<900?5:10;
+    const cols=innerWidth<900?10:20;
     const cells=[];
-    for(let r=0;r<2;r++){const row=document.createElement('div');row.className='px-row';let c=0;
-      while(c<cols){const span=Math.min(cols-c,[1,1,1,2,2,3][Math.floor(Math.random()*6)]);
+    // ряды идут от цвета верхнего блока к цвету нижнего: каждый следующий ряд темнее (или светлее), внутри ряда — разброс ±1,5 ступени
+    for(let r=0;r<ROWS;r++){const row=document.createElement('div');row.className='px-row';let c=0;const base=(r+.5)/ROWS*NL;
+      while(c<cols){const span=Math.min(cols-c,[1,1,1,1,2,2,3][Math.floor(Math.random()*7)]);
         const i=document.createElement('i');i.style.flex=span+' 0 0';row.appendChild(i);
-        // ряд 0 — ближе к верхнему цвету, ряд 1 — к нижнему
-        cells.push({i,b:r===0?Math.random()*2.6:1.4+Math.random()*2.6,k:(Math.random()*2-1)*2.4});c+=span}
+        cells.push({i,b:base+(Math.random()*2-1)*1.5,k:(Math.random()*2-1)*2});c+=span}
       el.appendChild(row)}
     return{el,cells,top,bot,last:''};
   }
   function paint(B,p){
-    for(const c of B.cells){const v=Math.max(0,Math.min(4,Math.round(c.b+(p-.5)*c.k*2)));
+    for(const c of B.cells){const v=Math.max(0,Math.min(NL,Math.round(c.b+(p-.5)*c.k)));
       const col=mix(B.top,B.bot,LV[v]);if(c.v!==v){c.v=v;c.i.style.backgroundColor=col}}
   }
   function build(){
@@ -187,7 +187,7 @@ html.mopen{overflow:hidden}
         if(lum(ca)<.15&&mb){B.el.style.marginBottom=mb+'px';a.style.marginBottom='0'}
       }
     });
-    const h=()=>document.documentElement.style.setProperty('--pxh',(innerWidth<900?innerWidth/5*.7:Math.min(innerWidth/10,170))+'px');h();
+    const h=()=>document.documentElement.style.setProperty('--pxh',(innerWidth<900?innerWidth/10:Math.min(innerWidth/20,96))+'px');h();
     addEventListener('resize',h);
     if(bands.length)dispatchEvent(new Event('resize'));
   }
