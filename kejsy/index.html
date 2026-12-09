@@ -410,7 +410,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 
-if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.1,smoothWheel:true});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.065,smoothWheel:true,wheelMultiplier:.9,syncTouch:true,syncTouchLerp:.07,touchInertiaMultiplier:30});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 const hdr=document.getElementById('hdr');
 function onScroll(){hdr.classList.toggle('plain',[...document.querySelectorAll('[data-dark],#ctaBlock,.ft')].some(d=>{const r=d.getBoundingClientRect();return r.top<81&&r.bottom>0}))}
 if(lenis)lenis.on('scroll',onScroll); else addEventListener('scroll',onScroll,{passive:true});

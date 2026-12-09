@@ -381,7 +381,7 @@ let rz;addEventListener('resize',()=>{measureCols();clearTimeout(rz);rz=setTimeo
 
 /* плавный скролл — Lenis, как на главной */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.1,smoothWheel:true}):null;
+const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.065,smoothWheel:true,wheelMultiplier:.9,syncTouch:true,syncTouchLerp:.07,touchInertiaMultiplier:30}):null;
 if(lenis){const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 const hdr=document.getElementById('hdr'), ctaB=document.getElementById('ctaBlock');
 const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggle('plain',[ctaB,ftEl].some(el=>{const r=el.getBoundingClientRect();return r.top<81&&r.bottom>0}))};

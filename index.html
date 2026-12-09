@@ -1307,7 +1307,7 @@ const tt=document.getElementById('toTop');
 if(tt)tt.addEventListener('click',e=>{e.preventDefault();try{if(typeof lenis!=='undefined'&&lenis){lenis.scrollTo(0,{duration:1.2});return}}catch(_){}scrollTo({top:0,behavior:'smooth'})});
 }
 /* плавный скролл как на akaru: Lenis, lerp 0.1 */
-const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.1,smoothWheel:true,wheelMultiplier:1}):null;
+const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.065,smoothWheel:true,wheelMultiplier:.9,syncTouch:true,syncTouchLerp:.07,touchInertiaMultiplier:30}):null;
 /* ---- курсор-плашка над крупными карточками кейсов: догоняет мышь с инерцией ---- */
 const hcur=document.getElementById('hcur'), canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
 let mx=-1,my=-1,cx=-1,cy=-1;

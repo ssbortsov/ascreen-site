@@ -362,7 +362,7 @@ document.querySelectorAll('.rv,.row').forEach(p=>io.observe(p));
 let rz;addEventListener('resize',()=>{measureCols();clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('[data-split=ln].split').forEach(splitLn),200)});
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.1,smoothWheel:true}):null;
+const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.065,smoothWheel:true,wheelMultiplier:.9,syncTouch:true,syncTouchLerp:.07,touchInertiaMultiplier:30}):null;
 if(lenis){const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 function scrollToY(y){if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 const hdr=document.getElementById('hdr'),ctaB=document.getElementById('ctaBlock');
