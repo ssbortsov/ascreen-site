@@ -151,12 +151,15 @@ html.mopen{overflow:hidden}
   function build(){
     base=rgb(getComputedStyle(document.body).backgroundColor)||WHITE;
     const lists=[];const m=document.querySelector('main');if(m)lists.push([...m.children]);lists.push([...document.body.children]);
-    const mark=new Map();
+    // все блоки верхнего уровня идут в последовательность; фон снимается у белых/светлых и чёрных — иначе их собственный фон
+    // остаётся «заплаткой» поверх перетекающего фона страницы (швы). Переход есть, только если на странице есть стык светлый↔тёмный
+    const mark=new Map();let pair=false;
     lists.forEach(arr=>{const els=arr.filter(ok);
-      for(let k=0;k<els.length-1;k++){const a=els[k],b=els[k+1];
-        const ha=host(a),hb=host(b),ca=ha?rgb(getComputedStyle(ha).backgroundColor):base,cb=hb?rgb(getComputedStyle(hb).backgroundColor):base;
-        const la=lum(ca),lb=lum(cb);if(!((la>.85&&lb<.15)||(la<.15&&lb>.85)))continue;
-        mark.set(a,{el:a,h:ha,c:ca});mark.set(b,{el:b,h:hb,c:cb});}});
+      els.forEach(e=>{if(mark.has(e))return;const h=host(e),c=h?rgb(getComputedStyle(h).backgroundColor):base,l=lum(c);
+        mark.set(e,{el:e,h:(l>.85||l<.15)?h:null,c,keep:!(l>.85||l<.15)})});
+      for(let k=0;k<els.length-1;k++){const la=lum(mark.get(els[k]).c),lb=lum(mark.get(els[k+1]).c);if((la>.85&&lb<.15)||(la<.15&&lb>.85))pair=true}});
+    if(!pair)return;
+    for(const [e,o] of mark)if(o.keep)mark.delete(e);
     if(!mark.size)return;
     seq=[...mark.values()].sort((x,y)=>x.el.compareDocumentPosition(y.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
     seq.forEach(o=>{if(o.h)o.h.style.backgroundColor='transparent'});
