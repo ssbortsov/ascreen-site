@@ -717,7 +717,9 @@ document.querySelectorAll('.ab-aw-r[data-i]').forEach(r=>r.addEventListener('mou
   const ctx=cv.getContext('2d');
   // [город, широта, долгота, проектов]; координаты реальные, по долготе растянуты, чтобы города разошлись по сфере
   const C=[['Санкт-Петербург',59.9,30.3,21],['Москва',55.8,37.6,6],['Владивосток',43.1,131.9,4],['Иркутск',52.3,104.3],['Томск',56.5,84.9],['Новый Уренгой',66.1,76.7],['Астана',51.2,71.4],['Челябинск',55.2,61.4],['Магнитогорск',53.4,59],['Курск',51.7,36.2],['Саратов',51.5,46],['Чита',52,113.5],['Ставрополь',45,42],['Севастополь',44.6,33.5]];
-  const P=C.map(([n,la,lo,k],i)=>{const lon=(lo-80)*2.6*Math.PI/180,lat=((la-54)*3.2+(i%2?14:-14)*(i>2))*Math.PI/180;return{n:k?n+' '+k:n,k:k||0,lat:Math.max(-1.25,Math.min(1.25,lat)),lon}});
+  // точки равномерно по сфере (спираль Фибоначчи) — подписи не собираются в кучу; крупные города разнесены
+  const ORD=[0,7,13,3,10,1,5,11,8,2,6,12,4,9];
+  const P=C.map(([n,la,lo,k],i)=>{const j=ORD[i],y=.86-1.72*(j+.5)/C.length,r=Math.sqrt(1-y*y);return{n:k?n+' '+k:n,k:k||0,lat:Math.asin(y),lon:j*2.39996,a:1,o:0}});
   let W,H,dpr,vis=false,t0=performance.now(),scr=0;
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);const r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr};
   size();addEventListener('resize',size);
@@ -740,12 +742,25 @@ document.querySelectorAll('.ab-aw-r[data-i]').forEach(r=>r.addEventListener('mou
       ctx.strokeStyle=`rgba(255,255,255,${(.06+d*.22).toFixed(3)})`;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q.X,q.Y);ctx.stroke();
     }
     ctx.textAlign='center';ctx.textBaseline='middle';
-    for(const q of pts){
+    // раскладка подписей без наслоений: от ближних к дальним; мешающая подпись отодвигается по своему лучу, не помещается — гаснет
+    const placed=[],hit=(r)=>placed.some(o=>r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y);
+    for(const q of pts.slice().reverse()){
       const d=(q.z+1)/2,big=q.p.k>0,fs=(mob?9:11)+d*(mob?5:7)+(big?3:0);
       ctx.font=`${big?500:400} ${fs.toFixed(1)}px Inter,sans-serif`;
-      const ty=q.Y+(q.Y<cy?-10:12);
-      if(big){const w=ctx.measureText(q.p.n).width+12;ctx.fillStyle=`rgba(255,29,46,${(.55+d*.45).toFixed(3)})`;ctx.fillRect(q.X-w/2,ty-fs*.75,w,fs*1.5)}
-      ctx.fillStyle=`rgba(255,255,255,${(.35+d*.65).toFixed(3)})`;ctx.fillText(q.p.n,q.X,ty);
+      const w=ctx.measureText(q.p.n).width+(big?12:6),h=fs*1.5;
+      let dx=q.X-cx,dy=q.Y-cy;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+      let ok=-1;
+      for(let k=0;k<7;k++){const ax=q.X+dx*k*16,ay=q.Y+dy*k*16+(q.Y<cy?-10:12),r={x:ax-w/2-4,y:ay-h/2-2,w:w+8,h:h+4};if(!hit(r)){placed.push(r);ok=k;break}}
+      q.ta=ok<0?0:1;if(ok>=0)q.p.o+=(ok*16-q.p.o)*.25;
+      q.p.a+=(q.ta-q.p.a)*.2;q.fs=fs;q.w=w;q.h=h;q.dx=dx;q.dy=dy;q.d=d;q.big=big;
+    }
+    for(const q of pts){
+      if(q.p.a<.02)continue;
+      const ax=q.X+q.dx*q.p.o,ay=q.Y+q.dy*q.p.o,ty=ay+(q.Y<cy?-10:12),A=q.p.a;
+      if(q.p.o>1){ctx.strokeStyle=`rgba(255,255,255,${((.06+q.d*.22)*A).toFixed(3)})`;ctx.beginPath();ctx.moveTo(q.X,q.Y);ctx.lineTo(ax,ay);ctx.stroke()}
+      ctx.font=`${q.big?500:400} ${q.fs.toFixed(1)}px Inter,sans-serif`;
+      if(q.big){ctx.fillStyle=`rgba(255,29,46,${((.55+q.d*.45)*A).toFixed(3)})`;ctx.fillRect(ax-q.w/2,ty-q.h/2,q.w,q.h)}
+      ctx.fillStyle=`rgba(255,255,255,${((.35+q.d*.65)*A).toFixed(3)})`;ctx.fillText(q.p.n,ax,ty);
     }
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,1.5,0,Math.PI*2);ctx.fill();
     requestAnimationFrame(loop);
