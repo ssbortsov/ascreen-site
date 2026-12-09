@@ -246,13 +246,13 @@ a.big:hover,.kv a:hover,.lnk:hover{opacity:.55}
     <li><b>12<i>+</i></b><span>наград и премий за последние 5 лет</span></li>
   </ul>
 
-  <section class="ab-geo" id="geo" aria-label="География проектов">
+  <div class="ab-geo-pin" id="geoPin"><section class="ab-geo" id="geo" aria-label="География проектов">
     <span class="ab-geo-w gl">география</span><span class="ab-geo-w gr">проектов</span>
     <canvas class="ab-geo-c" id="geoC" aria-hidden="true"></canvas>
     <p class="ab-geo-d">Реализовали проекты в 14 городах — от Севастополя до Владивостока и от Нового Уренгоя до Ставрополя.</p>
     <ul class="ab-geo-n"><li><b>21</b>Санкт-Петербург</li><li><b>6</b>Москва</li><li><b>4</b>Владивосток</li></ul>
     <p class="sr">Города: Москва, Санкт-Петербург, Владивосток, Иркутск, Томск, Новый Уренгой, Астана, Челябинск, Магнитогорск, Курск, Саратов, Чита, Ставрополь, Севастополь.</p>
-  </section>
+  </section></div>
 
   <section class="ab-aw" aria-labelledby="awH">
     <div class="ab-aw-h"><h2 class="t60" id="awH">награды</h2><figure class="ab-aw-ph pic rv"><img id="awImg" src="img/aw1.jpg" alt=""></figure></div>
@@ -540,17 +540,18 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.chead h1{max-width:none;font-size:clamp(30px,9vw,44px);overflow-wrap:normal;word-break:normal}.ab-cover{height:60vh}.ab-intro,.ab-geo,.ab-part{padding-top:72px}.ab-two,.ab-aw,.ab-team-h{grid-template-columns:1fr;row-gap:24px}.ab-num{grid-template-columns:1fr 1fr;row-gap:40px;margin-top:72px}.ab-aw,.ab-team{margin-top:96px}.ab-aw-h{position:static}.ab-aw-r{grid-template-columns:56px 1fr;row-gap:4px}.ab-aw-r span:last-child{grid-column:2}.ab-ppl{grid-template-columns:1fr 1fr;row-gap:32px}.ab-ven{grid-template-columns:1fr 1fr}.ab-top b{font-size:32px}}
 
 /* география — тёмный экран со «сферой» городов (по референсу santalarch.com: working worldwide) */
-.ab-geo{position:relative;margin-top:160px;height:100vh;min-height:640px;background:#101010;color:#fff;overflow:hidden;padding:0!important}
+.ab-geo-pin{position:relative;margin-top:160px;height:220vh}
+.ab-geo{position:sticky;top:0;height:100vh;min-height:640px;background:#101010;color:#fff;overflow:hidden;padding:0!important}
 .ab-geo::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(25% - .5px),rgba(255,255,255,.08) calc(25% - .5px),rgba(255,255,255,.08) calc(25% + .5px),transparent calc(25% + .5px),transparent calc(50% - .5px),rgba(255,255,255,.08) calc(50% - .5px),rgba(255,255,255,.08) calc(50% + .5px),transparent calc(50% + .5px),transparent calc(75% - .5px),rgba(255,255,255,.08) calc(75% - .5px),rgba(255,255,255,.08) calc(75% + .5px),transparent calc(75% + .5px)),linear-gradient(180deg,transparent calc(50% - .5px),rgba(255,255,255,.08) calc(50% - .5px),rgba(255,255,255,.08) calc(50% + .5px),transparent calc(50% + .5px))}
 .ab-geo-c{position:absolute;inset:0;width:100%;height:100%}
+.ab-geo-d,.ab-geo-n{opacity:var(--f,1);transform:translateY(calc((1 - var(--f,1)) * 16px))}
 .ab-geo-w{position:absolute;top:50%;z-index:2;margin:0;font:400 clamp(40px,5vw,72px)/1 Inter,sans-serif;letter-spacing:-.04em;transform:translate(var(--x,0),-50%);white-space:nowrap}
-.ab-geo-w.gl{left:var(--g)}.ab-geo-w.gr{right:var(--g);--x:calc(var(--sx,0) * 1px)}
-.ab-geo-w.gl{--x:calc(var(--sx,0) * -1px)}
+.ab-geo-w.gl{left:var(--g)}.ab-geo-w.gr{right:var(--g)}
 .ab-geo-d{position:absolute;left:var(--g);top:96px;z-index:2;margin:0;max-width:340px;font:400 20px/28px Inter,sans-serif;color:rgba(255,255,255,.7)}
 .ab-geo-n{position:absolute;left:var(--g);right:var(--g);bottom:20px;z-index:2;list-style:none;margin:0;padding:0;display:flex;gap:calc(48 * var(--k) + 16px);font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.6)}
 .ab-geo-n b{margin-right:8px;font-weight:500;color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:900px){.ab-geo{margin-top:96px;height:90vh}.ab-geo-w{top:auto;bottom:72px;font-size:40px;transform:none}.ab-geo-w.gr{bottom:24px;right:auto;left:var(--g)}.ab-geo-w.gl{bottom:72px}.ab-geo-n{display:none}.ab-geo-d{max-width:none;right:var(--g);top:72px;font-size:16px;line-height:24px}}
+@media(max-width:900px){.ab-geo-pin{margin-top:96px;height:auto}.ab-geo{position:relative;height:90vh}.ab-geo-w{top:auto;bottom:72px;font-size:40px;transform:none}.ab-geo-w.gr{bottom:24px;right:auto;left:var(--g)}.ab-geo-w.gl{bottom:72px}.ab-geo-n{display:none}.ab-geo-d{max-width:none;right:var(--g);top:72px;font-size:16px;line-height:24px}}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
@@ -724,13 +725,24 @@ document.querySelectorAll('.ab-aw-r[data-i]').forEach(r=>r.addEventListener('mou
   const size=()=>{dpr=Math.min(2,devicePixelRatio||1);const r=sec.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr};
   size();addEventListener('resize',size);
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()}).observe(sec);
-  const onS=()=>{const r=sec.getBoundingClientRect();scr=(innerHeight-r.top)/(innerHeight+r.height);sec.style.setProperty('--sx',Math.max(0,(scr-.5))*160)};
+  // раздвижение: слова стоят рядом в центре и расходятся к краям, пока блок закреплён; сфера проявляется из точки
+  const pin=document.getElementById('geoPin'),wl=sec.querySelector('.gl'),wr=sec.querySelector('.gr');let gp=1;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const onS=()=>{const r=pin.getBoundingClientRect(),run=pin.offsetHeight-innerHeight;
+    scr=Math.max(0,Math.min(1,-r.top/Math.max(1,run)));
+    if(innerWidth<900){gp=1;wl.style.transform=wr.style.transform='';sec.style.setProperty('--f',1);return}
+    const raw=Math.max(0,Math.min(1,(-r.top+innerHeight*.15)/(run*.7)));gp=ease(raw);
+    const W=sec.clientWidth,g=20,gap=16,a=wl.offsetWidth,b=wr.offsetWidth;
+    const xl=(W/2-gap/2-a-g)*(1-gp),xr=-(W-g-b-(W/2+gap/2))*(1-gp);
+    wl.style.transform=`translate(${xl.toFixed(1)}px,-50%)`;wr.style.transform=`translate(${xr.toFixed(1)}px,-50%)`;
+    sec.style.setProperty('--f',Math.max(0,(gp-.6)/.4).toFixed(3))};
   addEventListener('scroll',onS,{passive:true});onS();
   const tilt=.32,ct=Math.cos(tilt),st=Math.sin(tilt);
   function loop(){
     if(!vis)return;
     const th=(performance.now()-t0)/1000*.12+scr*2.4;
-    const cx=W/2,cy=H/2,mob=W<900,RX=mob?W*.42:Math.min(W*.2,H*.5),RY=RX*.49;
+    const cx=W/2,cy=H/2,mob=W<900,RX=(mob?W*.42:Math.min(W*.2,H*.5))*(.15+.85*gp),RY=RX*.49;
+    cv.style.opacity=Math.min(1,gp*1.6).toFixed(3);
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.09)';
     const ell=(rx,ry)=>{ctx.beginPath();ctx.ellipse(cx,cy,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);ctx.stroke()};
