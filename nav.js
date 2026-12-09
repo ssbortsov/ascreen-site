@@ -136,90 +136,52 @@ html.mopen{overflow:hidden}
 /* мобильная версия: общие поправки для всех страниц (≤900px) */
 (function(){const st=document.createElement('style');st.id='mob-common';st.textContent='@media(max-width:900px){html{overflow-x:clip}.filters .chip{flex:none}.nhead h1{max-width:none!important;font-size:44px!important;line-height:1!important}.ncut{max-width:none!important}.cta-row input{flex:none!important;height:56px!important;border-right:1px solid rgba(255,255,255,.7)!important}.cta-row button{height:56px}.filters{scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}';document.head.appendChild(st)})();
 
-/* пиксельные переходы между белыми и чёрными блоками (референс cleverlee.com/about):
-   на стыке белого и чёрного блока вставляется полоса из двух рядов крупных «пикселей» серых оттенков;
-   при скролле клетки перещёлкивают оттенки. Ищет стыки среди блоков верхнего уровня (main, body, #track) */
+/* плавная смена фона по скроллу между белыми и чёрными блоками:
+   у блоков на стыке «светлый ↔ тёмный» свой фон снимается, цвет фона страницы плавно перетекает
+   из одного в другой, пока граница блоков проходит через середину экрана */
 (function(){
-  if(window.__px)return;window.__px=1;
+  if(window.__bgfx)return;window.__bgfx=1;
   const rgb=c=>{const m=(c||'').match(/[\d.]+/g);if(!m||m.length<3||(m.length>3&&+m[3]<.9))return null;return[+m[0],+m[1],+m[2]]};
   const lum=c=>(.299*c[0]+.587*c[1]+.114*c[2])/255;
-  const bgOf=el=>{let c=rgb(getComputedStyle(el).backgroundColor);if(c)return c;const ch=el.firstElementChild;
-    if(ch&&ch.offsetHeight>=el.offsetHeight*.4){c=rgb(getComputedStyle(ch).backgroundColor);if(c)return c}return[255,255,255]};
-  const ok=el=>el&&!/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(el.tagName)&&el.offsetHeight>60&&getComputedStyle(el).position!=='fixed'&&!el.classList.contains('px-band');
-  const st=document.createElement('style');st.textContent=
-    '.px-band{position:relative;z-index:1;display:grid;grid-template-rows:repeat(var(--pxr,5),var(--pxh));pointer-events:none}'+
-    '.px-row{display:flex}.px-row i{display:block;height:100%;transition:background-color .18s steps(1,end)}'+
-    '.px-d{display:block;height:var(--pxdh)}.px-d canvas{display:block;width:100%;height:100%;image-rendering:pixelated}'+
-    '@media(prefers-reduced-motion:reduce){.px-row i{transition:none}}';
-  document.head.appendChild(st);
-  // вариант перехода: dither (по умолчанию) — мелкие пиксели с упорядоченным дизерингом; blocks — крупные клетки рядами. ?px=blocks|dither, запоминается
-  let PXV='dither';try{const q=new URLSearchParams(location.search).get('px');if(q)localStorage.setItem('ascreenPx',q);PXV=localStorage.getItem('ascreenPx')||'dither'}catch(e){}
-  const bands=[];
-  const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
-  const LV=[0,.1,.22,.36,.5,.64,.78,.9,1],NL=LV.length-1,ROWS=5;
-  function band(top,bot){
-    const el=document.createElement('div');el.className='px-band';el.setAttribute('aria-hidden','true');
-    const cols=innerWidth<900?10:20;
-    const cells=[];
-    // ряды идут от цвета верхнего блока к цвету нижнего: каждый следующий ряд темнее (или светлее), внутри ряда — разброс ±1,5 ступени
-    for(let r=0;r<ROWS;r++){const row=document.createElement('div');row.className='px-row';let c=0;const base=(r+.5)/ROWS*NL;
-      while(c<cols){const span=Math.min(cols-c,[1,1,1,1,2,2,3][Math.floor(Math.random()*7)]);
-        const i=document.createElement('i');i.style.flex=span+' 0 0';row.appendChild(i);
-        cells.push({i,b:base+(Math.random()*2-1)*1.5,k:(Math.random()*2-1)*2});c+=span}
-      el.appendChild(row)}
-    return{el,cells,top,bot,last:''};
-  }
-  const BAYER=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v=>(v+.5)/64);
-  function dband(top,bot){
-    const el=document.createElement('div');el.className='px-band px-d';el.setAttribute('aria-hidden','true');
-    const cv=document.createElement('canvas');el.appendChild(cv);
-    return{el,cv,top,bot,dither:1,jit:null};
-  }
-  function dpaint(B,p){
-    const W=B.el.clientWidth,H=B.el.clientHeight;if(!W||!H)return;
-    const cs=innerWidth<900?12:Math.max(14,Math.round(W/72)),cols=Math.ceil(W/cs),rows=Math.ceil(H/cs);
-    // порог на клетку: половина — матрица Байера (ровная фактура), половина — случай (живой, «рассыпающийся» край)
-    if(B.cv.width!==cols||B.cv.height!==rows){B.cv.width=cols;B.cv.height=rows;B.th=new Float32Array(cols*rows).map((_,k)=>.5*BAYER[((Math.floor(k/cols))%8)*8+(k%cols)%8]+.5*Math.random())}
-    const ctx=B.cv.getContext('2d'),img=ctx.createImageData(cols,rows),d=img.data;
-    const MID=B.top.map((v,i)=>v+(B.bot[i]-v)*.5);
-    const sh=(p-.5)*.35;
-    for(let y=0;y<rows;y++){let g=(y+.5)/rows+sh;g=Math.max(0,Math.min(1,g));g=g*g*(3-2*g);
-      for(let x=0;x<cols;x++){const k=y*cols+x,t=B.th[k];
-        // три тона: верхний цвет, средний серый, нижний; серый появляется на краю перехода
-        const c=g>t?(g-t<.12?MID:B.bot):(t-g<.12?MID:B.top);
-        d[k*4]=c[0];d[k*4+1]=c[1];d[k*4+2]=c[2];d[k*4+3]=255}}
-    ctx.putImageData(img,0,0);
-  }
-  function paint(B,p){
-    if(B.dither)return dpaint(B,p);
-    for(const c of B.cells){const v=Math.max(0,Math.min(NL,Math.round(c.b+(p-.5)*c.k)));
-      const col=mix(B.top,B.bot,LV[v]);if(c.v!==v){c.v=v;c.i.style.backgroundColor=col}}
-  }
+  const host=el=>{if(rgb(getComputedStyle(el).backgroundColor))return el;const ch=el.firstElementChild;
+    if(ch&&ch.offsetHeight>=el.offsetHeight*.4&&rgb(getComputedStyle(ch).backgroundColor))return ch;return null};
+  const ok=el=>el&&!/^(SCRIPT|STYLE|LINK|TEMPLATE|MAIN|FOOTER)$/.test(el.tagName)&&el.offsetHeight>60&&getComputedStyle(el).position!=='fixed';
+  const WHITE=[255,255,255];
+  let seq=[],base=WHITE;
   function build(){
-    const lists=[];const m=document.querySelector('main');if(m)lists.push([...m.children]);
-    lists.push([...document.body.children]);
-    lists.forEach(arr=>{
-      const els=arr.filter(ok);
-      for(let k=0;k<els.length-1;k++){
-        const a=els[k],b=els[k+1];if(a.nextElementSibling&&a.nextElementSibling.classList.contains('px-band'))continue;
-        if(a.tagName==='MAIN'||b.tagName==='MAIN'||b.tagName==='FOOTER')continue;
-        const ca=bgOf(a),cb=bgOf(b),la=lum(ca),lb=lum(cb);
-        if(!((la>.85&&lb<.15)||(la<.15&&lb>.85)))continue;
-        const B=PXV==='blocks'?band(ca,cb):dband(ca,cb);a.after(B.el);bands.push(B);paint(B,0);
-        // отступ между блоками переносим над полосой, чтобы полоса вплотную касалась тёмного/светлого блока
-        const mt=parseFloat(getComputedStyle(b).marginTop)||0,mb=parseFloat(getComputedStyle(a).marginBottom)||0;
-        if(lum(cb)<.15&&mt){B.el.style.marginTop=mt+'px';b.style.marginTop='0'}
-        if(lum(ca)<.15&&mb){B.el.style.marginBottom=mb+'px';a.style.marginBottom='0'}
-      }
-    });
-    const h=()=>document.documentElement.style.setProperty('--pxh',(innerWidth<900?innerWidth/10:Math.min(innerWidth/20,96))+'px');document.documentElement.style.setProperty('--pxdh',(innerWidth<900?220:Math.min(innerHeight*.55,480))+'px');h();
-    addEventListener('resize',()=>{h();tick()});
-    if(bands.length)dispatchEvent(new Event('resize'));
+    base=rgb(getComputedStyle(document.body).backgroundColor)||WHITE;
+    const lists=[];const m=document.querySelector('main');if(m)lists.push([...m.children]);lists.push([...document.body.children]);
+    const mark=new Map();
+    lists.forEach(arr=>{const els=arr.filter(ok);
+      for(let k=0;k<els.length-1;k++){const a=els[k],b=els[k+1];
+        const ha=host(a),hb=host(b),ca=ha?rgb(getComputedStyle(ha).backgroundColor):base,cb=hb?rgb(getComputedStyle(hb).backgroundColor):base;
+        const la=lum(ca),lb=lum(cb);if(!((la>.85&&lb<.15)||(la<.15&&lb>.85)))continue;
+        mark.set(a,{el:a,h:ha,c:ca});mark.set(b,{el:b,h:hb,c:cb});}});
+    if(!mark.size)return;
+    seq=[...mark.values()].sort((x,y)=>x.el.compareDocumentPosition(y.el)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+    seq.forEach(o=>{if(o.h)o.h.style.backgroundColor='transparent'});
+    document.documentElement.style.backgroundColor='';document.body.style.transition='none';
+    tick();
   }
+  const mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')})`;
+  const sm=t=>t*t*(3-2*t);
   let raf=0;
-  const tick=()=>{raf=0;const H=innerHeight;for(const B of bands){const r=B.el.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)continue;
-    paint(B,Math.max(0,Math.min(1,(H-r.top)/(H+r.height))))}};
+  function tick(){raf=0;if(!seq.length)return;const H=innerHeight,mid=H*.5,span=H*.6;
+    // цвет блока, который сейчас в середине экрана; рядом с границей двух соседних — смесь их цветов
+    let col=null;
+    for(let i=0;i<seq.length;i++){const r=seq[i].el.getBoundingClientRect();
+      if(r.top<=mid&&r.bottom>mid){col=seq[i].c;
+        const nx=seq[i+1],pv=seq[i-1];
+        if(nx){const t=(mid+span/2-r.bottom)/span;if(t>0&&nx.el.getBoundingClientRect().top-r.bottom<H*.5){col=mix(seq[i].c,nx.c,sm(Math.min(1,t)));break}}
+        if(pv){const t=(r.top-(mid-span/2))/span;if(t>0&&r.top-pv.el.getBoundingClientRect().bottom<H*.5){col=mix(seq[i].c,pv.c,sm(Math.min(1,t)));break}}
+        col=`rgb(${col.join(',')})`;break}}
+    if(!col){ // середина экрана в промежутке между блоками: берём ближайший
+      let best=null,bd=1e9;for(const o of seq){const r=o.el.getBoundingClientRect(),d=Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(d<bd){bd=d;best=o}}
+      col=`rgb(${(best?best.c:base).join(',')})`}
+    document.body.style.backgroundColor=col;
+  }
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
-  const go=()=>setTimeout(()=>{build();tick()},60);
+  addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(tick)});
+  const go=()=>setTimeout(build,60);
   if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
