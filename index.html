@@ -489,6 +489,12 @@ html{overflow-x:clip}
 .push-sw button{width:22px;height:22px;display:grid;place-items:center;padding:0;background:none;border:1px solid #d0d0d0;color:#101010;font:inherit;cursor:pointer}
 .push-sw button:hover{background:#101010;color:#fff;border-color:#101010}
 @media(max-width:900px){.push{top:68px;left:12px;right:12px}.push-sw{color:#fff}.push-sw button{color:#fff;border-color:rgba(255,255,255,.6)}}
+
+/* светлая тема блоков: чёрные фоны заменены на светло-серый, белый текст — на чёрный (тонкая перекраска — в nav.js) */
+.aw,.mz-form,.mz-dark,.cta-block,.ab-geo,.mz-build,.mz-strip,.calc-total{background:#ebebeb!important;color:#101010!important}
+.aw ::placeholder,.mz-form ::placeholder,.cta-block ::placeholder,.mz-dark ::placeholder{color:rgba(16,16,16,.45)!important}
+.mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
+.mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
 </style>
 </head>
 <body>

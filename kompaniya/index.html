@@ -546,12 +546,12 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 /* география — тёмный экран со «сферой» городов (по референсу santalarch.com: working worldwide) */
 .ab-geo-pin{position:relative;margin-top:160px;height:220vh}
 .ab-geo{position:sticky;top:0;height:100vh;min-height:640px;background:#101010;color:#fff;overflow:hidden;padding:0!important}
-.ab-geo::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(50% - .5px),rgba(255,255,255,.08) calc(50% - .5px),rgba(255,255,255,.08) calc(50% + .5px),transparent calc(50% + .5px))}
+.ab-geo::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent calc(50% - .5px),rgba(16,16,16,.1) calc(50% - .5px),rgba(16,16,16,.1) calc(50% + .5px),transparent calc(50% + .5px))}
 .ab-geo-c{position:absolute;inset:0;width:100%;height:100%}
 .ab-geo-d,.ab-geo-n{opacity:var(--f,1);transform:translateY(calc((1 - var(--f,1)) * 16px))}
 .ab-geo-w{position:absolute;top:50%;z-index:2;margin:0;font:400 clamp(40px,5vw,72px)/1 Inter,sans-serif;letter-spacing:-.04em;transform:translate(var(--x,0),-50%);white-space:nowrap}
 .ab-geo-w.gl{left:var(--g)}.ab-geo-w.gr{right:var(--g)}
-.ab-geo-d{position:absolute;left:var(--g);top:96px;z-index:2;margin:0;max-width:340px;font:400 20px/28px Inter,sans-serif;color:rgba(255,255,255,.7)}
+.ab-geo-d{position:absolute;left:var(--g);top:96px;z-index:2;margin:0;max-width:340px;font:400 20px/28px Inter,sans-serif;color:rgba(16,16,16,.7)}
 .ab-geo-n{position:absolute;left:var(--g);right:var(--g);bottom:20px;z-index:2;list-style:none;margin:0;padding:0;display:flex;gap:calc(48 * var(--k) + 16px);font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.6)}
 .ab-geo-n b{margin-right:8px;font-weight:500;color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -599,6 +599,12 @@ a.aw-a{cursor:pointer}
 .ab-tp-h .t20{margin:0;font:400 20px/28px Inter,sans-serif;max-width:560px}
 .tp-ph img{filter:grayscale(1)}
 @media(max-width:900px){.ab-tp-h{grid-template-columns:1fr;row-gap:16px;margin-top:96px}.tp-ph{display:block;position:relative;top:0;margin:32px var(--g) 0;width:auto;opacity:1}.tp-i button{font-size:24px}}
+
+/* светлая тема блоков: чёрные фоны заменены на светло-серый, белый текст — на чёрный (тонкая перекраска — в nav.js) */
+.aw,.mz-form,.mz-dark,.cta-block,.ab-geo,.mz-build,.mz-strip,.calc-total{background:#ebebeb!important;color:#101010!important}
+.aw ::placeholder,.mz-form ::placeholder,.cta-block ::placeholder,.mz-dark ::placeholder{color:rgba(16,16,16,.45)!important}
+.mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
+.mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
@@ -785,14 +791,14 @@ a.aw-a{cursor:pointer}
     const cx=W/2,cy=H/2,mob=W<900,RX=(mob?W*.42:Math.min(W*.2,H*.5))*(.15+.85*gp),RY=RX*.49;
     cv.style.opacity=Math.min(1,gp*1.6).toFixed(3);
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    ctx.lineWidth=1;ctx.strokeStyle='rgba(255,255,255,.09)';
+    ctx.lineWidth=1;ctx.strokeStyle='rgba(16,16,16,.14)';
     const ell=(rx,ry)=>{ctx.beginPath();ctx.ellipse(cx,cy,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);ctx.stroke()};
     ell(RX,RY);ell(RX*.765,RY*.995);
     for(const o of [0,Math.PI/2])ell(RX*Math.abs(Math.sin(th+o)),RY);
     const pts=P.map(p=>{const x=Math.cos(p.lat)*Math.sin(p.lon+th),y=Math.sin(p.lat),z=Math.cos(p.lat)*Math.cos(p.lon+th);const y2=y*ct-z*st,z2=y*st+z*ct;return{p,X:cx+x*RX,Y:cy-y2*RY*1.6,z:z2}}).sort((a,b)=>a.z-b.z);
     for(const q of pts){
       const d=(q.z+1)/2;
-      ctx.strokeStyle=`rgba(255,255,255,${(.06+d*.22).toFixed(3)})`;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q.X,q.Y);ctx.stroke();
+      ctx.strokeStyle=`rgba(16,16,16,${(.08+d*.3).toFixed(3)})`;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(q.X,q.Y);ctx.stroke();
     }
     ctx.textAlign='center';ctx.textBaseline='middle';
     // раскладка подписей без наслоений: от ближних к дальним; мешающая подпись отодвигается по своему лучу, не помещается — гаснет
@@ -810,12 +816,12 @@ a.aw-a{cursor:pointer}
     for(const q of pts){
       if(q.p.a<.02)continue;
       const ax=q.X+q.dx*q.p.o,ay=q.Y+q.dy*q.p.o,ty=ay+(q.Y<cy?-10:12),A=q.p.a;
-      if(q.p.o>1){ctx.strokeStyle=`rgba(255,255,255,${((.06+q.d*.22)*A).toFixed(3)})`;ctx.beginPath();ctx.moveTo(q.X,q.Y);ctx.lineTo(ax,ay);ctx.stroke()}
+      if(q.p.o>1){ctx.strokeStyle=`rgba(16,16,16,${((.08+q.d*.3)*A).toFixed(3)})`;ctx.beginPath();ctx.moveTo(q.X,q.Y);ctx.lineTo(ax,ay);ctx.stroke()}
       ctx.font=`${q.big?500:400} ${q.fs.toFixed(1)}px Inter,sans-serif`;
       if(q.big){ctx.fillStyle=`rgba(255,29,46,${((.55+q.d*.45)*A).toFixed(3)})`;ctx.fillRect(ax-q.w/2,ty-q.h/2,q.w,q.h)}
-      ctx.fillStyle=`rgba(255,255,255,${((.35+q.d*.65)*A).toFixed(3)})`;ctx.fillText(q.p.n,ax,ty);
+      ctx.fillStyle=q.big?`rgba(255,255,255,${A.toFixed(3)})`:`rgba(16,16,16,${((.35+q.d*.65)*A).toFixed(3)})`;ctx.fillText(q.p.n,ax,ty);
     }
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,1.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#101010';ctx.beginPath();ctx.arc(cx,cy,1.5,0,Math.PI*2);ctx.fill();
     requestAnimationFrame(loop);
   }
 })();

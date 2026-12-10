@@ -550,6 +550,12 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.cover.next h2{font-size:34px!important}.cover.next .m2,.cover.next .m3,.cover.next .m4{display:none}.cover.next .m5{left:auto;right:var(--g)}}
 
 .cover .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* светлая тема блоков: чёрные фоны заменены на светло-серый, белый текст — на чёрный (тонкая перекраска — в nav.js) */
+.aw,.mz-form,.mz-dark,.cta-block,.ab-geo,.mz-build,.mz-strip,.calc-total{background:#ebebeb!important;color:#101010!important}
+.aw ::placeholder,.mz-form ::placeholder,.cta-block ::placeholder,.mz-dark ::placeholder{color:rgba(16,16,16,.45)!important}
+.mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
+.mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>

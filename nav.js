@@ -188,3 +188,30 @@ html.mopen{overflow:hidden}
   const go=()=>setTimeout(build,60);
   if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
+
+/* светлая тема бывших чёрных блоков: внутри них белый текст, белые рамки и иконки перекрашиваются в чёрный
+   (с той же прозрачностью); белые кнопки становятся чёрными с белым текстом; чёрные кнопки не трогаем */
+(function(){
+  const SEL='.aw,.mz-form,.mz-dark,.cta-block,.ab-geo,.mz-build,.mz-strip,.calc-total';
+  const rgba=c=>{const m=(c||'').match(/[\d.]+/g);if(!m||m.length<3)return null;return[+m[0],+m[1],+m[2],m.length>3?+m[3]:1]};
+  const lum=c=>(.299*c[0]+.587*c[1]+.114*c[2])/255;
+  const ink=a=>`rgba(16,16,16,${a})`;
+  function walk(el,dark){
+    if(/^(IMG|VIDEO|CANVAS|SCRIPT|STYLE|PICTURE)$/.test(el.tagName)||el.closest('.mz-fill'))return;
+    const cs=getComputedStyle(el),bg=rgba(cs.backgroundColor);
+    if(bg&&bg[3]>.5){const l=lum(bg);
+      if(l<.3&&!el.matches(SEL))dark=true; // своя тёмная плашка — содержимое оставляем светлым
+      else if(l>.85&&!el.matches(SEL)&&el!==document.body&&!(el.tagName==='INPUT'&&/checkbox|radio/.test(el.type))&&!el.closest('.push')){
+        if(el.offsetWidth<900){el.style.setProperty('background-color','#101010','important');el.style.setProperty('color','#fff','important');
+          el.style.setProperty('border-color','#101010','important');dark=true}}}
+    if(!dark){
+      const c=rgba(cs.color);if(c&&lum(c)>.75)el.style.setProperty('color',ink(c[3]),'important');
+      ['Top','Right','Bottom','Left'].forEach(s=>{if(parseFloat(cs['border'+s+'Width'])>0){const b=rgba(cs['border'+s+'Color']);if(b&&lum(b)>.75&&b[3]>0)el.style.setProperty('border-'+s.toLowerCase()+'-color',ink(b[3]),'important')}});
+      if(el instanceof SVGElement){const f=rgba(cs.fill);if(f&&lum(f)>.75)el.style.setProperty('fill',ink(f[3]),'important');const st=rgba(cs.stroke);if(st&&lum(st)>.75)el.style.setProperty('stroke',ink(st[3]),'important')}
+    }
+    for(const ch of el.children)walk(ch,dark);
+  }
+  const run=()=>document.querySelectorAll(SEL).forEach(r=>walk(r,false));
+  if(document.readyState==='complete')setTimeout(run,0);else addEventListener('load',()=>setTimeout(run,0));
+  window.__lightRun=run;
+})();

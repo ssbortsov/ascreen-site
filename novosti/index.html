@@ -514,6 +514,12 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .calc-chk{gap:12px!important}
 .calc-body{padding-left:28px!important}
 @media(max-width:900px){.calc{left:0!important;padding:96px 20px 40px!important}}
+
+/* светлая тема блоков: чёрные фоны заменены на светло-серый, белый текст — на чёрный (тонкая перекраска — в nav.js) */
+.aw,.mz-form,.mz-dark,.cta-block,.ab-geo,.mz-build,.mz-strip,.calc-total{background:#ebebeb!important;color:#101010!important}
+.aw ::placeholder,.mz-form ::placeholder,.cta-block ::placeholder,.mz-dark ::placeholder{color:rgba(16,16,16,.45)!important}
+.mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
+.mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
