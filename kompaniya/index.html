@@ -632,7 +632,7 @@ a.aw-a{cursor:pointer}
 .ab-all-l li.off{display:none}
 .ab-all-l li.in{animation:abIn .35s both}
 @keyframes abIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.ab-all{padding:72px var(--g) 96px}.ab-all-f{gap:8px 20px;margin:24px 0 32px}.ab-all-f button{font-size:16px}.ab-all-l li{height:38px;padding:0 10px;font-size:15px}}
+@media(max-width:900px){.ab-all{padding:72px var(--g) 96px}.ab-all-f{flex-wrap:nowrap;gap:20px;margin:24px calc(-1 * var(--g)) 32px;padding:8px var(--g) 2px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.ab-all-f::-webkit-scrollbar{display:none}.ab-all-f li{flex:none;scroll-snap-align:start}.ab-all-f button{font-size:16px;white-space:nowrap}.ab-all-l li{height:38px;padding:0 10px;font-size:15px}}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
@@ -907,6 +907,7 @@ L.forEach(li=>{const rl=li.querySelector('.rl'),pop=document.createElement('span
   li.addEventListener('click',e=>{place();const o=!li.classList.contains('open');L.forEach(x=>x.classList.remove('open'));li.classList.toggle('open',o);e.stopPropagation()})});
 document.addEventListener('click',()=>L.forEach(x=>x.classList.remove('open')));
 f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;
+  if(f.scrollWidth>f.clientWidth)f.scrollTo({left:b.parentElement.offsetLeft-20,behavior:'smooth'});
   f.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
   let k=0;L.forEach(li=>{const show=d==='all'||li.dataset.d===d;li.classList.toggle('off',!show);li.classList.remove('in');
     if(show){void li.offsetWidth;li.style.animationDelay=Math.min(k++*12,400)+'ms';li.classList.add('in')}})});
