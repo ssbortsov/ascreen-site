@@ -614,17 +614,17 @@ a.aw-a{cursor:pointer}
 /* вся команда — список-«плашки» по референсу atelier-brueckner.com/en/atelier: фильтр по подразделениям с числами, имена плашками; наведение — должность */
 .ab-all{padding:120px var(--g) 160px}
 .ab-all .t60{margin:0;font:400 clamp(34px,4.17vw,60px)/1 Inter,sans-serif}
-.ab-all-f{list-style:none;margin:40px 0 56px;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px}
-.ab-all-f button{padding:0 0 4px;background:none;border:0;border-bottom:1px solid transparent;color:rgba(16,16,16,.45);font:400 20px/28px Inter,sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
-.ab-all-f button sup{margin-left:4px;font-size:12px;vertical-align:top;line-height:1}
+.ab-all-f{list-style:none;margin:40px 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.ab-all-f button{padding:0 0 4px;background:none;border:0;border-bottom:1px solid transparent;color:rgba(16,16,16,.45);font:500 14px/22px Inter,sans-serif;cursor:pointer;transition:color .2s,border-color .2s}
+.ab-all-f button sup{margin-left:3px;font-size:10px;vertical-align:top;line-height:1}
 .ab-all-f button:hover{color:#101010}
 .ab-all-f button.on{color:#101010;border-bottom-color:#101010}
-.ab-all-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.ab-all-l li{position:relative;display:inline-flex;align-items:center;height:44px;padding:0 14px;background:#ebebeb;font:400 18px/24px Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+.ab-all-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.ab-all-l li{position:relative;display:inline-flex;align-items:center;height:34px;padding:0 10px;background:#ebebeb;font:500 14px/22px Inter,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
 /* карточка над плашкой: фото и должность */
 .ab-pop{position:absolute;left:0;bottom:calc(100% + 6px);z-index:5;width:180px;background:var(--red);color:#fff;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .22s,transform .22s}
 .ab-pop img{display:block;width:180px;height:222px;object-fit:cover;background:#d9d9d9}
-.ab-pop .rl{display:block;padding:8px 10px 10px;font:500 13px/18px Inter,sans-serif;white-space:normal}
+.ab-pop .rl{display:block;padding:6px 10px 8px;font:500 14px/22px Inter,sans-serif;white-space:normal}
 .ab-all-l li:hover,.ab-all-l li:focus-visible,.ab-all-l li.open{background:var(--red);color:#fff;outline:none;z-index:6}
 .ab-all-l li:hover .ab-pop,.ab-all-l li:focus-visible .ab-pop,.ab-all-l li.open .ab-pop{opacity:1;transform:none}
 .ab-all-l li.r .ab-pop{left:auto;right:0}
@@ -632,7 +632,7 @@ a.aw-a{cursor:pointer}
 .ab-all-l li.off{display:none}
 .ab-all-l li.in{animation:abIn .35s both}
 @keyframes abIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.ab-all{padding:72px var(--g) 96px}.ab-all-f{flex-wrap:nowrap;gap:20px;margin:24px calc(-1 * var(--g)) 32px;padding:8px var(--g) 2px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.ab-all-f::-webkit-scrollbar{display:none}.ab-all-f li{flex:none;scroll-snap-align:start}.ab-all-f button{font-size:16px;white-space:nowrap}.ab-all-l li{height:38px;padding:0 10px;font-size:15px}}
+@media(max-width:900px){.ab-all{padding:72px var(--g) 96px}.ab-all-f{flex-wrap:nowrap;gap:20px;margin:24px calc(-1 * var(--g)) 32px;padding:8px var(--g) 2px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--g);-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}.ab-all-f::-webkit-scrollbar{display:none}.ab-all-f li{flex:none;scroll-snap-align:start}.ab-all-f button{white-space:nowrap}.ab-all-l li{height:34px;padding:0 10px}}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
