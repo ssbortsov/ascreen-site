@@ -490,27 +490,27 @@ html{overflow-x:clip}
     <article class="mz-st">
       <div class="mz-st-h"><span class="t14 num">01</span><div><h3 class="t40">концепция</h3></div></div>
       <figure class="mz-st-p"><div class="mz-imc"><img src="img/istoriya-deneg.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>/ исследование</li><li>/ концепция содержания</li><li>/ сценарий и драматургия</li><li>/ архитектурно-художественное решение</li><li>/ описание каждой инсталляции и её контента</li><li>/ оценка мультимедиа</li></ul>
+      <ul class="mz-tags t14"><li>/ исследование</li><li>/ концепция содержания</li><li>/ сценарий и драматургия</li><li>/ архитектурно-художественное решение</li><li>/ описание каждой инсталляции и её контента</li><li>/ оценка мультимедиа</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="0" aria-haspopup="dialog">подробнее</button></li></ul>
     </article>
     <article class="mz-st">
       <div class="mz-st-h"><span class="t14 num">02</span><div><h3 class="t40">проектирование</h3></div></div>
       <figure class="mz-st-p"><div class="mz-imc"><img src="img/epribor.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>/ проект мультимедиа</li><li>/ задания на нагрузки</li><li>/ электроснабжение</li><li>/ сети и микроклимат</li><li>/ требования к аппаратной</li><li>/ увязка с проектом здания</li><li>/ рабочая документация</li></ul>
+      <ul class="mz-tags t14"><li>/ проект мультимедиа</li><li>/ задания на нагрузки</li><li>/ электроснабжение</li><li>/ сети и микроклимат</li><li>/ требования к аппаратной</li><li>/ увязка с проектом здания</li><li>/ рабочая документация</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="1" aria-haspopup="dialog">подробнее</button></li></ul>
     </article>
     <article class="mz-st">
       <div class="mz-st-h"><span class="t14 num">03</span><div><h3 class="t40">производство и монтаж</h3></div></div>
       <figure class="mz-st-p"><div class="mz-imc"><img src="img/boldino.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>/ конструкции</li><li>/ витрины</li><li>/ контент</li><li>/ монтаж под авторским и кураторским надзором</li></ul>
+      <ul class="mz-tags t14"><li>/ конструкции</li><li>/ витрины</li><li>/ контент</li><li>/ монтаж под авторским и кураторским надзором</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="2" aria-haspopup="dialog">подробнее</button></li></ul>
     </article>
     <article class="mz-st">
       <div class="mz-st-h"><span class="t14 num">04</span><div><h3 class="t40">пусконаладка</h3></div></div>
       <figure class="mz-st-p"><div class="mz-imc"><img src="img/ladoga.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>/ запуск систем</li><li>/ проверка сценариев</li><li>/ обучение персонала</li><li>/ исполнительная документация</li></ul>
+      <ul class="mz-tags t14"><li>/ запуск систем</li><li>/ проверка сценариев</li><li>/ обучение персонала</li><li>/ исполнительная документация</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="3" aria-haspopup="dialog">подробнее</button></li></ul>
     </article>
     <article class="mz-st">
       <div class="mz-st-h"><span class="t14 num">05</span><div><h3 class="t40">сервис</h3></div></div>
       <figure class="mz-st-p"><div class="mz-imc"><img src="img/tgk-1.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>/ обслуживание</li><li>/ обновление контента</li><li>/ модернизация</li></ul>
+      <ul class="mz-tags t14"><li>/ обслуживание</li><li>/ обновление контента</li><li>/ модернизация</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="4" aria-haspopup="dialog">подробнее</button></li></ul>
     </article>
     </div></div>
   </section>
@@ -948,6 +948,9 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 /* заявление над технологиями — 2/3 ширины экрана */
 .mz-open .mz-state{max-width:calc(100vw * 2 / 3 - var(--g))}
 @media(max-width:900px){.mz-open .mz-state{max-width:none}}
+
+.mz-st-bl{flex-basis:100%;margin-top:20px}.mz-st-b{pointer-events:auto}
+.mz-st-b:hover{background:#101010;color:#fff}
 /* попап технологии — в стиле калькулятора: справа на полэкрана */
 #tpScrim{pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}#tpScrim.on{pointer-events:auto;visibility:visible;transition:opacity .5s}
 .tch-pop .calc-x{display:grid!important}
@@ -1143,8 +1146,8 @@ pick();
   <h2 class="calc-h" id="tpH"></h2>
   <p class="calc-lead" id="tpLead"></p>
   <figure class="tch-ph"><img id="tpImg" alt=""></figure>
-  <div class="calc-step"><p class="calc-k">что входит</p><ul class="tch-in" id="tpIn"></ul></div>
-  <div class="calc-step"><p class="calc-k">где применяли</p><ul class="tch-cs" id="tpCs"></ul></div>
+  <div class="calc-step"><p class="calc-k" id="tpInK">что входит</p><ul class="tch-in" id="tpIn"></ul></div>
+  <div class="calc-step" id="tpCsW"><p class="calc-k">где применяли</p><ul class="tch-cs" id="tpCs"></ul></div>
   <a class="btn tch-go" href="#ctaBlock" id="tpGo">обсудить проект</a>
 </aside>
 <script>
@@ -1152,7 +1155,8 @@ pick();
 (function(){const T=[{"t": "кинетика", "im": "fizika", "lead": "Подвижные экраны, кинетические скульптуры и механические инсталляции. Механику, приводы и управление проектируем сами и синхронизируем движение со светом, звуком и видео.", "in": ["кинетические экраны и подвижные проекционные поверхности", "механические макеты и скульптуры с приводами", "синхронизация движения со светом, звуком и видео", "расчёт нагрузок, безопасность и сервисный доступ"], "cs": [["fizika", "инсталляция «Физика финала»"], ["odk-klimov", "музей авиадвигателей «ОДК-Климов»"]]}, {"t": "VR и AR", "im": "boldino", "lead": "Виртуальная и дополненная реальность возвращает то, чего уже нет: здания, интерьеры, события. Делаем VR для групповых сеансов и AR-слои поверх экспонатов на планшетах и смартфонах.", "in": ["VR-сеансы на группу с синхронным запуском", "AR-слои поверх экспонатов и макетов", "реконструкции утраченных зданий и интерьеров", "оборудование, гигиена и сценарий работы смотрителя"], "cs": [["boldino", "музей-заповедник «Болдино»"], ["staraya-ladoga", "музей-заповедник «Старая Ладога»"]]}, {"t": "симуляторы", "im": "transgaz-tomsk", "lead": "Тренажёры и игровые симуляторы, где посетитель сам управляет техникой или процессом. Собираем корпус, подвижную платформу и программу под сценарий экспозиции.", "in": ["пульты и кабины по мотивам реальной техники", "игровая механика и сценарий на 2–5 минут", "подвижные платформы и обратная связь", "рейтинги, статистика и контент для соцсетей"], "cs": [["transgaz-tomsk", "музей «Газпром трансгаз Томск»"], ["fakel", "музей ВК «Факел Ямал»"]]}, {"t": "робототехника", "im": "muzej-vody", "lead": "Манипуляторы, автоматические витрины и движущиеся макеты. Программируем сценарии взаимодействия с посетителем и встраиваем их в общую систему управления залом.", "in": ["манипуляторы и роботизированные демонстрации", "автоматические витрины и подъёмные механизмы", "движущиеся макеты производственных процессов", "интеграция в систему управления залом"], "cs": [["muzej-vody", "музей воды"], ["ink", "музей Иркутской нефтяной компании"]]}, {"t": "ИИ", "im": "fakel", "lead": "Цифровые собеседники, голосовые гиды и генеративные портреты. Обучаем модели на материалах музея, чтобы они отвечали точно и в характере эпохи.", "in": ["цифровые собеседники и герои экспозиции", "голосовые гиды на базе архивов музея", "генеративные портреты и фото посетителей", "модерация ответов и работа без интернета"], "cs": [["fakel", "музей ВК «Факел Ямал»"], ["epribor", "ИВЦ ПАО «Электроприбор»"]]}, {"t": "контент и приложения", "im": "tgk-1", "lead": "Пишем сценарии, снимаем, рисуем и анимируем. Разрабатываем софт для инсталляций и систему, через которую музей сам обновляет экспозицию.", "in": ["сценарии, тексты и работа с архивами", "съёмка, графика, 2D- и 3D-анимация", "софт для интерактивных инсталляций", "CMS: музей сам обновляет экспозицию"], "cs": [["tgk-1", "входная зона ТГК-1"], ["istoriya-deneg", "экспозиция «История денег»"]]}];
 const pop=document.getElementById('tpPop'),scr=document.getElementById('tpScrim');if(!pop)return;let last=null;
 const L=window.lenis||null;
-function open(i){const t=T[i];document.getElementById('tpH').textContent=t.t;document.getElementById('tpLead').textContent=t.lead;
+const S=[{"t": "концепция", "im": "istoriya-deneg", "lead": "Определяем, о чём и для кого будет музей, и превращаем материал в маршрут с драматургией.", "in": ["исследование", "концепция содержания", "сценарий и драматургия", "архитектурно-художественное решение", "описание каждой инсталляции и её контента", "оценка мультимедиа"], "cs": []}, {"t": "проектирование", "im": "epribor", "lead": "Переводим концепцию в проект, по которому можно строить: мультимедиа, инженерия и увязка со зданием.", "in": ["проект мультимедиа", "задания на нагрузки", "электроснабжение", "сети и микроклимат", "требования к аппаратной", "увязка с проектом здания", "рабочая документация"], "cs": []}, {"t": "производство и монтаж", "im": "boldino", "lead": "Изготавливаем конструкции, витрины и контент и монтируем под авторским и кураторским надзором.", "in": ["конструкции", "витрины", "контент", "монтаж под авторским и кураторским надзором"], "cs": []}, {"t": "пусконаладка", "im": "ladoga", "lead": "Запускаем все системы, проверяем сценарии и передаём музей команде, которая будет с ним работать.", "in": ["запуск систем", "проверка сценариев", "обучение персонала", "исполнительная документация"], "cs": []}, {"t": "сервис", "im": "tgk-1", "lead": "Остаёмся рядом после открытия: обслуживаем технику, обновляем контент и модернизируем экспозицию.", "in": ["обслуживание", "обновление контента", "модернизация"], "cs": []}];
+function open(i,src){const t=(src||T)[i];document.getElementById('tpCsW').hidden=!t.cs.length;document.getElementById('tpInK').textContent=src?'что вы получаете':'что входит';document.getElementById('tpH').textContent=t.t;document.getElementById('tpLead').textContent=t.lead;
   const im=document.getElementById('tpImg');im.src='img/'+t.im+'.jpg';
   document.getElementById('tpIn').innerHTML=t.in.map(x=>'<li>'+x+'</li>').join('');
   document.getElementById('tpCs').innerHTML=t.cs.map(c=>'<li><a href="../kejsy/index.html#'+c[0]+'">'+c[1]+'</a></li>').join('');
@@ -1160,6 +1164,7 @@ function open(i){const t=T[i];document.getElementById('tpH').textContent=t.t;doc
   setTimeout(()=>pop.focus(),50)}
 function close(){scr.classList.remove('on');pop.classList.remove('on');document.documentElement.style.overflow='';try{lenis&&lenis.start()}catch(e){}if(last)last.focus()}
 document.querySelectorAll('[data-tp]').forEach(b=>b.addEventListener('click',()=>{last=b;open(+b.dataset.tp)}));
+document.querySelectorAll('[data-stp]').forEach(b=>b.addEventListener('click',()=>{last=b;open(+b.dataset.stp,S)}));
 document.getElementById('tpX').addEventListener('click',close);scr.addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
 document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();close();const f=document.getElementById('ctaBlock');if(f)setTimeout(()=>{try{lenis?lenis.scrollTo(f,{duration:1.2}):f.scrollIntoView({behavior:'smooth'})}catch(_){f.scrollIntoView()}},300)});
