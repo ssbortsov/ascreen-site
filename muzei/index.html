@@ -523,10 +523,14 @@ html{overflow-x:clip}
 
   <section class="mz-sec mz-open" aria-label="Открытие">
     <p class="t40 mz-state" data-split="ln">Проекции, звук, интерактив и управление — там, где они помогают рассказу. Подбираем их под содержание и помещение и связываем с остальной экспозицией.</p>
-    <div class="mz-open-g">
-      <div class="pic rv mz-open-big" id="mzOpenPh"><img src="img/fizika.jpg" alt="" loading="lazy" class="on"><img src="img/boldino.jpg" alt="" loading="lazy"><img src="img/transgaz-tomsk.jpg" alt="" loading="lazy"><img src="img/muzej-vody.jpg" alt="" loading="lazy"><img src="img/fakel.jpg" alt="" loading="lazy"><img src="img/vef-24.jpg" alt="" loading="lazy"><img src="img/tgk-1.jpg" alt="" loading="lazy"></div>
-      <ul class="mz-ast" id="mzAst"><li data-i="1"><span class="t40">✱</span><span class="t24">проекции и видеомэппинг</span></li><li data-i="2"><span class="t40">✱</span><span class="t24">интерактивные столы и экраны</span></li><li data-i="3"><span class="t40">✱</span><span class="t24">иммерсивные залы и круговое кино</span></li><li data-i="4"><span class="t40">✱</span><span class="t24">симуляторы и игры</span></li><li data-i="5"><span class="t40">✱</span><span class="t24">AR и VR</span></li><li data-i="6"><span class="t40">✱</span><span class="t24">контент и приложения</span></li></ul>
-    </div>
+    <ol class="mz-tech" id="mzTech">
+      <li class="mz-tr on"><span class="mz-tr-n">01.</span><figure class="mz-tr-ph"><img src="img/fizika.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">кинетика</h3><p class="mz-tr-d">Подвижные экраны, кинетические скульптуры и механические инсталляции. Механику, приводы и управление проектируем сами и синхронизируем движение со светом, звуком и видео.</p></li>
+      <li class="mz-tr"><span class="mz-tr-n">02.</span><figure class="mz-tr-ph"><img src="img/boldino.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">VR и AR</h3><p class="mz-tr-d">Виртуальная и дополненная реальность возвращает то, чего уже нет: здания, интерьеры, события. Делаем VR для групповых сеансов и AR-слои поверх экспонатов на планшетах и смартфонах.</p></li>
+      <li class="mz-tr"><span class="mz-tr-n">03.</span><figure class="mz-tr-ph"><img src="img/transgaz-tomsk.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">симуляторы</h3><p class="mz-tr-d">Тренажёры и игровые симуляторы, где посетитель сам управляет техникой или процессом. Собираем корпус, подвижную платформу и программу под сценарий экспозиции.</p></li>
+      <li class="mz-tr"><span class="mz-tr-n">04.</span><figure class="mz-tr-ph"><img src="img/muzej-vody.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">робототехника</h3><p class="mz-tr-d">Манипуляторы, автоматические витрины и движущиеся макеты. Программируем сценарии взаимодействия с посетителем и встраиваем их в общую систему управления залом.</p></li>
+      <li class="mz-tr"><span class="mz-tr-n">05.</span><figure class="mz-tr-ph"><img src="img/fakel.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">ИИ</h3><p class="mz-tr-d">Цифровые собеседники, голосовые гиды и генеративные портреты. Обучаем модели на материалах музея, чтобы они отвечали точно и в характере эпохи.</p></li>
+      <li class="mz-tr"><span class="mz-tr-n">06.</span><figure class="mz-tr-ph"><img src="img/tgk-1.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">контент и приложения</h3><p class="mz-tr-d">Пишем сценарии, снимаем, рисуем и анимируем. Разрабатываем софт для инсталляций и систему, через которую музей сам обновляет экспозицию.</p></li>
+    </ol>
   </section>
 
 
@@ -911,6 +915,24 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .aw ::placeholder,.mz-form ::placeholder,.cta-block ::placeholder,.mz-dark ::placeholder{color:rgba(16,16,16,.45)!important}
 .mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
 .mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
+
+/* технологии — строки по референсу lympro.ru: номер · фото · заголовок · текст; активная строка (ближе к центру экрана) подсвечена,
+   её фото проявляется и выходит за нижний край строки, текст «собирается» из случайных символов */
+.mz-tech{list-style:none;margin:80px calc(-1 * var(--g)) 0;padding:0;counter-reset:none}
+.mz-tr{position:relative;display:grid;grid-template-columns:calc(var(--c3) - var(--g)) calc(var(--ct) - var(--c3)) calc(var(--cc) - var(--ct)) 1fr;align-items:start;min-height:280px;padding:40px var(--g);border-top:1px solid #d9d9d9;transition:background .45s}
+.mz-tr:last-child{border-bottom:1px solid #d9d9d9}
+.mz-tr.on{background:#ebebeb;z-index:2}
+.mz-tr-n,.mz-tr-t{margin:0;font:400 clamp(24px,2.22vw,32px)/1.1 Inter,sans-serif;color:rgba(16,16,16,.3);transition:color .45s}
+.mz-tr-d{margin:0;max-width:440px;font:400 16px/24px Inter,sans-serif;color:rgba(16,16,16,.3);transition:color .45s}
+.mz-tr.on .mz-tr-n,.mz-tr.on .mz-tr-t,.mz-tr.on .mz-tr-d{color:#101010}
+.mz-tr-ph{position:absolute;left:var(--c3);top:40px;width:calc(var(--ct) - var(--c3) - var(--gut));aspect-ratio:1;margin:0;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.mz-tr-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mz-tr.on .mz-tr-ph{clip-path:inset(0 0 0 0)}
+.mz-tr.on .mz-tr-ph img{transform:none}
+.mz-tr-t{grid-column:3}.mz-tr-d{grid-column:4}
+@media(max-width:900px){.mz-tech{margin-top:48px}.mz-tr{grid-template-columns:48px 1fr;row-gap:16px;min-height:0;padding:24px var(--g)}
+.mz-tr-n{grid-row:1}.mz-tr-t{grid-column:2;grid-row:1}.mz-tr-d{grid-column:2;grid-row:3;font-size:15px;line-height:22px}
+.mz-tr-ph{position:relative;left:auto;top:auto;grid-column:2;grid-row:2;width:100%;aspect-ratio:4/3}}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
@@ -1062,6 +1084,24 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
     m.addEventListener('click',()=>m.setAttribute('aria-expanded',p.classList.toggle('open')));
   });
   calc();
+})();
+</script>
+<script>
+/* технологии: активна строка, ближайшая к центру экрана; текст описания собирается из случайных символов */
+(function(){const L=[...document.querySelectorAll('#mzTech .mz-tr')];if(!L.length)return;
+const G='абвгдежзиклмнопрстуфхцчшэюя0123456789/*+=<>';
+L.forEach(li=>{const d=li.querySelector('.mz-tr-d');d.dataset.t=d.textContent});
+function scramble(d){const t=d.dataset.t,n=t.length,t0=performance.now(),D=650;cancelAnimationFrame(d._r);
+  (function f(now){const k=Math.min(1,(now-t0)/D),done=Math.floor(k*n);let o=t.slice(0,done);
+    for(let i=done;i<n;i++){const c=t[i];o+=(c===' '||Math.random()<.45)?c:G[Math.random()*G.length|0]}
+    d.textContent=o;if(k<1)d._r=requestAnimationFrame(f);else d.textContent=t})(t0)}
+let cur=-1,raf=0;
+function pick(){raf=0;const mid=innerHeight*.45;let best=-1,bd=1e9;
+  L.forEach((li,i)=>{const r=li.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const d=Math.abs(r.top+Math.min(r.height,300)/2-mid);if(d<bd){bd=d;best=i}});
+  if(best<0||best===cur)return;cur=best;L.forEach((li,i)=>li.classList.toggle('on',i===best));scramble(L[best].querySelector('.mz-tr-d'))}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});
+L.forEach((li,i)=>li.addEventListener('mouseenter',()=>{if(innerWidth<900||i===cur)return;cur=i;L.forEach((x,k)=>x.classList.toggle('on',k===i));scramble(li.querySelector('.mz-tr-d'))}));
+pick();
 })();
 </script>
 <script src="../nav.js"></script>
