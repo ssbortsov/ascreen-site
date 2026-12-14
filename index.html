@@ -951,7 +951,7 @@ function stageOf(y){ // скролл → шаг 0..3 с паузой на каж
   return i+ease(f);
 }
 function render(s){
-  const k=innerWidth/1440, H=innerHeight;
+  const k=innerWidth/1440, H=innerHeight, Z=innerWidth>1600?k:1; // Z — масштаб px-констант на широких экранах (как в wide.js)
   let x=0;
   for(const n of order){const w=seg(W[n],s)*k;const p=P[n];p.el.style.left=x+'px';p.el.style.width=w+'px';p.w=w;x+=w}
   // внутренний слой: пока панель растёт — по её ширине, когда сжимается — фиксирован и уезжает влево
@@ -961,14 +961,14 @@ function render(s){
   // сцена слегка уходит в параллакс
   P.scene.inner.style.transform=`translateX(${cl(s)*18}%)`;
   // красная услуга: превью 177×121 → фото 1203×(H−240)
-  const full=H-232, e1=cl(s);
-  Object.assign(P.red.media.style,{top:lerp(H-301,0,e1)+'px',height:lerp(141,full,e1)+'px'});
+  const full=H-232*Z, e1=cl(s);
+  Object.assign(P.red.media.style,{top:lerp(H-301*Z,0,e1)+'px',height:lerp(141*Z,full,e1)+'px'});
   opa(P.red.fades,cl((s-.55)/.45));
   setOn(T.t1,s>.6&&s<1.75);
   // розовая: 60 → 237×172 → 1203×(H−240) → превью первой карточки портфолио
   let top,h;
-  if(s<1){top=lerp(H-228,H-332,s);h=lerp(68,172,s)}
-  else if(s<2){const t=s-1;top=lerp(H-332,0,t);h=lerp(172,full,t)}
+  if(s<1){top=lerp(H-228*Z,H-332*Z,s);h=lerp(68*Z,172*Z,s)}
+  else if(s<2){const t=s-1;top=lerp(H-332*Z,0,t);h=lerp(172*Z,full,t)}
   else{top=0;h=lerp(full,H,ease(cl(s-2)))}
   Object.assign(P.pink.media.style,{top:top+'px',height:h+'px'});
   const pt=s<2?cl((s-1.55)/.45):1-cl((s-2)/.25);
@@ -1037,7 +1037,7 @@ function layoutWave(){
   const H=innerHeight, st=document.querySelector('.stages'), mob=innerWidth<=900;
   const off=mob?stFirstEl.getBoundingClientRect().top-st.getBoundingClientRect().top
     :parseFloat(getComputedStyle(st).paddingTop)+stH2.offsetHeight+parseFloat(getComputedStyle(stH2).marginBottom)+stFirstEl.offsetTop;
-  const land=wvLand=mob?Math.round(H*.3):H-stFirstEl.offsetHeight-80;
+  const land=wvLand=mob?Math.round(H*.3):H-stFirstEl.offsetHeight-80*(innerWidth>1600?innerWidth/1440:1);
   wvList.style.height='0px';wvList.style.marginTop=(land-off-H)+'px';
 }
 layoutWave();addEventListener('resize',layoutWave);
