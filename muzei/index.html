@@ -717,7 +717,7 @@ function frame(){
   track.style.transform=`translate3d(${tx-sx}px,${ty}px,0) scale(${s})`;
   [...track.children].forEach(el=>{if(el!==big)el.style.setProperty('--o',cl(p1*6))});
   top.style.transform=`translate3d(0,${-236*k*p1}px,0)`;
-  const g=Math.round(lerp(16,200,p1));h1.style.color=`rgb(${g},${g},${g})`;
+  /* заголовок не сереет — остаётся чёрным */
   crumb.style.opacity=1-p1;
   cb.style.setProperty('--o',cl(p1*2-1));
   /* счётчик — слайд ближе всего к центру экрана */
