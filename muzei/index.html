@@ -645,6 +645,7 @@ document.querySelectorAll('.rv,.row').forEach(p=>io.observe(p));
   const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));io2.unobserve(e.target)}}),{threshold:.25});
   const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io3.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('main [data-split]').forEach(x=>{if(!x.closest('.chead'))io3.observe(x)});
 });
+addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('[data-split=ln].split').forEach(splitLn),60)); // пересчёт строк после полной загрузки — ширины блоков к этому моменту окончательные
 let rz;addEventListener('resize',()=>{measureCols();clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('[data-split=ln].split').forEach(splitLn),200)});
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -937,6 +938,9 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .mz-tr-n{grid-row:1}.mz-tr-t{grid-column:2;grid-row:1}.mz-tr-c{grid-column:2;grid-row:3;gap:16px}.mz-tr-d{font-size:15px;line-height:22px}.mz-tr-b{opacity:1;pointer-events:auto}
 .mz-tr-ph{position:relative;left:auto;top:auto;grid-column:2;grid-row:2;width:100%;aspect-ratio:4/3}}
 
+/* заявление над технологиями — 2/3 ширины экрана */
+.mz-open .mz-state{max-width:calc(100vw * 2 / 3 - var(--g))}
+@media(max-width:900px){.mz-open .mz-state{max-width:none}}
 /* попап технологии — в стиле калькулятора: справа на полэкрана */
 #tpScrim{pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}#tpScrim.on{pointer-events:auto;visibility:visible;transition:opacity .5s}
 .tch-pop .calc-x{display:grid!important}
