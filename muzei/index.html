@@ -454,6 +454,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
+<link rel="stylesheet" href="../calc/calc.css">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -524,12 +525,12 @@ html{overflow-x:clip}
   <section class="mz-sec mz-open" aria-label="Открытие">
     <p class="t40 mz-state" data-split="ln">Проекции, звук, интерактив и управление — там, где они помогают рассказу. Подбираем их под содержание и помещение и связываем с остальной экспозицией.</p>
     <ol class="mz-tech" id="mzTech">
-      <li class="mz-tr on"><span class="mz-tr-n">01</span><figure class="mz-tr-ph"><img src="img/fizika.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">кинетика</h3><div class="mz-tr-c"><p class="mz-tr-d">Подвижные экраны, кинетические скульптуры и механические инсталляции. Механику, приводы и управление проектируем сами и синхронизируем движение со светом, звуком и видео.</p><a class="btn-o mz-tr-b" href="../proekty/index.html">подробнее</a></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">02</span><figure class="mz-tr-ph"><img src="img/boldino.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">VR и AR</h3><div class="mz-tr-c"><p class="mz-tr-d">Виртуальная и дополненная реальность возвращает то, чего уже нет: здания, интерьеры, события. Делаем VR для групповых сеансов и AR-слои поверх экспонатов на планшетах и смартфонах.</p><a class="btn-o mz-tr-b" href="../proekty/index.html">подробнее</a></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">03</span><figure class="mz-tr-ph"><img src="img/transgaz-tomsk.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">симуляторы</h3><div class="mz-tr-c"><p class="mz-tr-d">Тренажёры и игровые симуляторы, где посетитель сам управляет техникой или процессом. Собираем корпус, подвижную платформу и программу под сценарий экспозиции.</p><a class="btn-o mz-tr-b" href="../proekty/index.html">подробнее</a></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">04</span><figure class="mz-tr-ph"><img src="img/muzej-vody.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">робототехника</h3><div class="mz-tr-c"><p class="mz-tr-d">Манипуляторы, автоматические витрины и движущиеся макеты. Программируем сценарии взаимодействия с посетителем и встраиваем их в общую систему управления залом.</p><a class="btn-o mz-tr-b" href="../proekty/index.html">подробнее</a></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">05</span><figure class="mz-tr-ph"><img src="img/fakel.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">ИИ</h3><div class="mz-tr-c"><p class="mz-tr-d">Цифровые собеседники, голосовые гиды и генеративные портреты. Обучаем модели на материалах музея, чтобы они отвечали точно и в характере эпохи.</p><a class="btn-o mz-tr-b" href="../proekty/index.html">подробнее</a></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">06</span><figure class="mz-tr-ph"><img src="img/tgk-1.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">контент и приложения</h3><div class="mz-tr-c"><p class="mz-tr-d">Пишем сценарии, снимаем, рисуем и анимируем. Разрабатываем софт для инсталляций и систему, через которую музей сам обновляет экспозицию.</p><a class="btn-o mz-tr-b" href="../proekty/index.html">подробнее</a></div></li>
+      <li class="mz-tr on"><span class="mz-tr-n">01</span><figure class="mz-tr-ph"><img src="img/fizika.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">кинетика</h3><div class="mz-tr-c"><p class="mz-tr-d">Подвижные экраны, кинетические скульптуры и механические инсталляции. Механику, приводы и управление проектируем сами и синхронизируем движение со светом, звуком и видео.</p><button type="button" class="btn-o mz-tr-b" data-tp="0" aria-haspopup="dialog">подробнее</button></div></li>
+      <li class="mz-tr"><span class="mz-tr-n">02</span><figure class="mz-tr-ph"><img src="img/boldino.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">VR и AR</h3><div class="mz-tr-c"><p class="mz-tr-d">Виртуальная и дополненная реальность возвращает то, чего уже нет: здания, интерьеры, события. Делаем VR для групповых сеансов и AR-слои поверх экспонатов на планшетах и смартфонах.</p><button type="button" class="btn-o mz-tr-b" data-tp="1" aria-haspopup="dialog">подробнее</button></div></li>
+      <li class="mz-tr"><span class="mz-tr-n">03</span><figure class="mz-tr-ph"><img src="img/transgaz-tomsk.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">симуляторы</h3><div class="mz-tr-c"><p class="mz-tr-d">Тренажёры и игровые симуляторы, где посетитель сам управляет техникой или процессом. Собираем корпус, подвижную платформу и программу под сценарий экспозиции.</p><button type="button" class="btn-o mz-tr-b" data-tp="2" aria-haspopup="dialog">подробнее</button></div></li>
+      <li class="mz-tr"><span class="mz-tr-n">04</span><figure class="mz-tr-ph"><img src="img/muzej-vody.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">робототехника</h3><div class="mz-tr-c"><p class="mz-tr-d">Манипуляторы, автоматические витрины и движущиеся макеты. Программируем сценарии взаимодействия с посетителем и встраиваем их в общую систему управления залом.</p><button type="button" class="btn-o mz-tr-b" data-tp="3" aria-haspopup="dialog">подробнее</button></div></li>
+      <li class="mz-tr"><span class="mz-tr-n">05</span><figure class="mz-tr-ph"><img src="img/fakel.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">ИИ</h3><div class="mz-tr-c"><p class="mz-tr-d">Цифровые собеседники, голосовые гиды и генеративные портреты. Обучаем модели на материалах музея, чтобы они отвечали точно и в характере эпохи.</p><button type="button" class="btn-o mz-tr-b" data-tp="4" aria-haspopup="dialog">подробнее</button></div></li>
+      <li class="mz-tr"><span class="mz-tr-n">06</span><figure class="mz-tr-ph"><img src="img/tgk-1.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">контент и приложения</h3><div class="mz-tr-c"><p class="mz-tr-d">Пишем сценарии, снимаем, рисуем и анимируем. Разрабатываем софт для инсталляций и систему, через которую музей сам обновляет экспозицию.</p><button type="button" class="btn-o mz-tr-b" data-tp="5" aria-haspopup="dialog">подробнее</button></div></li>
     </ol>
   </section>
 
@@ -935,6 +936,23 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.mz-tech{margin-top:48px}.mz-tr{grid-template-columns:48px 1fr;row-gap:16px;min-height:0;padding:24px var(--g)}
 .mz-tr-n{grid-row:1}.mz-tr-t{grid-column:2;grid-row:1}.mz-tr-c{grid-column:2;grid-row:3;gap:16px}.mz-tr-d{font-size:15px;line-height:22px}.mz-tr-b{opacity:1;pointer-events:auto}
 .mz-tr-ph{position:relative;left:auto;top:auto;grid-column:2;grid-row:2;width:100%;aspect-ratio:4/3}}
+
+/* попап технологии — в стиле калькулятора: справа на полэкрана */
+.tch-pop .calc-x{display:grid!important}
+.tch-pop .calc-h{margin-top:0}
+.tch-pop{padding-top:96px!important}
+.tch-ph{margin:40px 0 0;aspect-ratio:16/9;overflow:hidden;background:#ebebeb}
+.tch-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tch-in,.tch-cs{list-style:none;margin:0;padding:0}
+.tch-in li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid #eaeaea;font:400 20px/28px Inter,sans-serif}
+.tch-in li:last-child{border-bottom:0}
+.tch-in li::before{content:"✱";position:absolute;left:0;top:12px;color:#8c8c8c}
+.tch-cs a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #eaeaea;color:#101010;text-decoration:none;font:400 20px/28px Inter,sans-serif;transition:color .2s}
+.tch-cs li:last-child a{border-bottom:0}
+.tch-cs a::after{content:"↗";color:#8c8c8c}
+.tch-cs a:hover{color:#8c8c8c}
+.tch-go{margin-top:40px}
+@media(max-width:900px){.tch-pop{width:100%}.tch-in li,.tch-cs a{font-size:16px;line-height:24px}}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
@@ -1104,6 +1122,35 @@ function pick(){raf=0;const mid=innerHeight*.45;let best=-1,bd=1e9;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});
 L.forEach((li,i)=>li.addEventListener('mouseenter',()=>{if(innerWidth<900||i===cur)return;cur=i;L.forEach((x,k)=>x.classList.toggle('on',k===i));scramble(li.querySelector('.mz-tr-d'))}));
 pick();
+})();
+</script>
+
+<div class="calc-scrim" id="tpScrim"></div>
+<aside class="calc tch-pop" id="tpPop" role="dialog" aria-modal="true" aria-labelledby="tpH" data-lenis-prevent tabindex="-1">
+  <button class="calc-x" type="button" id="tpX" aria-label="Закрыть">×</button>
+  <h2 class="calc-h" id="tpH"></h2>
+  <p class="calc-lead" id="tpLead"></p>
+  <figure class="tch-ph"><img id="tpImg" alt=""></figure>
+  <div class="calc-step"><p class="calc-k">что входит</p><ul class="tch-in" id="tpIn"></ul></div>
+  <div class="calc-step"><p class="calc-k">где применяли</p><ul class="tch-cs" id="tpCs"></ul></div>
+  <a class="btn tch-go" href="#ctaBlock" id="tpGo">обсудить проект</a>
+</aside>
+<script>
+/* попап технологии */
+(function(){const T=[{"t": "кинетика", "im": "fizika", "lead": "Подвижные экраны, кинетические скульптуры и механические инсталляции. Механику, приводы и управление проектируем сами и синхронизируем движение со светом, звуком и видео.", "in": ["кинетические экраны и подвижные проекционные поверхности", "механические макеты и скульптуры с приводами", "синхронизация движения со светом, звуком и видео", "расчёт нагрузок, безопасность и сервисный доступ"], "cs": [["fizika", "инсталляция «Физика финала»"], ["odk-klimov", "музей авиадвигателей «ОДК-Климов»"]]}, {"t": "VR и AR", "im": "boldino", "lead": "Виртуальная и дополненная реальность возвращает то, чего уже нет: здания, интерьеры, события. Делаем VR для групповых сеансов и AR-слои поверх экспонатов на планшетах и смартфонах.", "in": ["VR-сеансы на группу с синхронным запуском", "AR-слои поверх экспонатов и макетов", "реконструкции утраченных зданий и интерьеров", "оборудование, гигиена и сценарий работы смотрителя"], "cs": [["boldino", "музей-заповедник «Болдино»"], ["staraya-ladoga", "музей-заповедник «Старая Ладога»"]]}, {"t": "симуляторы", "im": "transgaz-tomsk", "lead": "Тренажёры и игровые симуляторы, где посетитель сам управляет техникой или процессом. Собираем корпус, подвижную платформу и программу под сценарий экспозиции.", "in": ["пульты и кабины по мотивам реальной техники", "игровая механика и сценарий на 2–5 минут", "подвижные платформы и обратная связь", "рейтинги, статистика и контент для соцсетей"], "cs": [["transgaz-tomsk", "музей «Газпром трансгаз Томск»"], ["fakel", "музей ВК «Факел Ямал»"]]}, {"t": "робототехника", "im": "muzej-vody", "lead": "Манипуляторы, автоматические витрины и движущиеся макеты. Программируем сценарии взаимодействия с посетителем и встраиваем их в общую систему управления залом.", "in": ["манипуляторы и роботизированные демонстрации", "автоматические витрины и подъёмные механизмы", "движущиеся макеты производственных процессов", "интеграция в систему управления залом"], "cs": [["muzej-vody", "музей воды"], ["ink", "музей Иркутской нефтяной компании"]]}, {"t": "ИИ", "im": "fakel", "lead": "Цифровые собеседники, голосовые гиды и генеративные портреты. Обучаем модели на материалах музея, чтобы они отвечали точно и в характере эпохи.", "in": ["цифровые собеседники и герои экспозиции", "голосовые гиды на базе архивов музея", "генеративные портреты и фото посетителей", "модерация ответов и работа без интернета"], "cs": [["fakel", "музей ВК «Факел Ямал»"], ["epribor", "ИВЦ ПАО «Электроприбор»"]]}, {"t": "контент и приложения", "im": "tgk-1", "lead": "Пишем сценарии, снимаем, рисуем и анимируем. Разрабатываем софт для инсталляций и систему, через которую музей сам обновляет экспозицию.", "in": ["сценарии, тексты и работа с архивами", "съёмка, графика, 2D- и 3D-анимация", "софт для интерактивных инсталляций", "CMS: музей сам обновляет экспозицию"], "cs": [["tgk-1", "входная зона ТГК-1"], ["istoriya-deneg", "экспозиция «История денег»"]]}];
+const pop=document.getElementById('tpPop'),scr=document.getElementById('tpScrim');if(!pop)return;let last=null;
+const L=window.lenis||null;
+function open(i){const t=T[i];document.getElementById('tpH').textContent=t.t;document.getElementById('tpLead').textContent=t.lead;
+  const im=document.getElementById('tpImg');im.src='img/'+t.im+'.jpg';
+  document.getElementById('tpIn').innerHTML=t.in.map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('tpCs').innerHTML=t.cs.map(c=>'<li><a href="../kejsy/index.html#'+c[0]+'">'+c[1]+'</a></li>').join('');
+  pop.scrollTop=0;scr.classList.add('on');pop.classList.add('on');document.documentElement.style.overflow='hidden';try{lenis&&lenis.stop()}catch(e){}
+  setTimeout(()=>pop.focus(),50)}
+function close(){scr.classList.remove('on');pop.classList.remove('on');document.documentElement.style.overflow='';try{lenis&&lenis.start()}catch(e){}if(last)last.focus()}
+document.querySelectorAll('[data-tp]').forEach(b=>b.addEventListener('click',()=>{last=b;open(+b.dataset.tp)}));
+document.getElementById('tpX').addEventListener('click',close);scr.addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
+document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();close();const f=document.getElementById('ctaBlock');if(f)setTimeout(()=>{try{lenis?lenis.scrollTo(f,{duration:1.2}):f.scrollIntoView({behavior:'smooth'})}catch(_){f.scrollIntoView()}},300)});
 })();
 </script>
 <script src="../nav.js"></script>
