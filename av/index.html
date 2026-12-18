@@ -874,6 +874,10 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .mz-tr.on .mz-tr-n,.mz-tr.on .mz-tr-t,.mz-tr.on .mz-tr-d{color:#101010}
 .mz-tr-m{margin:16px 0 0;font:500 14px/22px Inter,sans-serif;color:rgba(16,16,16,.3)}.mz-tr.on .mz-tr-m{color:rgba(16,16,16,.5)}
 .mz-plan .mz-tag-m{color:#8c8c8c}
+/* AV · отступ «клиенты» → «компания в цифрах» вдвое меньше: считаем от низа списка (квадрат с логотипом виден только при наведении) */
+@media(min-width:901px){.av-cl{padding-bottom:0!important}}
+@media(max-width:900px){.av-cl{padding-bottom:40px!important}section.mz-cost:not(.mz-cycle){padding-top:40px!important}}
+
 /* AV · компания в цифрах: крупные числа, набор при появлении */
 .av-st{display:grid;grid-template-columns:var(--stx,50%) 1fr;column-gap:0;margin-top:calc(80 * var(--k))}
 .av-st-i{border-top:1px solid #eaeaea;margin-right:var(--gut);padding:28px 0 calc(96 * var(--k))}
@@ -1190,6 +1194,11 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
 /* AV · цифры: вторая колонка начинается под словом «калькулятор» в шапке */
 {const box=document.getElementById('avSt');if(box){let last=-1;
  (function f(){const a=[...document.querySelectorAll('header a, .hdr a, nav a')].find(x=>x.textContent.trim()==='калькулятор'&&x.offsetWidth);if(a&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(a);const x=rg.getBoundingClientRect().left-box.getBoundingClientRect().left;if(Math.abs(x-last)>.5){last=x;box.style.setProperty('--stx',x+'px')}}requestAnimationFrame(f)})()}}
+
+/* AV · отступ после клиентов: от низа списка до заголовка «компания в цифрах» — 208px на 1440 (было 416) */
+{const L=document.getElementById('avClL'),ph=document.getElementById('avClPh'),c=document.querySelector('section.mz-cost:not(.mz-cycle)');
+ if(L&&ph&&c){const fit=()=>{if(innerWidth<=900){c.style.paddingTop='';return}const k=document.documentElement.clientWidth/1440,over=Math.max(0,ph.offsetTop+ph.offsetHeight-(L.offsetTop+L.offsetHeight));c.style.setProperty('padding-top',Math.max(40,208*k-over)+'px','important')};
+  addEventListener('load',fit);addEventListener('resize',fit);fit()}}
 </script>
 <script src="../nav.js"></script>
 </body>
