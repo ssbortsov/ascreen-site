@@ -680,7 +680,7 @@ const hero=document.getElementById('mzHero'),top=document.getElementById('mzTop'
 const slides=[...track.children],first=slides[0];
 const cl=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let dx=0;
-function hero0(){const k=document.documentElement.clientWidth/1440;return {x:20,y:520*k,w:document.documentElement.clientWidth-40,h:788*k}}
+function hero0(){const k=document.documentElement.clientWidth/1440;const ld=document.querySelector('.mz-lede');return {x:20,y:Math.max(600*k,ld?ld.offsetTop+ld.offsetHeight+48:0),w:document.documentElement.clientWidth-40,h:788*k}}
 /* фаза 1: крупное фото (1400×788) сжимается до 990×557, соседи подтягиваются, заголовок уходит вверх и сереет;
    фаза 2: та же лента слайдов просто едет влево по скроллу, пока последний слайд не дойдёт до правого края */
 const h1=top.querySelector('h1'),lede=top.querySelector('.mz-lede'),crumb=top.querySelector('.crumb'),big=track.querySelector('.big'),cb=car.querySelector('.mz-car-b');
@@ -705,7 +705,7 @@ function frame(){
   [...track.children].forEach(el=>{if(el!==big)el.style.setProperty('--o',cl(p1*6))});
   top.style.transform=`translate3d(0,${-236*k*p1}px,0)`;
   /* заголовок не сереет — остаётся чёрным */
-  crumb.style.opacity=1-p1;
+  crumb.style.opacity=1-p1;if(lede)lede.style.opacity=cl(1-p1*2.5);
   cb.style.setProperty('--o',cl(p1*2-1));
   /* счётчик — слайд ближе всего к центру экрана */
   let best=big,bd=1e9;[...track.children].forEach(el=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cw/2);if(d<bd){bd=d;best=el}});
@@ -915,7 +915,7 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .mz-tr.on .mz-tr-n,.mz-tr.on .mz-tr-t,.mz-tr.on .mz-tr-d{color:#101010}
 .mz-tr-m{margin:16px 0 0;font:500 14px/22px Inter,sans-serif;color:rgba(16,16,16,.3)}.mz-tr.on .mz-tr-m{color:rgba(16,16,16,.5)}
 .mz-plan .mz-tag-m{color:#8c8c8c}
-.mz-lede{top:calc(456 * var(--k))!important;transform:translateY(-100%)}.mz-lede p{margin:0;font:400 16px/24px Inter,sans-serif}.mz-lede .btn{margin-top:24px}
+@media(min-width:901px){.mz-top h1{top:calc(196 * var(--k))!important}.mz-lede{left:var(--g)!important;top:calc(400 * var(--k))!important;width:calc(806.67 * var(--k))!important;max-width:none}}.mz-lede p{margin:0;font:400 16px/24px Inter,sans-serif}.mz-lede .btn{margin-top:24px}
 @media(max-width:900px){.mz-lede{margin-top:20px;transform:none}.mz-lede .btn{margin-top:20px}}
 section.mz-build,section.mz-strip{background:#fff!important}
 .mz-plan .mz-imc{width:var(--ph)}
