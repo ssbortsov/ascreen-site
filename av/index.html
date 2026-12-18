@@ -870,7 +870,7 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .mz-tr-m{margin:16px 0 0;font:500 14px/22px Inter,sans-serif;color:rgba(16,16,16,.3)}.mz-tr.on .mz-tr-m{color:rgba(16,16,16,.5)}
 .mz-plan .mz-tag-m{color:#8c8c8c}
 /* AV · клиенты — как dontmatter.eu/clients: слева подпись и квадрат с логотипом, справа нумерованный список в 2 колонки; активный пункт — чёрный */
-.av-cl{display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:var(--gut);padding:140px var(--g);background:#fff}
+.av-cl{display:grid;grid-template-columns:var(--clx,50%) 1fr;align-items:start;column-gap:0;padding:140px var(--g);background:#fff}
 .av-cl-st{grid-column:1/-1;margin:0 0 120px}.av-cl .mz-fill span{color:#c4c4c4!important;transition:color .4s}.av-cl .mz-fill span.on{color:#101010!important}
 .av-cl h2{margin:0;font:500 14px/22px Inter,sans-serif}
 .av-cl-ph{position:sticky;top:120px;margin-top:64px;width:calc(451 * var(--k));aspect-ratio:1;background:#ebebeb;opacity:0;transition:opacity .35s}.av-cl-ph.on{opacity:1}
@@ -1154,6 +1154,13 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
  const set=i=>{it.forEach((li,k)=>{li.classList.toggle('on',k===i);const a=li.querySelector('.av-cl-pj');if(a)a.tabIndex=k===i?0:-1});if(i>=0)im.forEach((m,k)=>m.classList.toggle('on',k===i));ph.classList.toggle('on',i>=0)};
  it.forEach((li,i)=>{const b=li.querySelector('button');b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(i)});b.addEventListener('focus',()=>{if(matchMedia('(hover:hover)').matches)set(i)});b.addEventListener('click',()=>set(li.classList.contains('on')&&!matchMedia('(hover:hover)').matches?-1:i))});
  L.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(-1)});L.addEventListener('focusout',e=>{if(!L.contains(e.relatedTarget))set(-1)})}}
+
+/* AV · клиенты: список начинается ровно под словом «калькулятор» в шапке (сверяем каждый кадр — шапка может меняться) */
+{const sec=document.querySelector('.av-cl');if(sec){let last=-1;
+ (function f(){const a=[...document.querySelectorAll('header a, .hdr a, nav a')].find(x=>x.textContent.trim()==='калькулятор'&&x.offsetWidth);
+  if(a&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(a);const x=rg.getBoundingClientRect().left-sec.getBoundingClientRect().left-parseFloat(getComputedStyle(sec).paddingLeft);
+   if(Math.abs(x-last)>.5){last=x;sec.style.setProperty('--clx',x+'px')}}
+  requestAnimationFrame(f)})()}}
 </script>
 <script src="../nav.js"></script>
 </body>
