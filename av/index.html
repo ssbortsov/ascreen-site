@@ -504,7 +504,12 @@ html{overflow-x:clip}
 
   <section class="mz-sec mz-cost" aria-labelledby="mzCostH">
     <div class="mz-h"><div><span class="t14 mute">в цифрах</span><h2 class="t60" id="mzCostH" data-split="ch">компания в цифрах</h2></div><p class="t20" data-split="ln">Проектируем и оснащаем помещения для бизнеса, госкорпораций и университетов в России и за рубежом.</p></div>
-    <div class="mz-fk"><article class="mz-fk-c" style="--i:0"><h3 class="t40" data-split="ln">25 лет</h3><div class="mz-fk-img"><img src="img/zal.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">на рынке AV-интеграции</p><span class="t14 mz-fk-n">01</span></article><article class="mz-fk-c" style="--i:1"><h3 class="t40" data-split="ln">1&nbsp;500+</h3><div class="mz-fk-img"><img src="img/peregovor2.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">реализованных проектов</p><span class="t14 mz-fk-n">02</span></article><article class="mz-fk-c" style="--i:2"><h3 class="t40" data-split="ln">6 стран</h3><div class="mz-fk-img"><img src="img/ctrl.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">и 55+ городов</p><span class="t14 mz-fk-n">03</span></article><article class="mz-fk-c" style="--i:3"><h3 class="t40" data-split="ln">60–65%</h3><div class="mz-fk-img"><img src="img/arena2.jpg" alt="" loading="lazy"></div><p class="t20 mz-fk-d" data-split="ln" style="--d:160ms">клиентов обращаются повторно</p><span class="t14 mz-fk-n">04</span></article></div>
+    <div class="av-st" id="avSt">
+      <div class="av-st-i"><p class="av-st-n"><span data-v="25">25</span> лет</p><p class="t20">на&nbsp;рынке AV-интеграции</p></div>
+      <div class="av-st-i"><p class="av-st-n"><span data-v="1500" data-sp>1&nbsp;500</span>+</p><p class="t20">реализованных проектов</p></div>
+      <div class="av-st-i"><p class="av-st-n"><span data-v="6">6</span> стран</p><p class="t20">и&nbsp;55+ городов</p></div>
+      <div class="av-st-i"><p class="av-st-n"><span data-v="60">60</span>–<span data-v="65">65</span>%</p><p class="t20">клиентов обращаются повторно</p></div>
+    </div>
     <div class="mz-first" id="mzFirst"><div class="mz-first-p">
       <h2 class="t60 mz-first-h">сделайте<br>первый шаг</h2>
       <div class="mz-first-img" id="mzFirstImg"><img src="img/konf.jpg" alt="" loading="lazy"></div>
@@ -869,6 +874,13 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .mz-tr.on .mz-tr-n,.mz-tr.on .mz-tr-t,.mz-tr.on .mz-tr-d{color:#101010}
 .mz-tr-m{margin:16px 0 0;font:500 14px/22px Inter,sans-serif;color:rgba(16,16,16,.3)}.mz-tr.on .mz-tr-m{color:rgba(16,16,16,.5)}
 .mz-plan .mz-tag-m{color:#8c8c8c}
+/* AV · компания в цифрах: крупные числа, набор при появлении */
+.av-st{display:grid;grid-template-columns:var(--stx,50%) 1fr;column-gap:0;margin-top:calc(80 * var(--k))}
+.av-st-i{border-top:1px solid #eaeaea;margin-right:var(--gut);padding:28px 0 calc(96 * var(--k))}
+.av-st-n{margin:0;font:400 clamp(64px,9.72vw,140px)/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.av-st-i .t20{margin:20px 0 0}
+@media(max-width:900px){.av-st{grid-template-columns:1fr;margin-top:40px}.av-st-i{padding:20px 0 48px}.av-st-n{font-size:64px}}
+
 /* AV · клиенты — как dontmatter.eu/clients: слева подпись и квадрат с логотипом, справа нумерованный список в 2 колонки; активный пункт — чёрный */
 .av-cl{display:grid;grid-template-columns:var(--clx,50%) 1fr;align-items:start;column-gap:0;padding:140px var(--g);background:#fff}
 .av-cl-st{grid-column:1/-1;margin:0 0 120px;max-width:var(--stw,calc(1000 * var(--k)))!important}.av-cl .mz-fill span{color:#c4c4c4!important;transition:color .4s}.av-cl .mz-fill span.on{color:#101010!important}
@@ -1164,6 +1176,18 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
   const c=[...document.querySelectorAll('a.cta, header a, .hdr a')].find(x=>x.textContent.trim()==='обсудить проект'&&x.offsetWidth);
   if(c&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);const w=rg.getBoundingClientRect().left-sec.getBoundingClientRect().left-parseFloat(getComputedStyle(sec).paddingLeft)-40;sec.style.setProperty('--stw',w+'px')}
   requestAnimationFrame(f)})()}}
+
+/* AV · компания в цифрах: числа набираются от нуля, когда блок появляется на экране */
+{const box=document.getElementById('avSt');if(box){const ns=[...box.querySelectorAll('[data-v]')];
+ const fmt=(v,sp)=>sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(v);
+ ns.forEach(n=>n.textContent=fmt(0,n.hasAttribute('data-sp')));
+ const run=()=>{const t0=performance.now(),D=1600;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);
+   ns.forEach(n=>n.textContent=fmt(Math.round(+n.dataset.v*e),n.hasAttribute('data-sp')));if(p<1)requestAnimationFrame(f)})(t0)};
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run()}},{threshold:.35});io.observe(box)}}
+
+/* AV · цифры: вторая колонка начинается там же, где лид шапки блока */
+{const box=document.getElementById('avSt'),ld=box&&box.closest('section').querySelector('.mz-h > p');if(box&&ld){let last=-1;
+ (function f(){if(innerWidth>900){const x=ld.getBoundingClientRect().left-box.getBoundingClientRect().left;if(Math.abs(x-last)>.5){last=x;box.style.setProperty('--stx',x+'px')}}requestAnimationFrame(f)})()}}
 </script>
 <script src="../nav.js"></script>
 </body>
