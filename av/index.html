@@ -888,7 +888,7 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .av-cl-ph{position:sticky;top:120px;margin-top:0;width:calc(451 * var(--k));aspect-ratio:1;background:#ebebeb;opacity:0;transition:opacity .35s}.av-cl-ph.on{opacity:1}
 .av-cl-ph img{position:absolute;left:25%;top:25%;width:50%;height:50%;object-fit:contain;opacity:0;transition:opacity .35s}
 .av-cl-ph img.on{opacity:1}
-.av-cl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gut);row-gap:calc(36 * var(--k));align-content:start}
+.av-cl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:var(--c2,1fr) 1fr;column-gap:0;row-gap:calc(36 * var(--k));align-content:start}
 .av-cl-i{position:relative}
 .av-cl-a{text-decoration:none;cursor:pointer;display:inline-flex;align-items:flex-start;gap:6px;font:400 clamp(26px,2.78vw,40px)/1.2 Inter,sans-serif;color:#c9c9c9;transition:color .3s}
 .av-cl-i sup{font:500 11px/1 Inter,sans-serif;margin-top:.3em;color:inherit}
@@ -1176,6 +1176,7 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
    if(Math.abs(x-last)>.5){last=x;sec.style.setProperty('--clx',x+'px')}}
   const c=[...document.querySelectorAll('a.cta, header a, .hdr a')].find(x=>x.textContent.trim()==='обсудить проект'&&x.offsetWidth);
   if(c&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);const w=rg.getBoundingClientRect().left-sec.getBoundingClientRect().left-parseFloat(getComputedStyle(sec).paddingLeft)-40;sec.style.setProperty('--stw',w+'px')}
+  const L=document.getElementById('avClL');if(c&&L&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);L.style.setProperty('--c2',(rg.getBoundingClientRect().left-L.getBoundingClientRect().left)+'px')}
   requestAnimationFrame(f)})()}}
 
 /* AV · компания в цифрах: числа набираются от нуля, когда блок появляется на экране */
