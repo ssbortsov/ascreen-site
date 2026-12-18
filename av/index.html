@@ -477,9 +477,9 @@ html{overflow-x:clip}
       </header>
       <div class="mz-car" id="mzCar">
         <div class="mz-track" id="mzTrack">
-          <a class="mz-sl" data-n="4" href="https://ascreen.ru/cycle" draggable="false"><img src="img/cycle.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">сайкл-студия Rock the Cycle</span><span class="t14">музыка, свет и видео на тренировке</span></span></a><a class="mz-sl big" data-n="1" href="https://ascreen.ru/spbgu" draggable="false"><img src="img/spbgu.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">конференц-зал СПбГУ</span><span class="t14">синхронный перевод, видеосвязь, Санкт-Петербург</span></span></a><a class="mz-sl" data-n="2" href="https://ascreen.ru/foclen" draggable="false"><img src="img/arena.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">ледовая арена</span><span class="t14">матчи, тренировки, ледовые шоу</span></span></a><a class="mz-sl" data-n="3" href="https://ascreen.ru/cinemalen" draggable="false"><img src="img/kino.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">кинозал в загородном комплексе</span><span class="t14">174,7&nbsp;м², кино и караоке</span></span></a>
+          <div class="mz-sl" data-n="1"><img src="img/peregovor2.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">переговорные</span></span></div><div class="mz-sl" data-n="2"><img src="img/spbgu.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">актовые залы</span></span></div><div class="mz-sl big" data-n="3"><img src="img/konf.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">конференц-залы</span></span></div><div class="mz-sl" data-n="4"><img src="img/arena2.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">спортивные объекты</span></span></div><div class="mz-sl" data-n="5"><img src="img/ucheb.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">учебные аудитории</span></span></div><div class="mz-sl" data-n="6"><img src="img/ctrl.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">ситуационные центры</span></span></div><div class="mz-sl" data-n="7"><img src="img/dispetch.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">диспетчерские</span></span></div><div class="mz-sl" data-n="8"><img src="img/showroom.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">шоурумы</span></span></div><div class="mz-sl" data-n="9"><img src="img/sitcentr.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">входные группы</span></span></div><div class="mz-sl" data-n="10"><img src="img/peregovor.jpg" alt="" draggable="false"><span class="mz-cap"><span class="t24">digital signage</span></span></div>
         </div>
-        <div class="mz-car-b"><span class="t14" id="mzCount">01 / 04</span><a class="btn-o" href="../proekty/index.html">все проекты →</a></div>
+        <div class="mz-car-b"><span class="t14" id="mzCount">03 / 10</span><a class="btn-o" href="../proekty/index.html">все проекты →</a></div>
       </div>
     </div>
   </section>
@@ -681,35 +681,38 @@ const slides=[...track.children],first=slides[0];
 const cl=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let dx=0;
 function hero0(){const k=document.documentElement.clientWidth/1440;const ld=document.querySelector('.mz-lede');return {x:20,y:Math.max(600*k,ld?ld.offsetTop+ld.offsetHeight+48:0),w:document.documentElement.clientWidth-40,h:788*k}}
-/* фаза 1: крупное фото (1400×788) сжимается до 990×557, соседи подтягиваются, заголовок уходит вверх и сереет;
-   фаза 2: та же лента слайдов просто едет влево по скроллу, пока последний слайд не дойдёт до правого края */
+/* AV: крупное фото уменьшается и становится вертикальной карточкой, слева и справа подъезжают остальные; дальше лента едет влево */
 const h1=top.querySelector('h1'),lede=top.querySelector('.mz-lede'),crumb=top.querySelector('.crumb'),big=track.querySelector('.big'),cb=car.querySelector('.mz-car-b');
-let P1=0,SH=0;
+const bi=slides.indexOf(big);
+let P1=0,SH=0,W=0,H=0,G=0,BY=0,BX=0;
 function layout(){
-  if(innerWidth<=900){hero.style.height='';return}
-  const k=document.documentElement.clientWidth/1440,cw=document.documentElement.clientWidth;
-  const by=Math.max(260*k,Math.min(401*k,innerHeight-557*k-70));
-  car.style.top=by+'px';
-  track.style.marginLeft=((cw-990*k)/2-big.offsetLeft)+'px';
-  track.style.transformOrigin=big.offsetLeft+'px 0';
-  SH=Math.max(0,track.scrollWidth+parseFloat(track.style.marginLeft)-(cw-20));
+  if(innerWidth<=900){hero.style.height='';slides.forEach(el=>{el.style.cssText=''});cb.style.cssText='';track.style.height='';return}
+  const cw=document.documentElement.clientWidth,k=cw/1440;
+  G=10*k; W=Math.min(cw/3.6,(innerHeight-180)*.75); H=W*4/3;
+  BY=Math.max(84,(innerHeight-H-60)/2+20); BX=(cw-W)/2;
+  track.style.height=innerHeight+'px';
+  slides.forEach(el=>{el.style.position='absolute';el.style.left='0';el.style.top='0';el.style.margin='0'});
+  cb.style.position='absolute';cb.style.left='0';cb.style.right='0';cb.style.top=(BY+H)+'px';
+  const lastX=BX+(slides.length-1-bi)*(W+G);
+  SH=Math.max(0,lastX+W-(cw-20));
   P1=innerHeight;hero.style.height=(innerHeight+P1+SH)+'px';
 }
 function frame(){
   if(innerWidth<=900){hero.classList.add('done');return}
-  const k=document.documentElement.clientWidth/1440,cw=document.documentElement.clientWidth;
+  const cw=document.documentElement.clientWidth;
   const y=-hero.getBoundingClientRect().top,p1=ease(cl(y/P1)),sx=cl((y-P1)/Math.max(1,SH))*SH;
-  const by=parseFloat(car.style.top)||401*k,B={x:(cw-990*k)/2,y:by,w:990*k},A=hero0();
-  const s=lerp(A.w/B.w,1,p1),tx=lerp(A.x-B.x,0,p1),ty=lerp(A.y-B.y,0,p1);
-  track.style.transform=`translate3d(${tx-sx}px,${ty}px,0) scale(${s})`;
-  [...track.children].forEach(el=>{if(el!==big)el.style.setProperty('--o',cl(p1*6))});
-  top.style.transform=`translate3d(0,${-236*k*p1}px,0)`;
-  /* заголовок не сереет — остаётся чёрным */
-  crumb.style.opacity=1-p1;if(lede)lede.style.opacity=cl(1-p1*2.5);
+  const A=hero0(),R={x:lerp(A.x,BX,p1),y:lerp(A.y,BY,p1),w:lerp(A.w,W,p1),h:lerp(A.h,H,p1)};
+  slides.forEach((el,i)=>{let x,yy,w=W,h=H;
+    if(i===bi){x=R.x;yy=R.y;w=R.w;h=R.h}
+    else if(i<bi){x=R.x-(bi-i)*(W+G);yy=R.y+R.h-H}
+    else{x=R.x+R.w+G+(i-bi-1)*(W+G);yy=R.y+R.h-H}
+    el.style.transform=`translate3d(${x-sx}px,${yy}px,0)`;el.style.width=w+'px';el.style.height=h+'px';
+    if(i!==bi)el.style.setProperty('--o',cl(p1*3))});
+  top.style.transform=`translate3d(0,${-120*p1}px,0)`;top.style.opacity=cl(1-p1*1.6);
+  crumb.style.opacity=1-p1;
   cb.style.setProperty('--o',cl(p1*2-1));
-  /* счётчик — слайд ближе всего к центру экрана */
-  let best=big,bd=1e9;[...track.children].forEach(el=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cw/2);if(d<bd){bd=d;best=el}});
-  cnt.textContent=String(best.dataset.n).padStart(2,'0')+' / '+String(track.children.length).padStart(2,'0');
+  let best=big,bd=1e9;slides.forEach(el=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-cw/2);if(d<bd){bd=d;best=el}});
+  cnt.textContent=String(best.dataset.n).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
   hero.classList.toggle('done',p1>=1);
 }
 addEventListener('load',layout);addEventListener('resize',layout);layout();setTimeout(layout,500);
@@ -915,6 +918,13 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .mz-tr.on .mz-tr-n,.mz-tr.on .mz-tr-t,.mz-tr.on .mz-tr-d{color:#101010}
 .mz-tr-m{margin:16px 0 0;font:500 14px/22px Inter,sans-serif;color:rgba(16,16,16,.3)}.mz-tr.on .mz-tr-m{color:rgba(16,16,16,.5)}
 .mz-plan .mz-tag-m{color:#8c8c8c}
+/* AV: вертикальные карточки типов помещений, подписи видны сразу */
+.mz-hero .mz-sl .mz-cap{opacity:1!important;justify-content:flex-end;padding:0 24px 28px}
+.mz-hero .mz-sl::after{opacity:1!important;background:linear-gradient(180deg,rgba(16,16,16,0) 55%,rgba(16,16,16,.6))}
+.mz-hero .mz-cap .t24{border-top:1px solid rgba(255,255,255,.5);padding-top:20px;width:100%}
+@media(min-width:901px){.mz-hero .mz-track{position:relative;display:block;width:100%}}
+@media(max-width:900px){.mz-hero .mz-sl,.mz-hero .mz-sl.big{flex:0 0 62vw!important;height:82vw!important}.mz-hero .mz-track>.mz-sl:first-child{order:0}}
+
 @media(min-width:901px){.mz-top h1{top:calc(196 * var(--k))!important}.mz-lede{left:var(--g)!important;top:calc(400 * var(--k))!important;width:calc(806.67 * var(--k))!important;max-width:none}}.mz-lede p{margin:0;font:400 16px/24px Inter,sans-serif}.mz-lede .btn{margin-top:24px}
 @media(max-width:900px){.mz-lede{margin-top:20px;transform:none}.mz-lede .btn{margin-top:20px}}
 section.mz-build,section.mz-strip{background:#fff!important}
