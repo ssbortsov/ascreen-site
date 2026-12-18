@@ -893,10 +893,10 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 /* AV · компания в цифрах: крупные числа, набор при появлении */
 .av-st{display:grid;grid-template-columns:var(--stx,50%) 1fr;column-gap:0;margin-top:calc(80 * var(--k))}
 .av-st-i{border-top:1px solid #eaeaea;margin-right:var(--gut);padding:28px 0 calc(96 * var(--k))}
-.av-st-n{margin:0;font:400 clamp(64px,9.72vw,140px)/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.av-st-n{margin:0;color:var(--red);font:400 clamp(45px,6.8vw,98px)/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .av-st-i .t20{margin:20px 0 0}
 .av-st-i.av-st-h{opacity:0;transition:opacity .9s cubic-bezier(.25,.1,.25,1)}.av-st-i.av-st-on{opacity:1}
-@media(max-width:900px){.av-st{grid-template-columns:1fr;margin-top:40px}.av-st-i{padding:20px 0 48px}.av-st-n{font-size:64px}}
+@media(max-width:900px){.av-st{grid-template-columns:1fr;margin-top:40px}.av-st-i{padding:20px 0 48px}.av-st-n{font-size:45px}}
 
 /* AV · клиенты — как dontmatter.eu/clients: слева подпись и квадрат с логотипом, справа нумерованный список в 2 колонки; активный пункт — чёрный */
 .av-cl{display:grid;grid-template-columns:var(--clx,50%) 1fr;align-items:start;column-gap:0;padding:140px var(--g);background:#fff}
