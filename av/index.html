@@ -883,6 +883,7 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .av-st-i{border-top:1px solid #eaeaea;margin-right:var(--gut);padding:28px 0 calc(96 * var(--k))}
 .av-st-n{margin:0;font:400 clamp(64px,9.72vw,140px)/1 Inter,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .av-st-i .t20{margin:20px 0 0}
+.av-st-i.av-st-h{opacity:0;transition:opacity .9s cubic-bezier(.25,.1,.25,1)}.av-st-i.av-st-on{opacity:1}
 @media(max-width:900px){.av-st{grid-template-columns:1fr;margin-top:40px}.av-st-i{padding:20px 0 48px}.av-st-n{font-size:64px}}
 
 /* AV · клиенты — как dontmatter.eu/clients: слева подпись и квадрат с логотипом, справа нумерованный список в 2 колонки; активный пункт — чёрный */
@@ -1183,13 +1184,17 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
   const L=document.getElementById('avClL');if(c&&L&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(c);L.style.setProperty('--c2',(rg.getBoundingClientRect().left-L.getBoundingClientRect().left)+'px')}
   requestAnimationFrame(f)})()}}
 
-/* AV · компания в цифрах: числа набираются от нуля, когда блок появляется на экране */
-{const box=document.getElementById('avSt');if(box){const ns=[...box.querySelectorAll('[data-v]')];
+/* AV · компания в цифрах: карточки по очереди проявляются (прозрачность), число в карточке набирается от нуля в момент её появления — когда пользователь до неё долистал */
+{const box=document.getElementById('avSt');if(box){const items=[...box.querySelectorAll('.av-st-i')];
  const fmt=(v,sp)=>sp?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(v);
- ns.forEach(n=>n.textContent=fmt(0,n.hasAttribute('data-sp')));
- const run=()=>{const t0=performance.now(),D=1600;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);
+ items.forEach(it=>{it.classList.add('av-st-h');it.querySelectorAll('[data-v]').forEach(n=>n.textContent=fmt(0,n.hasAttribute('data-sp')))});
+ const count=it=>{const ns=[...it.querySelectorAll('[data-v]')],t0=performance.now(),D=1600;(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-p,3);
    ns.forEach(n=>n.textContent=fmt(Math.round(+n.dataset.v*e),n.hasAttribute('data-sp')));if(p<1)requestAnimationFrame(f)})(t0)};
- const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run()}},{threshold:.35});io.observe(box)}}
+ let q=0,qt=0;
+ const io=new IntersectionObserver(es=>{const now=performance.now();if(now-qt>400)q=0;qt=now;
+   es.filter(e=>e.isIntersecting).sort((a,b)=>items.indexOf(a.target)-items.indexOf(b.target)).forEach(e=>{const it=e.target;io.unobserve(it);const d=q++*180;
+     setTimeout(()=>{it.classList.add('av-st-on');count(it)},d)})},{threshold:.5,rootMargin:'0px 0px -12% 0px'});
+ items.forEach(it=>io.observe(it))}}
 
 /* AV · цифры: вторая колонка начинается под словом «калькулятор» в шапке */
 {const box=document.getElementById('avSt');if(box){let last=-1;
