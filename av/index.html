@@ -503,7 +503,7 @@ html{overflow-x:clip}
   
 
   <section class="mz-sec mz-cost" aria-labelledby="mzCostH">
-    <div class="mz-h"><div><h2 class="t60" id="mzCostH" data-split="ch">компания в цифрах</h2></div><p class="t20" data-split="ln">Проектируем и оснащаем помещения для бизнеса, госкорпораций и университетов в России и за рубежом.</p></div>
+    <div class="mz-h"><div><h2 class="t60" id="mzCostH" data-split="ch">компания в цифрах</h2></div></div>
     <div class="av-st" id="avSt">
       <div class="av-st-i"><p class="av-st-n"><span data-v="25">25</span> лет</p><p class="t20">на&nbsp;рынке AV-интеграции</p></div>
       <div class="av-st-i"><p class="av-st-n"><span data-v="1500" data-sp>1&nbsp;500</span>+</p><p class="t20">реализованных проектов</p></div>
@@ -1186,9 +1186,9 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
    ns.forEach(n=>n.textContent=fmt(Math.round(+n.dataset.v*e),n.hasAttribute('data-sp')));if(p<1)requestAnimationFrame(f)})(t0)};
  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run()}},{threshold:.35});io.observe(box)}}
 
-/* AV · цифры: вторая колонка начинается там же, где лид шапки блока */
-{const box=document.getElementById('avSt'),ld=box&&box.closest('section').querySelector('.mz-h > p');if(box&&ld){let last=-1;
- (function f(){if(innerWidth>900){const x=ld.getBoundingClientRect().left-box.getBoundingClientRect().left;if(Math.abs(x-last)>.5){last=x;box.style.setProperty('--stx',x+'px')}}requestAnimationFrame(f)})()}}
+/* AV · цифры: вторая колонка начинается под словом «калькулятор» в шапке */
+{const box=document.getElementById('avSt');if(box){let last=-1;
+ (function f(){const a=[...document.querySelectorAll('header a, .hdr a, nav a')].find(x=>x.textContent.trim()==='калькулятор'&&x.offsetWidth);if(a&&innerWidth>900){const rg=document.createRange();rg.selectNodeContents(a);const x=rg.getBoundingClientRect().left-box.getBoundingClientRect().left;if(Math.abs(x-last)>.5){last=x;box.style.setProperty('--stx',x+'px')}}requestAnimationFrame(f)})()}}
 </script>
 <script src="../nav.js"></script>
 </body>
