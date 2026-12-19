@@ -1147,14 +1147,11 @@ section.mz-build,section.mz-strip{background:#fff!important}
 })();
 </script>
 <script>
-/* технологии: активна строка, ближайшая к центру экрана; текст описания собирается из случайных символов */
+/* технологии: активна строка, ближайшая к центру экрана; текст описания проявляется через фейд */
 (function(){const L=[...document.querySelectorAll('#mzTech .mz-tr')];if(!L.length)return;
 const G='абвгдежзиклмнопрстуфхцчшэюя0123456789/*+=<>';
 L.forEach(li=>{const d=li.querySelector('.mz-tr-d');d.dataset.t=d.textContent});
-function scramble(d){const t=d.dataset.t,n=t.length,t0=performance.now(),D=650;cancelAnimationFrame(d._r);
-  (function f(now){const k=Math.min(1,(now-t0)/D),done=Math.floor(k*n);let o=t.slice(0,done);
-    for(let i=done;i<n;i++){const c=t[i];o+=(c===' '||Math.random()<.45)?c:G[Math.random()*G.length|0]}
-    d.textContent=o;if(k<1)d._r=requestAnimationFrame(f);else d.textContent=t})(t0)}
+function scramble(d){if(d._a)d._a.cancel();d._a=d.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'})} // описание проявляется через фейд
 let cur=-1,raf=0;
 function pick(){raf=0;const mid=innerHeight*.45;let best=-1,bd=1e9;
   L.forEach((li,i)=>{const r=li.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const d=Math.abs(r.top+Math.min(r.height,300)/2-mid);if(d<bd){bd=d;best=i}});
