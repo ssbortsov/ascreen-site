@@ -117,13 +117,13 @@ html.mopen{overflow:hidden}
   });
 })();
 /* футер по макету: адрес — поле, разделы — колонки «презентация» и «калькулятор», контакты прижаты к правому краю
-   (почта первой, все строки одного размера); в нижней строке «сделано в REB8T» — в колонке --cc, «наверх» — справа */
+   (почта первой, все строки одного размера); в нижней строке «сделано в REB8T» — справа (кнопки «наверх» нет) */
 (function(){
   const st=document.createElement('style');st.textContent=
     '@media(min-width:901px){.f9-top{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr!important;column-gap:24px!important}'+
     '.f9-con{justify-self:end;align-items:flex-end;text-align:right;margin-left:0!important;gap:12px!important;font:400 clamp(18px,1.67vw,24px)/1.33 Inter,sans-serif!important;white-space:nowrap}'+
     '.f9-con .f9-mail{font:inherit!important}'+
-    '.f9-bot{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr auto!important;column-gap:24px!important}}'+
+    '.f9-bot{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr!important;column-gap:24px!important}.f9-made{justify-self:end;text-align:right}}'+
     '.f9-bot{align-items:baseline}'+
     '.f9-made{margin:0;font:500 14px/22px Inter,sans-serif;color:rgba(255,255,255,.7)}.f9-made a{color:inherit;text-decoration:none;transition:opacity .3s}.f9-made a:hover{opacity:.55}'+
     '@media(max-width:900px){.f9-made{order:9}.f9-con .f9-mail{font-size:24px}}';
@@ -131,7 +131,7 @@ html.mopen{overflow:hidden}
   const k=document.querySelector('.f9-con');if(k){const m=k.querySelector('.f9-mail');if(m&&k.firstElementChild!==m)k.insertBefore(m,k.firstElementChild);k.style.marginLeft=''}
   const bot=document.querySelector('.f9-bot');if(bot&&!document.querySelector('.f9-made')){
     const m=document.createElement('p');m.className='f9-made';m.innerHTML='<a href="https://rebooot.me" target="_blank" rel="noopener">сделано в REB8T</a>';
-    const top=bot.querySelector('#toTop');top?bot.insertBefore(m,top):bot.appendChild(m);}
+    const tt=bot.querySelector('#toTop');if(tt)tt.remove();bot.appendChild(m);}
 })();
 /* мобильная версия: общие поправки для всех страниц (≤900px) */
 (function(){const st=document.createElement('style');st.id='mob-common';st.textContent='@media(max-width:900px){html{overflow-x:clip}.filters .chip{flex:none}.nhead h1{max-width:none!important;font-size:44px!important;line-height:1!important}.ncut{max-width:none!important}.cta-row input{flex:none!important;height:56px!important;border-right:1px solid rgba(255,255,255,.7)!important}.cta-row button{height:56px}.filters{scrollbar-width:none}.filters::-webkit-scrollbar{display:none}}';document.head.appendChild(st)})();
@@ -202,8 +202,7 @@ html.mopen{overflow:hidden}
     if(bg&&bg[3]>.5){const l=lum(bg);
       if(l<.3&&!el.matches(SEL))dark=true; // своя тёмная плашка — содержимое оставляем светлым
       else if(l>.85&&!el.matches(SEL)&&el!==document.body&&!(el.tagName==='INPUT'&&/checkbox|radio/.test(el.type))&&!el.closest('.push')){
-        if(el.offsetWidth<900){el.style.setProperty('background-color','#101010','important');el.style.setProperty('color','#fff','important');
-          el.style.setProperty('border-color','#101010','important');dark=true}}}
+        if(el.offsetWidth<900){el.classList.add('lt-inv');dark=true}}}
     if(!dark){
       const c=rgba(cs.color);if(c&&lum(c)>.75)el.style.setProperty('color',ink(c[3]),'important');
       ['Top','Right','Bottom','Left'].forEach(s=>{if(parseFloat(cs['border'+s+'Width'])>0){const b=rgba(cs['border'+s+'Color']);if(b&&lum(b)>.75&&b[3]>0)el.style.setProperty('border-'+s.toLowerCase()+'-color',ink(b[3]),'important')}});
@@ -211,7 +210,14 @@ html.mopen{overflow:hidden}
     }
     for(const ch of el.children)walk(ch,dark);
   }
-  const run=()=>document.querySelectorAll(SEL).forEach(r=>walk(r,false));
+  const css=document.createElement('style');css.id='lt-inv';
+  css.textContent='html body .lt-inv.lt-inv{background-color:#101010!important;color:#fff!important;border-color:#101010!important;transition:background-color .3s,border-color .3s!important}'+
+    'html body button.lt-inv.lt-inv:hover,html body a.lt-inv.lt-inv:hover{background-color:var(--red,#FF1D2E)!important;border-color:var(--red,#FF1D2E)!important}'+
+    '.mz-form .mz-f button[type=submit]{min-width:calc(203 * var(--k,1px));padding:0 32px!important;margin-top:8px}'+
+    '@media(max-width:900px){.mz-form .mz-f button[type=submit]{min-width:0}}';
+  document.head.appendChild(css);
+  css.textContent+='html body .aw .aw-btn.aw-btn{border-color:#101010!important;color:#101010!important}html body .aw .aw-btn.aw-btn:hover{background:#101010!important;color:#fff!important}';
+  const run=()=>{document.querySelectorAll(SEL).forEach(r=>walk(r,false));document.querySelectorAll('.aw .aw-btn').forEach(b=>{b.removeAttribute('style');b.classList.remove('lt-inv')})};
   if(document.readyState==='complete')setTimeout(run,0);else addEventListener('load',()=>setTimeout(run,0));
   window.__lightRun=run;
 })();
