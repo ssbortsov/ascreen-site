@@ -214,6 +214,7 @@ html.mopen{overflow:hidden}
   css.textContent='html body .lt-inv.lt-inv{background-color:#101010!important;color:#fff!important;border-color:#101010!important;transition:background-color .3s,border-color .3s!important}'+
     'html body button.lt-inv.lt-inv:hover,html body a.lt-inv.lt-inv:hover{background-color:var(--red,#FF1D2E)!important;border-color:var(--red,#FF1D2E)!important}'+
     '.mz-form .mz-f button[type=submit]{min-width:calc(203 * var(--k,1px));padding:0 32px!important;margin-top:8px}'+
+    'html body .mz-form .mz-f input::placeholder,html body .mz-form .mz-f textarea::placeholder{color:#8c8c8c!important}'+
     '@media(max-width:900px){.mz-form .mz-f button[type=submit]{min-width:0}}';
   document.head.appendChild(css);
   css.textContent+='html body .aw .aw-btn.aw-btn{border-color:#101010!important;color:#101010!important}html body .aw .aw-btn.aw-btn:hover{background:#101010!important;color:#fff!important}';
