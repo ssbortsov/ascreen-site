@@ -222,3 +222,49 @@ html.mopen{overflow:hidden}
   if(document.readyState==='complete')setTimeout(run,0);else addEventListener('load',()=>setTimeout(run,0));
   window.__lightRun=run;
 })();
+
+/* ховер кнопок: новый цвет заливки наезжает слева направо.
+   Цвет ховера берётся из правил :hover в стилях страницы; цвет в покое фиксируется инлайном,
+   поверх него растёт градиент цвета ховера (background-size 0 → 100%). */
+(function(){
+  const TAGS='button,a,[role=button],input[type=submit],input[type=button]';
+  const SKIP='.pr-c,.calc button:not(.calc-btn):not(.btn):not(.btn-o)'; // карточки и переключатели состояний не трогаем
+  const css=document.createElement('style');css.id='btn-wipe';
+  css.textContent='html body .bw.bw.bw{background-repeat:no-repeat!important;background-position:left center!important;background-size:0% 100%!important;'+
+    'transition:background-size .5s cubic-bezier(.76,0,.24,1),color .35s .1s,border-color .35s!important}'+
+    'html body .bw.bw.bw:hover,html body .bw.bw.bw:focus-visible{background-size:100% 100%!important}'+
+    '@media(prefers-reduced-motion:reduce){html body .bw.bw.bw{transition:none!important}}';
+  document.head.appendChild(css);
+  const empty=v=>!v||/^(initial|transparent|inherit|unset|none|rgba\(0, 0, 0, 0\))$/.test(v.trim());
+  function hoverMap(){
+    const map=new Map();
+    const visit=rules=>{for(const r of rules){
+      if(r.cssRules&&r.media){if(matchMedia(r.media.mediaText).matches)visit(r.cssRules);continue}
+      if(!r.selectorText||!r.selectorText.includes(':hover'))continue;
+      let bg=r.style.getPropertyValue('background-color'),imp=r.style.getPropertyPriority('background-color')==='important';
+      if(!bg){const sh=r.style.getPropertyValue('background');if(sh&&!/url|gradient/.test(sh)){bg=sh.trim();imp=r.style.getPropertyPriority('background')==='important'}}
+      if(!bg)continue;
+      for(const sel of r.selectorText.split(/,(?![^(]*\))/)){
+        if(!/:hover\s*$/.test(sel.trim()))continue; // только когда :hover на самой кнопке
+        let base=sel.trim().replace(/:hover$/,'');
+        try{document.querySelectorAll(base).forEach(el=>{if(!el.matches(TAGS)||el.matches(SKIP))return;const o=map.get(el);if(!o||imp||!o.imp)map.set(el,{bg,imp})})}catch(e){}
+      }}};
+    for(const s of document.styleSheets){try{visit(s.cssRules)}catch(e){}}
+    return map;
+  }
+  function run(){
+    hoverMap().forEach(({bg},el)=>{
+      if(el.classList.contains('bw')||el.matches(':hover'))return;
+      if(empty(bg))return;
+      el.style.setProperty('transition','none','important');void el.offsetWidth; // цвет в покое без незавершённых переходов
+      const rest=getComputedStyle(el).backgroundColor;el.style.removeProperty('transition');
+      el.style.setProperty('background-color',rest,'important');
+      el.style.setProperty('background-image',`linear-gradient(${bg},${bg})`,'important');
+      el.classList.add('bw');
+    });
+  }
+  const go=()=>setTimeout(run,120);
+  if(document.readyState==='complete')go();else addEventListener('load',go);
+  let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,300)}).observe(document.documentElement,{childList:true,subtree:true});
+  window.__btnWipe=run;
+})();
