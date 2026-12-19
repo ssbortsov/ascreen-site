@@ -402,7 +402,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 .mz-first-img{position:absolute;left:calc(var(--g) + var(--cc) - 610px);top:calc(278 * var(--k) + 20px);width:569px;height:360px;overflow:hidden;background:#eaeaea} /* та же колонка и размер, что у фото в карточках */
 .mz-first-img img,.mz-fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mz-first-t{position:absolute;left:var(--cc);top:calc(535 * var(--k) + 20px);width:calc(377 * var(--k) + 20px)}
-.mz-first-t .btn{margin-top:calc(56 * var(--k) + 16px);height:52px;min-width:calc(203 * var(--k));padding:0 32px}
+.mz-first-t .btn{margin-top:calc(56 * var(--k) + 16px);height:52px;min-width:round(down,calc(203 * var(--k)),1px);padding:0 32px}
 .mz-fly{position:fixed;left:0;top:0;z-index:1;overflow:hidden;pointer-events:none;visibility:hidden;will-change:transform,width,height}
 @media(max-width:900px){.mz-first{margin:60px 0 0;height:auto;min-height:0}.mz-first-p{position:static;display:flex;flex-direction:column;gap:24px}
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}

@@ -121,7 +121,7 @@ html.mopen{overflow:hidden}
 (function(){
   const st=document.createElement('style');st.textContent=
     '@media(min-width:901px){.f9-top{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr!important;column-gap:24px!important}'+
-    '.f9-con{justify-self:end;align-items:flex-end;text-align:right;margin-left:0!important;gap:12px!important;font:400 clamp(18px,1.67vw,24px)/1.33 Inter,sans-serif!important;white-space:nowrap}'+
+    '.f9-con{justify-self:end;align-items:flex-end;text-align:right;margin-left:0!important;gap:12px!important;font:400 clamp(18px,1.67vw,24px)/32px Inter,sans-serif!important;white-space:nowrap}'+
     '.f9-con .f9-mail{font:inherit!important}'+
     '.f9-bot{grid-template-columns:calc(336 * var(--k) - 44px) calc(317.333 * var(--k) - 24px) calc(316 * var(--k) - 24px) 1fr!important;column-gap:24px!important}.f9-made{justify-self:end;text-align:right}}'+
     '.f9-bot{align-items:baseline}'+
@@ -213,7 +213,10 @@ html.mopen{overflow:hidden}
   const css=document.createElement('style');css.id='lt-inv';
   css.textContent='html body .lt-inv.lt-inv{background-color:#101010!important;color:#fff!important;border-color:#101010!important;transition:background-color .3s,border-color .3s!important}'+
     'html body button.lt-inv.lt-inv:hover,html body a.lt-inv.lt-inv:hover{background-color:var(--red,#FF1D2E)!important;border-color:var(--red,#FF1D2E)!important}'+
-    '.mz-form .mz-f button[type=submit]{min-width:calc(203 * var(--k,1px));padding:0 32px!important;margin-top:8px}'+
+    '.mz-form .mz-f button[type=submit]{min-width:round(down,calc(203 * var(--k,1px)),1px);padding:0 32px!important;margin-top:8px}'+
+    'html body .mz-form .mz-ok input{outline:none!important;box-shadow:none!important;background-clip:padding-box!important;-webkit-tap-highlight-color:transparent}'+
+    'html body .mz-form .mz-ok input:focus-visible{outline:1px solid #101010!important;outline-offset:3px!important}'+
+    'html body .mz-form .mz-ok input{position:relative;overflow:visible}html body .mz-form .mz-f .mz-ok input:focus,html body .mz-form .mz-f .mz-ok input:checked{border-color:#101010!important}html body .mz-form .mz-ok input:checked::after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--red,#FF1D2E)!important}'+
     'html body .mz-form .mz-f input::placeholder,html body .mz-form .mz-f textarea::placeholder{color:#8c8c8c!important}'+
     '@media(max-width:900px){.mz-form .mz-f button[type=submit]{min-width:0}}';
   document.head.appendChild(css);

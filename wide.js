@@ -11,6 +11,7 @@
   var STEPS=[10,11,12,13,14,15,16,18,20,22,24,26,28,32,36,40,44,48,52,56,60,64,72,80,88,96,100,110,120,140,160,180,200,240,280,320,400];
   function snap(x){var r=STEPS[0];for(var i=0;i<STEPS.length;i++){if(STEPS[i]<=x+.01)r=STEPS[i];else break}return x<STEPS[0]?Math.floor(x):r}
   function fl(x){return (x<0?-1:1)*Math.floor(Math.abs(x)+1e-6)}
+  function lh(x){return x>=24?Math.floor(x/4+1e-6)*4:fl(x)} // интерлиньяж: от 24px — кратно 4
   function fix(v,s){return v.replace(RX,function(m,n){var x=parseFloat(n);return Math.abs(x)<=2?m:fl(x*s)+'px'})}
   function scaleRaw(v,s){return v.replace(RX,function(m,n){var x=parseFloat(n);return Math.abs(x)<=2?m:(x*s)+'px'})}
   function toPx(t){var m=t.trim().match(/^(-?\d*\.?\d+)(px|vw)$/);if(!m)return NaN;return m[2]==='px'?+m[1]:+m[1]*innerWidth/100}
@@ -18,7 +19,7 @@
     var r=f==='min'?Math.min.apply(0,a):f==='max'?Math.max.apply(0,a):Math.min(Math.max(a[0],a[1]),a[2]);return r+'px'})}while(v!==prev);return v}
   function fixFS(v,s){var w=evalFns(scaleRaw(v,s)),m=w.match(/^\s*(\d*\.?\d+)px\s*$/);return m?snap(+m[1])+'px':fix(v,s)}
   function fixFont(v,s){var w=evalFns(scaleRaw(v,s));
-    return w.replace(/(\d*\.?\d+)px(\s*\/\s*)(\d*\.?\d+)(px)?/,function(all,fs,sl,lh,u){var o=+fs,n=snap(o);return n+'px'+sl+(u?fl(+lh*n/o)+'px':lh)})
+    return w.replace(/(\d*\.?\d+)px(\s*\/\s*)(\d*\.?\d+)(px)?/,function(all,fs,sl,lhv,u){var o=+fs,n=snap(o);return n+'px'+sl+(u?lh(+lhv*n/o)+'px':lhv)})
       .replace(/^([^\/]*?)(\d*\.?\d+)px(?!\s*\/)/,function(all,pre,fs){return pre+snap(+fs)+'px'})}
   function walk(rules,s){
     for(var i=0;i<rules.length;i++){var r=rules[i];
@@ -32,7 +33,7 @@
         if(s===1)v=o[0];
         else if(p==='font-size')v=fixFS(o[0],s);
         else if(p==='font')v=fixFont(o[0],s);
-        else if(p==='line-height'&&ratio&&/^\s*\d*\.?\d+px\s*$/.test(o[0]))v=fl(parseFloat(o[0])*s*ratio)+'px';
+        else if(p==='line-height'&&ratio&&/^\s*\d*\.?\d+px\s*$/.test(o[0]))v=lh(parseFloat(o[0])*s*ratio)+'px';
         else v=fix(o[0],s);
         r.style.setProperty(p,v,o[1])}
     }
