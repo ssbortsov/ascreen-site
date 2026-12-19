@@ -565,7 +565,7 @@ html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
 .tp-r{display:grid;grid-template-columns:calc(var(--cl) - 652.89 * var(--k)) 1fr;column-gap:0;margin-top:23px;font:500 14px/22px Inter,sans-serif}
 .tp-r .ro{color:#8c8c8c}.tp-i.on .tp-r .ro{color:#101010}
 .tp-r .pl,.tp-r .pv{opacity:0;transition:opacity .4s}.tp-i.on .tp-r .pl,.tp-i.on .tp-r .pv{opacity:1}
-.tp-r .pv{color:#101010;text-decoration:none;border-bottom:1px solid transparent}.tp-r .pv:hover{border-color:currentColor}
+.tp-r .pv{color:#101010;text-decoration:none;border:0;transition:color .3s}.tp-r .pv::after{content:'→';display:inline-block;margin-left:.3em;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s}.tp-r .pv:hover,.tp-r .pv:focus-visible{color:var(--red)}.tp-r .pv:hover::after,.tp-r .pv:focus-visible::after{opacity:1;transform:none}
 .tp-n{position:fixed;right:var(--g);bottom:20px;font:500 14px/22px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}.tp.is-active .tp-n{opacity:1}
 @media(max-width:900px){.tp{display:block;padding:80px 0}.tp-ph,.tp-n{display:none}.tp-l{padding:0 var(--g)}.tp-i{opacity:1!important}.tp-r{grid-template-columns:1fr;row-gap:2px}.tp-r .pl,.tp-r .pv{opacity:1}}
 /* ---- награды: 7 строк + «показать больше»; при наведении — фото проекта 4:3 у курсора, клик — в кейс ---- */
