@@ -271,3 +271,32 @@ html.mopen{overflow:hidden}
   let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,300)}).observe(document.documentElement,{childList:true,subtree:true});
   window.__btnWipe=run;
 })();
+
+/* стрелки: символы ← → ↑ ↓ ↗ в тексте заменяются одной SVG-стрелкой с поворотом — форма везде одинаковая
+   (в веб-шрифте Inter от Google нет ← → ↗, браузер брал их из системного шрифта, и они выглядели по-разному) */
+(function(){
+  const P='M1.5 8h12.2M9 3.3 13.7 8 9 12.7';
+  const ROT={'→':0,'↗':-45,'↑':-90,'←':180,'↓':90};
+  const RX=/[←→↑↓↗]/;
+  const svgURL=r=>"url(\"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='${P}' fill='none' stroke='#000' stroke-width='1.4' transform='rotate(${r} 8 8)'/></svg>`)+"\")";
+  const css=document.createElement('style');css.id='arr-css';
+  css.textContent='.ar{display:inline-block;width:.86em;height:.86em;vertical-align:-.08em;overflow:visible;flex:none}'+
+    '.ar path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:butt;stroke-linejoin:miter}'+
+    'html body .tp-r .pv::after,html body .tch-cs a::after{content:"";width:.86em;height:.86em;vertical-align:-.08em;background:currentColor;'+
+    '-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat}'+
+    'html body .tp-r .pv::after{--ar:'+svgURL(0)+';display:inline-block}html body .tch-cs a::after{--ar:'+svgURL(-45)+';display:inline-block}';
+  document.head.appendChild(css);
+  const mk=ch=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ar');s.setAttribute('viewBox','0 0 16 16');s.setAttribute('aria-hidden','true');
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P);if(ROT[ch])p.setAttribute('transform','rotate('+ROT[ch]+' 8 8)');s.appendChild(p);return s};
+  const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|svg|NOSCRIPT|TITLE)$/i;
+  function fix(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const e=n.parentElement;if(!e||!RX.test(n.data))return 2;
+      for(let a=e;a&&a!==document.body;a=a.parentElement){if(SKIP.test(a.tagName)||a.isContentEditable)return 2}return 1}});
+    const list=[];let n;while(n=w.nextNode())list.push(n);
+    list.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/([←→↑↓↗])/).forEach(t=>{if(!t)return;f.appendChild(ROT[t]!==undefined?mk(t):document.createTextNode(t))});n.replaceWith(f)});
+  }
+  const go=()=>fix(document.body);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+  let t;new MutationObserver(ms=>{if(ms.some(m=>m.type==='characterData'?RX.test(m.target.data):[...m.addedNodes].some(x=>RX.test(x.textContent||''))))
+    {clearTimeout(t);t=setTimeout(go,30)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
