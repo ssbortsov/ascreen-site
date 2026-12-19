@@ -666,7 +666,7 @@ const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.065,smoothWheel:true,wheelM
 if(lenis){const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
 function scrollToY(y){if(lenis)lenis.scrollTo(y,{duration:1.2});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
 const hdr=document.getElementById('hdr'),ctaB=document.getElementById('ctaBlock');
-const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggle('plain',[ctaB,ftEl].some(el=>{const r=el.getBoundingClientRect();return r.top<81&&r.bottom>0}))};
+const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggle('plain',[ftEl].some(el=>{const r=el.getBoundingClientRect();return r.top<81&&r.bottom>0}))};
 
 
 /* стройка: колонки целиком всплывают снизу по очереди, пункты в каждой появляются один за другим */
