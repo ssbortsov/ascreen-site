@@ -51,7 +51,9 @@
     if(val)val.textContent=once?`от ${M(once*.85)} до ${M(once*1.2)} ₽`:(svc?`${M(svc)} ₽ в год`:'—');
     const names=['концепция ('+(cd?'полная':'эскизная')+')','проектирование','реализация','сервис'].filter((_,i)=>on[i]&&!(i===3&&once));
     const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(once&&svc?`; сервис — ${M(svc)} ₽ в год`:'');
-    box.querySelector('#calcHint').textContent=n?sum:'Выберите хотя бы один раздел.';
+    const tags=[`${a} м²`,`класс ${['S','M','L','XL'][ct]}`,...names,...(once&&svc?[`сервис — ${M(svc)} ₽ в год`]:[])];
+    const hint=box.querySelector('#calcHint');hint.classList.toggle('calc-tags',!!n);
+    if(n)hint.innerHTML=tags.map(t=>'<span>'+t+'</span>').join('');else hint.textContent='Выберите хотя бы один раздел.';
     box.dataset.sum=n?sum+(once?`. Порядок бюджета: от ${M(once*.85)} до ${M(once*1.2)} ₽`:''):'';
   };
   tiers.forEach((b,i)=>b.addEventListener('click',()=>{ct=i;calc()}));

@@ -58,7 +58,7 @@
 .calc-total{margin-top:40px;padding:24px;background:#101010;color:#fff}
 .calc-total .calc-k{color:rgba(255,255,255,.7);margin-bottom:12px}
 .calc-val{margin:0;font:400 40px/40px Inter,sans-serif}.calc-att{margin:0 0 8px;font:400 14px/22px Inter,sans-serif;color:#8c8c8c}
-.calc-hint{margin:12px 0 0;color:rgba(255,255,255,.7)}
+.calc-hint{margin:12px 0 0;color:rgba(255,255,255,.7)}.calc-tags{display:flex;flex-wrap:wrap;gap:4px 24px}.calc-tags span::before{content:"\\";margin-right:.3em}
 .calc-btn{display:flex;align-items:center;justify-content:center;height:68px;background:var(--red,#FF1D2E);color:#fff;font:400 20px/28px Inter,sans-serif;transition:background .3s}
 .calc-btn:hover{background:#101010}
 
