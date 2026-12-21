@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1030">
+<meta name="build" content="20261221-1035">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AV-интеграция — Ascreen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -409,7 +409,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 @media(min-width:901px){.mz-team+.tp{padding-top:80px}} /* заголовок команды → фото: 80px */
 </style>
-<script src="../wide.js?v=20261221-1030"></script>
+<script src="../wide.js?v=20261221-1035"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -458,7 +458,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261221-1030">
+<link rel="stylesheet" href="../calc/calc.css?v=20261221-1035">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -798,7 +798,7 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .calc-tiers button{border:1px solid #eaeaea!important;background:#fff!important;text-align:left;padding:16px!important;display:flex;flex-direction:column;gap:4px;min-height:148px;transition:background .3s,color .3s}
 .calc-tiers b{font:400 40px/40px Inter,sans-serif;margin-bottom:12px}
-.calc-tiers span{color:#8c8c8c;transition:color .3s}
+.calc-tiers span{color:#8c8c8c;transition:color .3s}.calc-tiers strong{font-weight:500}
 .calc-tiers button:hover{background:#f4f4f2!important}
 .calc-tiers button[aria-checked="true"]{background:var(--red,#FF1D2E)!important;border-color:var(--red,#FF1D2E)!important;color:#fff!important}
 .calc-tiers button[aria-checked="true"] span{color:rgba(255,255,255,.8)}
@@ -1227,6 +1227,6 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
    const need=208*k-over;if(need>=inner){nx.style.paddingTop='';sec.style.setProperty('padding-bottom',(need-inner)+'px','important')}else{sec.style.setProperty('padding-bottom','0px','important');const pt=parseFloat(getComputedStyle(nx).paddingTop)||0;nx.style.setProperty('padding-top',Math.max(0,pt-(inner-need))+'px','important')}};
   addEventListener('load',fit);addEventListener('resize',fit);fit()}}
 </script>
-<script src="../nav.js?v=20261221-1030"></script>
+<script src="../nav.js?v=20261221-1035"></script>
 </body>
 </html>
