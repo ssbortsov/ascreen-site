@@ -92,7 +92,7 @@
 html.calc-open .hdr{z-index:1002!important;mix-blend-mode:normal!important;color:#fff!important}
 html.calc-open .hdr .hlink.hcalc,html.calc-open .hdr .burger{color:#101010!important}
 html.calc-open .cta{z-index:1003!important}
-html.calc-open .hlink.hcalc{text-decoration:underline;text-underline-offset:4px}
+html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1D2E)!important}
 /* две гарнитурные ступени: 40/40 и 14/22 */
 .calc-lead,.calc-chk,.calc-btn,.calc-pres b,.calc-person b,.calc-in span{font:500 14px/22px Inter,sans-serif!important}
 .calc-in input{font:400 40px/40px Inter,sans-serif!important}
