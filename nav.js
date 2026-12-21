@@ -1,4 +1,4 @@
-window.ASCREEN_BUILD='20261221-1110'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+window.ASCREEN_BUILD='20261221-1115'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
 /* навигация между страницами прототипа: ссылки шапки и подвала + переключатель страниц */
 (()=>{
   const me=document.currentScript;
@@ -300,4 +300,44 @@ html.mopen{overflow:hidden}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   let t;new MutationObserver(ms=>{if(ms.some(m=>m.type==='characterData'?RX.test(m.target.data):[...m.addedNodes].some(x=>RX.test(x.textContent||''))))
     {clearTimeout(t);t=setTimeout(go,30)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+
+/* мягкое раскрытие аккордеонов: все <details> на сайте и «состав» в калькуляторе.
+   Высота анимируется через Web Animations; без анимации, если пользователь просил меньше движения. */
+(function(){
+  const RM=matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE='cubic-bezier(.22,.61,.36,1)',DUR=420;
+  const css=document.createElement('style');css.id='acc-anim';
+  css.textContent='.calc-prod.closing .calc-body{display:block!important}';
+  document.head.appendChild(css);
+  /* <details> */
+  document.addEventListener('click',e=>{
+    const s=e.target.closest('summary');if(!s||RM.matches)return;
+    const d=s.parentElement;if(!d||d.tagName!=='DETAILS'||d.dataset.anim==='off'||d._busy)return;
+    e.preventDefault();d._busy=true;
+    const start=d.offsetHeight;d.style.overflow='hidden';
+    const done=()=>{d.style.height='';d.style.overflow='';d._busy=false};
+    if(!d.open){
+      d.open=true;const end=d.scrollHeight;
+      const a=d.animate({height:[start+'px',end+'px']},{duration:DUR,easing:EASE});a.onfinish=a.oncancel=done;
+      [...d.children].filter(c=>c!==s).forEach(c=>c.animate({opacity:[0,1],transform:['translateY(-4px)','none']},{duration:DUR,easing:EASE}));
+    }else{
+      const end=s.offsetHeight+(parseFloat(getComputedStyle(d).paddingTop)||0)+(parseFloat(getComputedStyle(d).paddingBottom)||0)+(parseFloat(getComputedStyle(d).borderTopWidth)||0)+(parseFloat(getComputedStyle(d).borderBottomWidth)||0);
+      const a=d.animate({height:[start+'px',end+'px']},{duration:DUR*.8,easing:EASE});
+      a.onfinish=()=>{d.open=false;done()};a.oncancel=done;
+    }
+  },true);
+  /* калькулятор: «состав» (.calc-more) раскрывает .calc-body — класс .open ставит код калькулятора, здесь только анимация */
+  document.addEventListener('click',e=>{
+    const m=e.target.closest('.calc-more');if(!m||RM.matches)return;
+    const p=m.closest('.calc-prod'),b=p&&p.querySelector('.calc-body');if(!b)return;
+    const wasOpen=p.classList.contains('open');
+    if(wasOpen)p.classList.add('closing');
+    requestAnimationFrame(()=>{
+      b.style.overflow='hidden';
+      const h=b.scrollHeight,fin=()=>{b.style.overflow='';p.classList.remove('closing')};
+      if(!wasOpen){const a=b.animate({height:['0px',h+'px'],opacity:[0,1]},{duration:DUR,easing:EASE});a.onfinish=a.oncancel=fin}
+      else{const a=b.animate({height:[h+'px','0px'],opacity:[1,0]},{duration:DUR*.8,easing:EASE});a.onfinish=a.oncancel=fin}
+    });
+  },true);
 })();

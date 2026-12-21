@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1110">
+<meta name="build" content="20261221-1115">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — создание музеев и экспозиций</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +410,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 .mz-cost .mz-h{grid-template-columns:1fr!important;row-gap:24px}@media(min-width:901px){.mz-cost .mz-h>p{max-width:calc(608.89 * var(--k) + 40px)!important}.mz-cost #mzCostH{white-space:nowrap}} /* «стоимость»: заголовок в строку, лид под ним */
 </style>
-<script src="../wide.js?v=20261221-1110"></script>
+<script src="../wide.js?v=20261221-1115"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -459,7 +459,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261221-1110">
+<link rel="stylesheet" href="../calc/calc.css?v=20261221-1115">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -866,7 +866,7 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-pr{white-space:nowrap;color:#8c8c8c}
 .calc-prod.on .calc-pr{color:#101010}
 .calc-more{height:32px;padding:0 12px!important;border:1px solid #d0d0d0!important;transition:border-color .3s}
-.calc-more:hover,.calc-more[aria-expanded="true"]{border-color:#101010!important}
+.calc-more{transition:border-color .3s,background .3s,color .3s!important}.calc-more:hover{border-color:#101010!important}.calc-more[aria-expanded="true"]{border-color:#101010!important;background:#101010!important;color:#fff!important}
 .calc-body{display:none;padding:0 0 24px 36px}
 .calc-prod.open .calc-body{display:block}
 .calc-desc{margin:0;max-width:none;font:500 14px/22px Inter,sans-serif}
@@ -1220,6 +1220,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on')
 document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();close();const f=document.getElementById('ctaBlock');if(f)setTimeout(()=>{try{lenis?lenis.scrollTo(f,{duration:1.2}):f.scrollIntoView({behavior:'smooth'})}catch(_){f.scrollIntoView()}},300)});
 })();
 </script>
-<script src="../nav.js?v=20261221-1110"></script>
+<script src="../nav.js?v=20261221-1115"></script>
 </body>
 </html>
