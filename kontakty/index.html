@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1105">
+<meta name="build" content="20261221-1110">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — контакты</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +213,7 @@ a.big:hover,.kv a:hover,.lnk:hover{opacity:.55}
 .mz-form .mz-msg{align-self:flex-end;text-align:right}
 @media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 </style>
-<script src="../wide.js?v=20261221-1105"></script>
+<script src="../wide.js?v=20261221-1110"></script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -427,7 +427,7 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
 .calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
 .calc-person{display:flex;gap:20px;align-items:center}.calc-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.calc-duo>div{min-width:0}@media (max-width:900px){.calc-duo{grid-template-columns:1fr;row-gap:40px}}
-.calc-av{flex:none;width:80px;height:80px;background:#deded9}
+.calc-av{flex:none;width:80px;height:80px;background:#deded9;object-fit:cover;display:block}.calc-person a{display:block;color:inherit;text-decoration:none;transition:color .3s}.calc-person a:hover{color:var(--red,#FF1D2E)}
 .calc-person span span{display:block;color:#8c8c8c}
 .calc-open{overflow:hidden}
 @media (max-width:900px){.calc{padding:24px 20px 40px;width:100%}.calc-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-pre{margin-left:0}}
@@ -563,7 +563,7 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
     <div><p class="calc-k">если считать пока рано</p>
     <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать портфолио</b><span>Презентация с&nbsp;портфолио, PDF</span></span></a></div>
     <div><p class="calc-k">поговорить с&nbsp;человеком</p>
-    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div></div>
+    <div class="calc-person"><img class="calc-av" src="../img/team/fomichev.jpg" alt="Артём, менеджер" loading="lazy"><span><b>Артём</b><span>менеджер, ответит на&nbsp;все ваши вопросы</span><a href="tel:+74951330163">+7 (495) 133-01-63</a></span></div></div>
   </section>
 </aside>
 <script>
@@ -645,6 +645,6 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   calc();
 })();
 </script>
-<script src="../nav.js?v=20261221-1105"></script>
+<script src="../nav.js?v=20261221-1110"></script>
 </body>
 </html>
