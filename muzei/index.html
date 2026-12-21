@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1050">
+<meta name="build" content="20261221-1055">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — создание музеев и экспозиций</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +410,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 .mz-cost .mz-h{grid-template-columns:1fr!important;row-gap:24px}@media(min-width:901px){.mz-cost .mz-h>p{max-width:calc(608.89 * var(--k) + 40px)!important}.mz-cost #mzCostH{white-space:nowrap}} /* «стоимость»: заголовок в строку, лид под ним */
 </style>
-<script src="../wide.js?v=20261221-1050"></script>
+<script src="../wide.js?v=20261221-1055"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -459,7 +459,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261221-1050">
+<link rel="stylesheet" href="../calc/calc.css?v=20261221-1055">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -890,7 +890,7 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-pi{flex:none;width:40px;height:52px;border:1px solid #101010;display:grid;place-items:center;font-size:16px}
 .calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
 .calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
-.calc-person{display:flex;gap:20px;align-items:center}
+.calc-person{display:flex;gap:20px;align-items:center}.calc-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.calc-duo>div{min-width:0}@media (max-width:900px){.calc-duo{grid-template-columns:1fr;row-gap:40px}}
 .calc-av{flex:none;width:80px;height:80px;background:#deded9}
 .calc-person span span{display:block;color:#8c8c8c}
 .calc-open{overflow:hidden}
@@ -1088,14 +1088,11 @@ section.mz-build,section.mz-strip{background:#fff!important}
   </div>
   <a class="calc-btn" href="#ctaBlock" data-calc-send>отправить заявку</a>
 
-  <section class="calc-step">
-    <p class="calc-k">если считать пока рано</p>
-    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a>
-  </section>
-
-  <section class="calc-step">
-    <p class="calc-k">поговорить с&nbsp;человеком</p>
-    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div>
+  <section class="calc-step calc-duo">
+    <div><p class="calc-k">если считать пока рано</p>
+    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a></div>
+    <div><p class="calc-k">поговорить с&nbsp;человеком</p>
+    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div></div>
   </section>
 </aside>
 <script>
@@ -1224,6 +1221,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on')
 document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();close();const f=document.getElementById('ctaBlock');if(f)setTimeout(()=>{try{lenis?lenis.scrollTo(f,{duration:1.2}):f.scrollIntoView({behavior:'smooth'})}catch(_){f.scrollIntoView()}},300)});
 })();
 </script>
-<script src="../nav.js?v=20261221-1050"></script>
+<script src="../nav.js?v=20261221-1055"></script>
 </body>
 </html>

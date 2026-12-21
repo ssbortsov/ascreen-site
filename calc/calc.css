@@ -67,7 +67,7 @@
 .calc-pi{flex:none;width:40px;height:52px;border:1px solid #101010;display:grid;place-items:center;font-size:16px}
 .calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
 .calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
-.calc-person{display:flex;gap:20px;align-items:center}
+.calc-person{display:flex;gap:20px;align-items:center}.calc-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.calc-duo>div{min-width:0}@media (max-width:900px){.calc-duo{grid-template-columns:1fr;row-gap:40px}}
 .calc-av{flex:none;width:80px;height:80px;background:#deded9}
 .calc-person span span{display:block;color:#8c8c8c}
 .calc-open{overflow:hidden}

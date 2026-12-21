@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1050">
+<meta name="build" content="20261221-1055">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — контакты</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +213,7 @@ a.big:hover,.kv a:hover,.lnk:hover{opacity:.55}
 .mz-form .mz-msg{align-self:flex-end;text-align:right}
 @media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 </style>
-<script src="../wide.js?v=20261221-1050"></script>
+<script src="../wide.js?v=20261221-1055"></script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -426,7 +426,7 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-pi{flex:none;width:40px;height:52px;border:1px solid #101010;display:grid;place-items:center;font-size:16px}
 .calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
 .calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
-.calc-person{display:flex;gap:20px;align-items:center}
+.calc-person{display:flex;gap:20px;align-items:center}.calc-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.calc-duo>div{min-width:0}@media (max-width:900px){.calc-duo{grid-template-columns:1fr;row-gap:40px}}
 .calc-av{flex:none;width:80px;height:80px;background:#deded9}
 .calc-person span span{display:block;color:#8c8c8c}
 .calc-open{overflow:hidden}
@@ -560,14 +560,11 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   </div>
   <a class="calc-btn" href="#ctaBlock" data-calc-send>отправить заявку</a>
 
-  <section class="calc-step">
-    <p class="calc-k">если считать пока рано</p>
-    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a>
-  </section>
-
-  <section class="calc-step">
-    <p class="calc-k">поговорить с&nbsp;человеком</p>
-    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div>
+  <section class="calc-step calc-duo">
+    <div><p class="calc-k">если считать пока рано</p>
+    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать презентацию</b><span>Портфолио, состав работ, витрина инсталляций и&nbsp;порядок цифр — в&nbsp;одном файле, который можно показать руководству. PDF, ____ МБ</span></span></a></div>
+    <div><p class="calc-k">поговорить с&nbsp;человеком</p>
+    <div class="calc-person"><span class="calc-av" aria-hidden="true"></span><span><b>Имя Фамилия</b><span>должность</span><span>+7 ___ ___-__-__</span></span></div></div>
   </section>
 </aside>
 <script>
@@ -649,6 +646,6 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   calc();
 })();
 </script>
-<script src="../nav.js?v=20261221-1050"></script>
+<script src="../nav.js?v=20261221-1055"></script>
 </body>
 </html>
