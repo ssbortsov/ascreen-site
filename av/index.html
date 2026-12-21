@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1100">
+<meta name="build" content="20261221-1105">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AV-интеграция — Ascreen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -409,7 +409,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 @media(min-width:901px){.mz-team+.tp{padding-top:80px}} /* заголовок команды → фото: 80px */
 </style>
-<script src="../wide.js?v=20261221-1100"></script>
+<script src="../wide.js?v=20261221-1105"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -458,7 +458,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261221-1100">
+<link rel="stylesheet" href="../calc/calc.css?v=20261221-1105">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -990,14 +990,13 @@ section.mz-build,section.mz-strip{background:#fff!important}
   <p class="calc-lead">Порядок цифр можно назвать сразу — по&nbsp;площади, глубине проработки и&nbsp;составу работ. Точный бюджет считается на&nbsp;проектировании.</p>
 
   <section class="calc-step">
-    <p class="calc-k">площадь</p>
+    <p class="calc-k">введите площадь вручную или выберите один из типовых вариантов</p>
     <div class="calc-area">
       <label class="calc-in"><input id="calcArea" type="number" value="400" min="10" step="10" inputmode="numeric" aria-label="Площадь, м²"><span>м²</span></label>
       <div class="calc-pre" role="group" aria-label="Быстрый выбор площади">
         <button type="button" data-a="150">150&nbsp;м²</button><button type="button" data-a="400">400&nbsp;м²</button><button type="button" data-a="700">700&nbsp;м²</button><button type="button" data-a="1500">1500&nbsp;м²</button>
       </div>
     </div>
-    <p class="calc-anote">Введите площадь вручную или выберите один из типовых вариантов.</p>
   </section>
 
   <section class="calc-step">
@@ -1249,6 +1248,6 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
    const need=208*k-over;if(need>=inner){nx.style.paddingTop='';sec.style.setProperty('padding-bottom',(need-inner)+'px','important')}else{sec.style.setProperty('padding-bottom','0px','important');const pt=parseFloat(getComputedStyle(nx).paddingTop)||0;nx.style.setProperty('padding-top',Math.max(0,pt-(inner-need))+'px','important')}};
   addEventListener('load',fit);addEventListener('resize',fit);fit()}}
 </script>
-<script src="../nav.js?v=20261221-1100"></script>
+<script src="../nav.js?v=20261221-1105"></script>
 </body>
 </html>
