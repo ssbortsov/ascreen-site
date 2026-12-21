@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1115">
+<meta name="build" content="20261221-1120">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AV-интеграция — Ascreen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -409,7 +409,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 @media(min-width:901px){.mz-team+.tp{padding-top:80px}} /* заголовок команды → фото: 80px */
 </style>
-<script src="../wide.js?v=20261221-1115"></script>
+<script src="../wide.js?v=20261221-1120"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -458,7 +458,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261221-1115">
+<link rel="stylesheet" href="../calc/calc.css?v=20261221-1120">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -838,7 +838,7 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-pi{flex:none;width:40px;height:52px;border:1px solid #101010;display:grid;place-items:center;font-size:16px}
 .calc-pres b,.calc-person b{display:block;font:400 20px/28px Inter,sans-serif}
 .calc-pres b+span{display:block;margin-top:4px;color:#8c8c8c;max-width:480px}
-.calc-person{display:flex;gap:20px;align-items:center}.calc-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.calc-duo>div{min-width:0}@media (max-width:900px){.calc-duo{grid-template-columns:1fr;row-gap:40px}}
+.calc-person{display:flex;gap:20px;align-items:center}.calc-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.calc-duo>div{min-width:0}@media (max-width:900px){.calc-duo{grid-template-columns:1fr;row-gap:24px}}
 .calc-av{flex:none;width:80px;height:80px;background:#deded9;object-fit:cover;display:block}.calc-person a{display:block;color:inherit;text-decoration:none;transition:color .3s}.calc-person a:hover{color:var(--red,#FF1D2E)}
 .calc-person span span{display:block;color:#8c8c8c}
 .calc-open{overflow:hidden}
@@ -1075,10 +1075,8 @@ section.mz-build,section.mz-strip{background:#fff!important}
   <a class="calc-btn" href="#ctaBlock" data-calc-send>отправить заявку</a>
 
   <section class="calc-step calc-duo">
-    <div><p class="calc-k">если считать пока рано</p>
-    <a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать портфолио</b><span>Презентация с&nbsp;портфолио, PDF</span></span></a></div>
-    <div><p class="calc-k">поговорить с&nbsp;человеком</p>
-    <div class="calc-person"><img class="calc-av" src="../img/team/fomichev.jpg" alt="Артём, менеджер" loading="lazy"><span><b>Артём</b><span>менеджер, ответит на&nbsp;все ваши вопросы</span><a href="tel:+74951330163">+7 (495) 133-01-63</a></span></div></div>
+    <div><a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать портфолио</b><span>Презентация с&nbsp;портфолио, PDF</span></span></a></div>
+    <div><div class="calc-person"><img class="calc-av" src="../img/team/fomichev.jpg" alt="Артём, менеджер" loading="lazy"><span><b>Артём</b><span>менеджер, ответит на&nbsp;все ваши вопросы</span><a href="tel:+74951330163">+7 (495) 133-01-63</a></span></div></div>
   </section>
 </aside>
 <script>
@@ -1248,6 +1246,6 @@ document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();
    const need=208*k-over;if(need>=inner){nx.style.paddingTop='';sec.style.setProperty('padding-bottom',(need-inner)+'px','important')}else{sec.style.setProperty('padding-bottom','0px','important');const pt=parseFloat(getComputedStyle(nx).paddingTop)||0;nx.style.setProperty('padding-top',Math.max(0,pt-(inner-need))+'px','important')}};
   addEventListener('load',fit);addEventListener('resize',fit);fit()}}
 </script>
-<script src="../nav.js?v=20261221-1115"></script>
+<script src="../nav.js?v=20261221-1120"></script>
 </body>
 </html>
