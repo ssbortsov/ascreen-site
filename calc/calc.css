@@ -13,6 +13,7 @@
 .calc-k span{margin-left:12px;color:#c4c4c4}
 
 .calc-area{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.calc-anote{margin:16px 0 0;font:400 14px/22px Inter,sans-serif;color:#8c8c8c}
 .calc-in{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #101010}
 .calc-in input{width:160px;border:0;padding:0 0 4px;background:none;color:#101010;font:400 40px/40px Inter,sans-serif;outline:none;-moz-appearance:textfield}
 .calc-in input::-webkit-inner-spin-button,.calc-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

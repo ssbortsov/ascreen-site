@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1020">
+<meta name="build" content="20261221-1030">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — кейсы по сценарию</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,7 +238,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .mz-form .mz-msg{align-self:flex-end;text-align:right}
 @media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 </style>
-<script src="../wide.js?v=20261221-1020"></script>
+<script src="../wide.js?v=20261221-1030"></script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -451,6 +451,7 @@ route();
 .calc-k span{margin-left:12px;color:#c4c4c4}
 
 .calc-area{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.calc-anote{margin:16px 0 0;font:400 14px/22px Inter,sans-serif;color:#8c8c8c}
 .calc-in{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #101010}
 .calc-in input{width:160px;border:0;padding:0 0 4px;background:none;color:#101010;font:400 40px/40px Inter,sans-serif;outline:none;-moz-appearance:textfield}
 .calc-in input::-webkit-inner-spin-button,.calc-in input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -569,9 +570,10 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
     <div class="calc-area">
       <label class="calc-in"><input id="calcArea" type="number" value="400" min="10" step="10" inputmode="numeric" aria-label="Площадь, м²"><span>м²</span></label>
       <div class="calc-pre" role="group" aria-label="Быстрый выбор площади">
-        <button type="button" data-a="150">150</button><button type="button" data-a="400">400</button><button type="button" data-a="700">700</button><button type="button" data-a="1500">1500</button>
+        <button type="button" data-a="150">150&nbsp;м²</button><button type="button" data-a="400">400&nbsp;м²</button><button type="button" data-a="700">700&nbsp;м²</button><button type="button" data-a="1500">1500&nbsp;м²</button>
       </div>
     </div>
+    <p class="calc-anote">Введите площадь вручную или выберите один из типовых вариантов.</p>
   </section>
 
   <section class="calc-step">
@@ -713,6 +715,6 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   calc();
 })();
 </script>
-<script src="../nav.js?v=20261221-1020"></script>
+<script src="../nav.js?v=20261221-1030"></script>
 </body>
 </html>
