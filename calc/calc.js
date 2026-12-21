@@ -43,12 +43,35 @@
     const a=parseInt(area.value,10)||0;
     pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
     const n=prods.filter(p=>p.classList.contains('on')).length;
-    box.querySelector('#calcHint').textContent=n?`площадь ${a} м², класс ${['S','M','L','XL'][ct]}, выбрано разделов: ${n}. Цены подставляются позже — структура готова.`:'Выберите хотя бы один раздел.';
+    /* итог: разовые разделы (концепция, проектирование, реализация) × площадь, диапазон −15% / +20%; сервис отдельно, в год */
+    const on=prods.map(p=>p.classList.contains('on')),pr=i=>i===0?PR[0][cd][ct]:PR[i][ct];
+    const once=[0,1,2].filter(i=>on[i]).reduce((s,i)=>s+pr(i)*a,0),svc=on[3]?pr(3)*a:0;
+    const M=v=>v>=1e6?String(Math.round(v/1e5)/10).replace('.',',')+'\u00a0млн':Math.round(v/1e3)+'\u00a0тыс.';
+    const val=box.querySelector('.calc-val');
+    if(val)val.textContent=once?`от ${M(once*.85)} до ${M(once*1.2)} ₽`:(svc?`${M(svc)} ₽ в год`:'—');
+    const names=['концепция ('+(cd?'полная':'эскизная')+')','проектирование','реализация','сервис'].filter((_,i)=>on[i]&&!(i===3&&once));
+    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(once&&svc?`; сервис — ${M(svc)} ₽ в год`:'');
+    box.querySelector('#calcHint').textContent=n?sum:'Выберите хотя бы один раздел.';
+    box.dataset.sum=n?sum+(once?`. Порядок бюджета: от ${M(once*.85)} до ${M(once*1.2)} ₽`:''):'';
   };
   tiers.forEach((b,i)=>b.addEventListener('click',()=>{ct=i;calc()}));
   depth.forEach((b,i)=>b.addEventListener('click',()=>{cd=i;calc()}));
   pres.forEach(b=>b.addEventListener('click',()=>{area.value=b.dataset.a;calc()}));
   area.addEventListener('input',calc);
+
+  /* «отправить заявку»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
+  const sendBtn=box.querySelector('[data-calc-send]');
+  sendBtn&&sendBtn.addEventListener('click',e=>{
+    const f=document.getElementById('mzForm')||document.querySelector('#ctaBlock form'),blk=document.getElementById('ctaBlock');
+    if(!f||!blk)return;e.preventDefault();
+    let h=f.querySelector('input[name=calc]');if(!h){h=document.createElement('input');h.type='hidden';h.name='calc';f.prepend(h)}
+    h.value=box.dataset.sum||'';
+    let note=f.querySelector('.calc-att');if(!note){note=document.createElement('p');note.className='calc-att';f.prepend(note)}
+    note.textContent=h.value?'К заявке приложен расчёт: '+h.value+'.':'';
+    shut();
+    setTimeout(()=>{const l=L();if(l&&l.scrollTo)l.scrollTo(blk,{offset:-80});else blk.scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>{const n=f.querySelector('input[name=name]');n&&n.focus({preventScroll:true})},900)},450);
+  });
   prods.forEach(p=>{
     const c=p.querySelector('.calc-chk'),m=p.querySelector('.calc-more');
     c.addEventListener('click',()=>{c.setAttribute('aria-pressed',p.classList.toggle('on'));calc()});
