@@ -29,12 +29,16 @@
     '<b>примеры:</b> «Вселенная воды» — 1500&nbsp;м², музей «Газпром трансгаз Томск», экспозиция «История денег»'];
   const DEPTH=['Эскизная — 30 позиций: идея, структура, зонирование, стайлборд, перечень инсталляций, 3D.','Полная — 90 позиций: плюс партитура, развёртки, состав каждой инсталляции, контент и&nbsp;координация со&nbsp;зданием.'];
   let ct=1,cd=0;
+  /* ориентировочные цены за м² по классам S/M/L/XL (заглушки для проверки, заменить на утверждённые) */
+  const PR=[[[6000,4500,3500,2800],[11000,8000,6500,5000]],[9000,7000,5500,4500],[220000,180000,150000,120000],[6000,4500,3500,2800]];
+  const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
   const tiers=[...box.querySelectorAll('[data-t]')],prods=[...box.querySelectorAll('.calc-prod')],
     area=box.querySelector('#calcArea'),pres=[...box.querySelectorAll('[data-a]')],depth=[...box.querySelectorAll('[data-d]')];
   const calc=()=>{
     tiers.forEach((b,i)=>b.setAttribute('aria-checked',i===ct));
     box.querySelector('#calcEx').innerHTML=EX[ct];
     box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
+    box.querySelectorAll('.calc-prod').forEach((p,i)=>{const s=p.querySelector('.calc-pr');if(!s||!PR[i])return;const v=i===0?PR[0][cd][ct]:PR[i][ct];s.textContent=fmt(v)+' ₽/м²'+(i===3?' в год':'')});
     depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
     const a=parseInt(area.value,10)||0;
     pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));

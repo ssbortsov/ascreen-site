@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261221-1015">
+<meta name="build" content="20261221-1020">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — создание музеев и экспозиций</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +410,7 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
 .mz-cost .mz-h{grid-template-columns:1fr!important;row-gap:24px}@media(min-width:901px){.mz-cost .mz-h>p{max-width:calc(608.89 * var(--k) + 40px)!important}.mz-cost #mzCostH{white-space:nowrap}} /* «стоимость»: заголовок в строку, лид под ним */
 </style>
-<script src="../wide.js?v=20261221-1015"></script>
+<script src="../wide.js?v=20261221-1020"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -459,7 +459,7 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261221-1015">
+<link rel="stylesheet" href="../calc/calc.css?v=20261221-1020">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -851,8 +851,8 @@ document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault(
 .calc-tiers b{font:400 40px/40px Inter,sans-serif;margin-bottom:12px}
 .calc-tiers span{color:#8c8c8c;transition:color .3s}
 .calc-tiers button:hover{background:#f4f4f2!important}
-.calc-tiers button[aria-checked="true"]{background:#101010!important;color:#fff!important}
-.calc-tiers button[aria-checked="true"] span{color:rgba(255,255,255,.7)}
+.calc-tiers button[aria-checked="true"]{background:var(--red,#FF1D2E)!important;border-color:var(--red,#FF1D2E)!important;color:#fff!important}
+.calc-tiers button[aria-checked="true"] span{color:rgba(255,255,255,.8)}
 .calc-ex{margin:16px 0 0;min-height:44px;color:#8c8c8c}
 .calc-ex b{font-weight:500;color:#101010}
 
@@ -1122,12 +1122,16 @@ section.mz-build,section.mz-strip{background:#fff!important}
     '<b>примеры:</b> «Вселенная воды» — 1500&nbsp;м², музей «Газпром трансгаз Томск», экспозиция «История денег»'];
   const DEPTH=['Эскизная — 30 позиций: идея, структура, зонирование, стайлборд, перечень инсталляций, 3D.','Полная — 90 позиций: плюс партитура, развёртки, состав каждой инсталляции, контент и&nbsp;координация со&nbsp;зданием.'];
   let ct=1,cd=0;
+  /* ориентировочные цены за м² по классам S/M/L/XL (заглушки для проверки, заменить на утверждённые) */
+  const PR=[[[6000,4500,3500,2800],[11000,8000,6500,5000]],[9000,7000,5500,4500],[220000,180000,150000,120000],[6000,4500,3500,2800]];
+  const fmt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
   const tiers=[...box.querySelectorAll('[data-t]')],prods=[...box.querySelectorAll('.calc-prod')],
     area=box.querySelector('#calcArea'),pres=[...box.querySelectorAll('[data-a]')],depth=[...box.querySelectorAll('[data-d]')];
   const calc=()=>{
     tiers.forEach((b,i)=>b.setAttribute('aria-checked',i===ct));
     box.querySelector('#calcEx').innerHTML=EX[ct];
     box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
+    box.querySelectorAll('.calc-prod').forEach((p,i)=>{const s=p.querySelector('.calc-pr');if(!s||!PR[i])return;const v=i===0?PR[0][cd][ct]:PR[i][ct];s.textContent=fmt(v)+' ₽/м²'+(i===3?' в год':'')});
     depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
     const a=parseInt(area.value,10)||0;
     pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
@@ -1193,6 +1197,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on')
 document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();close();const f=document.getElementById('ctaBlock');if(f)setTimeout(()=>{try{lenis?lenis.scrollTo(f,{duration:1.2}):f.scrollIntoView({behavior:'smooth'})}catch(_){f.scrollIntoView()}},300)});
 })();
 </script>
-<script src="../nav.js?v=20261221-1015"></script>
+<script src="../nav.js?v=20261221-1020"></script>
 </body>
 </html>
