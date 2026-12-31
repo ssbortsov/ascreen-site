@@ -1,4 +1,4 @@
-window.ASCREEN_BUILD='20261231-0950'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+window.ASCREEN_BUILD='20261231-1000'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
 /* На dev заявка проверяется только внутри браузера. */
 (()=>{
   const form=document.querySelector('#ctaBlock form#mzForm[method="dialog"]');
@@ -333,10 +333,17 @@ html.mopen{overflow:hidden}
     '.ar path{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:butt;stroke-linejoin:miter}'+
     'html body .tp-r .pv::after,html body .tch-cs a::after{content:"";width:.86em;height:.86em;vertical-align:-.08em;background:currentColor;'+
     '-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat}'+
-    'html body .tp-r .pv::after{--ar:'+svgURL(0)+';display:inline-block}html body .tch-cs a::after{--ar:'+svgURL(-45)+';display:inline-block}';
+    'html body .tp-r .pv::after{--ar:'+svgURL(0)+';display:inline-block}html body .tch-cs a::after{--ar:'+svgURL(0)+';display:inline-block;transform:rotate(-45deg);transition:transform .3s,color .3s}'+
+    /* ссылки со стрелкой ↗: ховер/фокус/нажатие — текст красный, стрелка поворачивается в → */
+    '.ar-ne{transform:rotate(-45deg);transition:transform .3s}.ar-c,html body .tch-cs a{transition:color .3s,opacity .3s}'+
+    'html body :is(a,button):is(:hover,:focus-visible,:active) .ar-c,html body :is(a,button).ar-c:is(:hover,:focus-visible,:active),html body .tch-cs a:is(:hover,:focus-visible,:active),html body .tch-cs a:is(:hover,:focus-visible,:active)::after{color:var(--red,#FF1D2E)}'+
+    'html body a.ar-c.ar-c:is(:hover,:focus-visible,:active),html body a:has(.ar-c):has(.ar-c):is(:hover,:focus-visible,:active),html body .tch-cs a:is(:hover,:focus-visible,:active){opacity:1}'+
+    'html body :is(a,button):is(:hover,:focus-visible,:active) .ar-c>.ar-ne,html body :is(a,button).ar-c:is(:hover,:focus-visible,:active)>.ar-ne,html body .tch-cs a:is(:hover,:focus-visible,:active)::after{transform:rotate(0)}';
   document.head.appendChild(css);
   const mk=ch=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ar');s.setAttribute('viewBox','0 0 16 16');s.setAttribute('aria-hidden','true');
-    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P);if(ROT[ch])p.setAttribute('transform','rotate('+ROT[ch]+' 8 8)');s.appendChild(p);return s};
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',P);if(ch==='↗')s.classList.add('ar-ne');else if(ROT[ch])p.setAttribute('transform','rotate('+ROT[ch]+' 8 8)');s.appendChild(p);return s};
+  const BTN='.btn-o,.calc-btn,.btn,[class*="btn-"]';
+  const mark=()=>document.querySelectorAll('.ar-ne').forEach(v=>{const t=v.closest('a,button');if(!t||t.matches(BTN))return;v.parentElement.classList.add('ar-c')});
   const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|svg|NOSCRIPT|TITLE)$/i;
   function fix(root){
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const e=n.parentElement;if(!e||!RX.test(n.data))return 2;
@@ -344,7 +351,7 @@ html.mopen{overflow:hidden}
     const list=[];let n;while(n=w.nextNode())list.push(n);
     list.forEach(n=>{const f=document.createDocumentFragment();n.data.split(/([←→↑↓↗])/).forEach(t=>{if(!t)return;f.appendChild(ROT[t]!==undefined?mk(t):document.createTextNode(t))});n.replaceWith(f)});
   }
-  const go=()=>fix(document.body);
+  const go=()=>{fix(document.body);mark()};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
   let t;new MutationObserver(ms=>{if(ms.some(m=>m.type==='characterData'?RX.test(m.target.data):[...m.addedNodes].some(x=>RX.test(x.textContent||''))))
     {clearTimeout(t);t=setTimeout(go,30)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
