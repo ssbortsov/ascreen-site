@@ -1,4 +1,4 @@
-window.ASCREEN_BUILD='20261231-1035'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+window.ASCREEN_BUILD='20261231-1045'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
 /* На dev заявка проверяется только внутри браузера. */
 (()=>{
   const form=document.querySelector('#ctaBlock form#mzForm[method="dialog"]');
@@ -119,11 +119,11 @@ html.mopen .mnu{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path
 .calc.on{clip-path:inset(0 0 0 0);transition:clip-path .8s var(--io,cubic-bezier(.76,0,.24,1))!important}
 html.mopen .mnu li a{transform:none;transition-delay:calc(.25s + var(--i) * 50ms),0s}
 .mnu li a:hover{color:#101010}
-.mnu li a[aria-current]{color:rgba(255,255,255,.6)}
+.mnu li a[aria-current]{color:var(--on-dark-mute)}
 .mnu .mc{position:absolute;left:20px;bottom:20px;width:calc(var(--ct,42.5vw) - 44px);display:grid;gap:12px;opacity:0;transition:opacity .6s .5s}
 .mnu .mc a{color:#fff;text-decoration:none;font:400 clamp(18px,1.67vw,24px)/32px Inter,sans-serif;transition:opacity .3s}
 .mnu .mc a:hover{opacity:.55}
-.mnu .mc span{color:rgba(255,255,255,.6)}
+.mnu .mc span{color:var(--on-dark-mute)}
 .mnu .ms{position:absolute;left:var(--ct,42.5vw);bottom:20px;display:flex;gap:24px;opacity:0;transition:opacity .6s .5s}
 .mnu .ms a{color:#fff;text-decoration:none;transition:opacity .3s}.mnu .ms a:hover{opacity:.55}
 html.mopen .mnu .mc,html.mopen .mnu .ms{opacity:1}
