@@ -1,0 +1,54 @@
+/* Типографическая шкала Ascreen — 10 стилей, высоты строк в px.
+   Подключается последним в <head> каждой страницы и перекрывает разовые размеры.
+   Шире 1600 px размеры масштабирует wide.js. */
+
+/* ── компьютер (от 901 px) ── */
+@media (min-width:901px){
+  /* H1 100/90 */
+  html body .t100,html body .cs-t{font-size:100px!important;line-height:90px!important;letter-spacing:-.03em!important}
+  /* цифры 90/90 */
+  html body .av-st-n,html body .ab-geo-w{font-size:90px!important;line-height:90px!important;letter-spacing:-.02em!important}
+  /* H2 60/60 */
+  html body .t60,html body .reel-h,html body .fq-l>h2,html body .nw-hd>h2,html body section.aw>h2,html body section.prs>h2{font-size:60px!important;line-height:60px!important;letter-spacing:0!important}
+  /* t40 40/48 */
+  html body .t40,html body .calc-h,html body .tp-i>button,html body .pre-num,html body .r6 a.big,html body .t>h2,html body a.card>h2,
+  html body figure.pull>blockquote,html body .av-cl-a>span,html body .ab-big{font-size:40px!important;line-height:48px!important;letter-spacing:0!important}
+  html body .calc-val,html body .calc-in input,html body .calc-tiers b{font-size:40px!important;line-height:40px!important}
+  /* t32 32/40 */
+  html body .mz-tr-t{font-size:32px!important;line-height:40px!important}
+  /* t24 24/32 */
+  html body .t24,html body .fq-acc summary,html body .mz-acc summary,html body .f9-con a,html body .mnu .mc a,html body .addr,html body section.qa>h2,html body .pr-t{font-size:24px!important;line-height:32px!important}
+  /* t20 20/28 */
+  html body .t20,html body .t20 li,html body a>h3,html body .pr-nav>button,html body .reel-side>p,html body .txt>p{font-size:20px!important;line-height:28px!important}
+  /* t16 16/24 */
+  html body .mz-lede p,html body .mz-tr-d{font-size:16px!important;line-height:24px!important}
+  /* лиды страниц → t24 */
+  html body p.lede,html body p.lead{font-size:24px!important;line-height:32px!important}
+}
+
+/* ── телефон (до 900 px) ── */
+@media (max-width:900px){
+  html body .t100,html body .cs-t{font-size:40px!important;line-height:40px!important;letter-spacing:-.03em!important}
+  html body .av-st-n,html body .ab-geo-w{font-size:48px!important;line-height:48px!important;letter-spacing:-.02em!important}
+  html body .t60,html body .reel-h,html body .fq-l>h2,html body .nw-hd>h2,html body section.aw>h2,html body section.prs>h2{font-size:36px!important;line-height:36px!important;letter-spacing:0!important}
+  html body .t40,html body .calc-h,html body .tp-i>button,html body .pre-num,html body .r6 a.big,html body .t>h2,html body a.card>h2,
+  html body figure.pull>blockquote,html body .av-cl-a>span,html body .ab-big{font-size:26px!important;line-height:32px!important;letter-spacing:0!important}
+  html body .calc-val,html body .calc-in input,html body .calc-tiers b{font-size:26px!important;line-height:32px!important}
+  html body .mz-tr-t{font-size:24px!important;line-height:32px!important}
+  html body .t24,html body .fq-acc summary,html body .mz-acc summary,html body .f9-con a,html body .mnu .mc a,html body .addr,html body section.qa>h2,html body .pr-t{font-size:20px!important;line-height:28px!important}
+  html body .t20,html body a>h3,html body .pr-nav>button{font-size:20px!important;line-height:28px!important}
+  html body .mz-lede p,html body .mz-tr-d{font-size:16px!important;line-height:24px!important}
+  /* разовые мобильные размеры → шкала */
+  html body h1.split,html body h2.cs-intro,html body h2.cur-title{font-size:40px!important;line-height:40px!important}
+  html body h2.split{font-size:36px!important;line-height:36px!important}
+  html body .ab-num li>b,html body .ab-num li>b>i{font-size:48px!important;line-height:48px!important}
+  html body .tl-head>h3,html body .st-head>h3,html body .chead>p.lede{font-size:26px!important;line-height:32px!important}
+  html body p.lede,html body p.lead,html body .hist-lead,html body .nflt button{font-size:20px!important;line-height:28px!important}
+  html body .txt>p,html body .reel-side>p,html body .st-desc,html body .fq-acc details>p,html body details>p{font-size:16px!important;line-height:24px!important}
+}
+
+/* t14 Medium 14/22 — интерфейс; разовые 14/17,5 и 14/18, трекинг — к базе */
+html body .push-t,html body .mz-col-h .t14,html body .hist-hint,html body .pr-s{font-size:14px!important;line-height:22px!important;letter-spacing:0!important;font-weight:500!important}
+/* t12 Medium 12/16 — мелкие подписи; надстрочные номера 12/12 */
+html body .av-cl-pj,html body .push-sw>button,html body .push-r,html body .push-d{font-size:12px!important;line-height:16px!important;font-weight:500!important}
+html body .av-cl-a sup,html body button>sup{font-size:12px!important;line-height:12px!important;font-weight:500!important}
