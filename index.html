@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="build" content="20261231-1030">
+<meta name="build" content="20261231-1035">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — главная (плавный скролл)</title>
 <link rel="preload" as="image" href="img/hero-v2-poster.jpg" fetchpriority="high">
@@ -312,7 +312,7 @@ a.aw-a{cursor:pointer}
 .nw-c h3{margin:20px 0 0;font:400 18px/24px Inter,sans-serif}
 .nw-cut{margin:12px 0 0;font:500 14px/22px Inter,sans-serif;color:#8c8c8c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nw-m{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font:500 14px/22px Inter,sans-serif}.nw-m time{color:#8c8c8c}.nw-m span{color:#101010}
-.nw-rd{display:inline-flex;align-items:center;gap:8px}.nw-rd i{width:11px;height:11px;transition:transform .3s}.nw-rd svg{display:block;width:100%;height:100%;fill:currentColor}.nw-c a:hover .nw-rd i{transform:translate(2px,-2px)}
+.nw-rd{display:inline}
 @media(max-width:900px){.nw{padding:100px 0}.nw-c{flex-basis:72vw}.nw-all{position:static}}
 /* ---- пресса о нас: 4 карточки на светло-сером фоне, листаются стрелками по одной ---- */
 .prs{position:relative;z-index:2;background:#f2f2f0;padding:160px var(--g) 160px;overflow:hidden}
@@ -321,8 +321,8 @@ a.aw-a{cursor:pointer}
 .pr-c{position:relative;flex:0 0 calc((100% - 72px) / 4);height:300px;box-sizing:border-box;padding:28px;background:#fff;color:#101010;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
 .pr-c:hover{background:#fafaf9}
 .pr-s{font:500 16px/22px Inter,sans-serif;padding-right:32px}
-.pr-ar{position:absolute;top:30px;right:28px;width:11px;height:11px;transition:transform .3s}.pr-ar svg{display:block;width:100%;height:100%;fill:currentColor}
-.pr-c:hover .pr-ar{transform:translate(2px,-2px)}
+.pr-ar{position:absolute;top:28px;right:28px;font:400 16px/22px Inter,sans-serif;font-style:normal}
+
 .pr-b{display:flex;flex-direction:column;gap:12px}
 .pr-b time{font:500 14px/22px Inter,sans-serif;color:#8c8c8c}
 .pr-t{font:400 22px/28px Inter,sans-serif}
@@ -444,7 +444,7 @@ a.aw-a{cursor:pointer}
   .hdr,.cta{opacity:1;transition:none}
 }
 </style>
-<script src="wide.js?v=20261231-1030"></script>
+<script src="wide.js?v=20261231-1035"></script>
 <style id="mob">/* ===== мобильная версия главной (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -528,7 +528,7 @@ html{overflow-x:clip}
 .mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
 </style>
 <script src="/dev-stat/events.js" defer referrerpolicy="no-referrer"></script>
-<link rel="stylesheet" href="type.css?v=20261231-1030">
+<link rel="stylesheet" href="type.css?v=20261231-1035">
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true">
@@ -734,24 +734,24 @@ html{overflow-x:clip}
 <section class="nw" id="nw" aria-labelledby="nwH">
   <div class="nw-hd"><h2 id="nwH">новости</h2><a class="nw-all" href="novosti/index.html">все новости →</a></div>
   <div class="nw-vp" id="nwVp"><div class="nw-t" id="nwT">
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="novosti/img/n1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Как заводской музей перевернул представление о корпоративной культуре и стал магнитом для новых специалистов</h3><p class="nw-cut">Как ИВЦ «Электроприбора» за девять месяцев изменил корпоративную культуру завода. Центр стал точкой притяжения для школ и вузов и помог привлечь молодых специалистов.</p><div class="nw-m"><time>4 июня 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="novosti/img/o1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</h3><p class="nw-cut">В Новом Уренгое готовятся к созданию Музея газа по инициативе губернатора ЯНАО, экспозицию разрабатывает Ascreen. Открытие запланировано на середину 2026 года, к 50-летию города.</p><div class="nw-m"><time>29 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="novosti/img/o2.jpg" alt="" loading="lazy" draggable="false"></div><h3>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</h3><p class="nw-cut">В число номинантов вошли музей ВК «Факел Ямал» в Новом Уренгое и информационно-выставочный центр завода «Электроприбор» в Тамбове. Итоги премии объявят осенью.</p><div class="nw-m"><time>16 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="novosti/img/o3.jpg" alt="" loading="lazy" draggable="false"></div><h3>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</h3><p class="nw-cut">В «Левашовском хлебозаводе» открылась бесплатная экспозиция о блокаде Ленинграда. Видеомэппинг, архивы и звук показывают, как за годы блокады исчезли 3442 жителя соседних домов.</p><div class="nw-m"><time>7 мая 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="kejsy/img/spbgu.jpg" alt="" loading="lazy" draggable="false"></div><h3>AV-эволюция 2025 в современных мультимедийных пространствах</h3><p class="nw-cut">Виталий Морачевский подводит итоги выставки InfoComm China 2025. Главные тренды — качество и энергоэффективность LED-экранов и ИИ в AV-продуктах.</p><div class="nw-m"><time>24 апреля 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="kejsy/img/nazarbaev.jpg" alt="" loading="lazy" draggable="false"></div><h3>Эксперт Ascreen о будущем медиа: как VR-телеприсутствие, ИИ-контент и 3D-сканирование заменят реальность</h3><p class="nw-cut">Андрей Клавдиев — о трендах выставки CPS 2025: ИИ-контенте, VR-телеприсутствии и 3D-сканировании. Технологии сокращают сроки и бюджеты, но рынку не хватает специалистов.</p><div class="nw-m"><time>7 апреля 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
-    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="novosti/img/fakel.jpg" alt="" loading="lazy" draggable="false"></div><h3>В Новом Уренгое открылся первый в России музей волейбола с виртуальными симуляторами и цифровым интерактивом</h3><p class="nw-cut">Во Дворце спорта «Звездный» открылся музей ВК «Факел Ямал» площадью 211 м². Посетители могут отработать удар нападающего и сыграть матч против цифрового двойника.</p><div class="nw-m"><time>11 марта 2025</time><span class="nw-rd">читать<i><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i></span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="novosti/img/n1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Как заводской музей перевернул представление о корпоративной культуре и стал магнитом для новых специалистов</h3><p class="nw-cut">Как ИВЦ «Электроприбора» за девять месяцев изменил корпоративную культуру завода. Центр стал точкой притяжения для школ и вузов и помог привлечь молодых специалистов.</p><div class="nw-m"><time>4 июня 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="novosti/img/o1.jpg" alt="" loading="lazy" draggable="false"></div><h3>Самый современный Музей газа в мире начнут создавать в Новом Уренгое</h3><p class="nw-cut">В Новом Уренгое готовятся к созданию Музея газа по инициативе губернатора ЯНАО, экспозицию разрабатывает Ascreen. Открытие запланировано на середину 2026 года, к 50-летию города.</p><div class="nw-m"><time>29 мая 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="novosti/img/o2.jpg" alt="" loading="lazy" draggable="false"></div><h3>Проекты Ascreen стали номинантами VII Национальной премии «Корпоративный музей»</h3><p class="nw-cut">В число номинантов вошли музей ВК «Факел Ямал» в Новом Уренгое и информационно-выставочный центр завода «Электроприбор» в Тамбове. Итоги премии объявят осенью.</p><div class="nw-m"><time>16 мая 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="novosti/img/o3.jpg" alt="" loading="lazy" draggable="false"></div><h3>«Блокадный мемориал»: камерная инсталляция, погружающая в трагедию через технологии и память</h3><p class="nw-cut">В «Левашовском хлебозаводе» открылась бесплатная экспозиция о блокаде Ленинграда. Видеомэппинг, архивы и звук показывают, как за годы блокады исчезли 3442 жителя соседних домов.</p><div class="nw-m"><time>7 мая 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:16/9"><img src="kejsy/img/spbgu.jpg" alt="" loading="lazy" draggable="false"></div><h3>AV-эволюция 2025 в современных мультимедийных пространствах</h3><p class="nw-cut">Виталий Морачевский подводит итоги выставки InfoComm China 2025. Главные тренды — качество и энергоэффективность LED-экранов и ИИ в AV-продуктах.</p><div class="nw-m"><time>24 апреля 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:4/5"><img src="kejsy/img/nazarbaev.jpg" alt="" loading="lazy" draggable="false"></div><h3>Эксперт Ascreen о будущем медиа: как VR-телеприсутствие, ИИ-контент и 3D-сканирование заменят реальность</h3><p class="nw-cut">Андрей Клавдиев — о трендах выставки CPS 2025: ИИ-контенте, VR-телеприсутствии и 3D-сканировании. Технологии сокращают сроки и бюджеты, но рынку не хватает специалистов.</p><div class="nw-m"><time>7 апреля 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
+    <article class="nw-c"><a href="news/index.html" draggable="false"><div class="nw-im" style="aspect-ratio:1/1"><img src="novosti/img/fakel.jpg" alt="" loading="lazy" draggable="false"></div><h3>В Новом Уренгое открылся первый в России музей волейбола с виртуальными симуляторами и цифровым интерактивом</h3><p class="nw-cut">Во Дворце спорта «Звездный» открылся музей ВК «Факел Ямал» площадью 211 м². Посетители могут отработать удар нападающего и сыграть матч против цифрового двойника.</p><div class="nw-m"><time>11 марта 2025</time><span class="nw-rd">читать ↗</span></div></a></article>
   </div></div>
 </section>
 
 <section class="prs" id="prs" aria-labelledby="prsH">
   <h2 id="prsH">пресса о нас</h2>
   <div class="pr-vp"><div class="pr-t-" id="prT">
-    <a class="pr-c" href="https://www.sostav.ru/publication/skolko-stoit-sdelat-svoj-muzej-i-zachem-eto-korporatsiyam-82000.html" target="_blank" rel="noopener"><span class="pr-s">Sostav</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>26 февраля 2026</time><span class="pr-t">Сколько стоит сделать свой музей и зачем это корпорациям</span></span></a>
-    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>17 апреля 2018</time><span class="pr-t">Ascreen оборудовала университет Крыма интерактивным центром проектного обучения</span></span></a>
-    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>19 февраля 2018</time><span class="pr-t">Ascreen объявила об открытии новой экспозиции в ММК «Победа» на острове Сахалин</span></span></a>
-    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>26 января 2018</time><span class="pr-t">Ascreen оснастила мультимедийными комплексами «Водную академию»</span></span></a>
-    <a class="pr-c" href="https://www.dp.ru/a/2017/11/01/ProIntegration_Awards_201" target="_blank" rel="noopener"><span class="pr-s">Деловой Петербург</span><i class="pr-ar"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></i><span class="pr-b"><time>1 ноября 2017</time><span class="pr-t">Два проекта Ascreen получили ProIntegration Awards: Музей денег и конференц-зал ЦОИ Балаковской АЭС</span></span></a>
+    <a class="pr-c" href="https://www.sostav.ru/publication/skolko-stoit-sdelat-svoj-muzej-i-zachem-eto-korporatsiyam-82000.html" target="_blank" rel="noopener"><span class="pr-s">Sostav</span><i class="pr-ar" aria-hidden="true">↗</i><span class="pr-b"><time>26 февраля 2026</time><span class="pr-t">Сколько стоит сделать свой музей и зачем это корпорациям</span></span></a>
+    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar" aria-hidden="true">↗</i><span class="pr-b"><time>17 апреля 2018</time><span class="pr-t">Ascreen оборудовала университет Крыма интерактивным центром проектного обучения</span></span></a>
+    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar" aria-hidden="true">↗</i><span class="pr-b"><time>19 февраля 2018</time><span class="pr-t">Ascreen объявила об открытии новой экспозиции в ММК «Победа» на острове Сахалин</span></span></a>
+    <a class="pr-c" href="https://cnews.ru/link/b18455" target="_blank" rel="noopener"><span class="pr-s">CNews</span><i class="pr-ar" aria-hidden="true">↗</i><span class="pr-b"><time>26 января 2018</time><span class="pr-t">Ascreen оснастила мультимедийными комплексами «Водную академию»</span></span></a>
+    <a class="pr-c" href="https://www.dp.ru/a/2017/11/01/ProIntegration_Awards_201" target="_blank" rel="noopener"><span class="pr-s">Деловой Петербург</span><i class="pr-ar" aria-hidden="true">↗</i><span class="pr-b"><time>1 ноября 2017</time><span class="pr-t">Два проекта Ascreen получили ProIntegration Awards: Музей денег и конференц-зал ЦОИ Балаковской АЭС</span></span></a>
   </div></div>
   <div class="pr-nav"><button type="button" id="prPrev" aria-label="Назад">←</button><button type="button" id="prNext" aria-label="Дальше">→</button><span id="prN">1 / 5</span></div>
 </section>
@@ -798,7 +798,7 @@ html{overflow-x:clip}
   <h2 class="cur-title" id="curTitle" data-split="ch">наша команда</h2>
 </div>
 
-<script src="lenis.min.js?v=20261231-1030"></script>
+<script src="lenis.min.js?v=20261231-1035"></script>
 <script>
 {
 /* Медиа: подставь сюда пути к файлам (jpg/png/mp4). null — заглушка. */
@@ -1833,6 +1833,6 @@ document.getElementById('down').addEventListener('click',()=>{
   const chk=()=>box.classList.toggle('gone',scrollY>innerHeight*.25);addEventListener('scroll',chk,{passive:true});chk();
 })();
 </script>
-<link rel="stylesheet" href="calc/calc.css?v=20261231-1030"><script src="calc/calc.js?v=20261231-1030"></script><script src="nav.js?v=20261231-1030"></script>
+<link rel="stylesheet" href="calc/calc.css?v=20261231-1035"><script src="calc/calc.js?v=20261231-1035"></script><script src="nav.js?v=20261231-1035"></script>
 </body>
 </html>
