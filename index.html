@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru" class="loading">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="build" content="20261231-0830">
+<meta name="build" content="20261231-0915">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — главная (плавный скролл)</title>
+<link rel="preload" as="image" href="img/hero-v2-poster.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -175,7 +177,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hist-built .reel-side{left:calc(100% * 2 / 3 + 7px);top:calc(543 / 900 * 100%)}
 /* перебивка (Frame 121): крупное фото на всю высоту, внутри — параллакс по скроллу */
 .hist-break{flex:none;width:calc(947 / 1440 * 100vw);height:100%;position:relative;overflow:hidden;margin-right:calc(237 / 1440 * 100vw);background:#101010}
-.hist-break i{position:absolute;top:0;bottom:0;left:-10%;right:-10%;background:url('img/break.jpg') center/cover no-repeat;will-change:transform}
+.hist-break i{position:absolute;top:0;bottom:0;left:-10%;right:-10%;background:var(--break-image,none) center/cover no-repeat;will-change:transform}
 /* после ленты — крупное фото (Frame 122), затем оно сжимается в первый кадр волны (Frame 123) */
 .hist-door{flex:none;width:100vw;height:100%;position:relative;overflow:hidden;background:#101010}
 .hist-door i,.wv-frame i{position:absolute;top:0;bottom:0;left:-10%;right:-10%;background:url('img/wave/door.jpg') center/cover no-repeat;will-change:transform}
@@ -196,25 +198,53 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hist-dot{position:absolute;left:0;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);opacity:0;z-index:2;transition:opacity .4s}
 .hist-dot.placed{opacity:1}
 .hist-hint{position:absolute;left:20px;bottom:24px;color:#8c8c8c;letter-spacing:-.03em}
-.tl{--cw:380px;flex:none;width:var(--cw);height:100%;position:relative;border-left:1px solid #eaeaea}
-.tl.wide{width:var(--cw)}
-/* Timeline Card по Figma: контент с 112 сверху, ширина 332; заголовок 40/40, описание через 12, логотип через 40 */
-.tl-text{position:absolute;left:24px;top:112px;width:min(332px,calc(100% - 48px))}
-.tl-head{margin-bottom:12px}
-.tl h3{margin:0;font:400 clamp(28px,2.78vw,40px)/1 Inter,sans-serif}
-.tl-logo{margin-top:40px;width:80px;height:40px;display:grid;place-items:center;border:1px dashed #eaeaea;color:#8c8c8c;font:500 14px/22px Inter,sans-serif}
-.tl-logo img{max-width:100%;max-height:100%;display:block}
-.tl-desc{max-width:266px;color:#101010;font:500 14px/22px Inter,sans-serif}
-.tl-ill{position:absolute;left:1px;height:178px;max-width:calc(100% - 2px);bottom:calc(var(--axis) + 24px);opacity:0;transform:translateY(24px);transition:opacity 1s var(--p3),transform 1.2s var(--p3)}
-.tl-ill img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:left bottom}
-.tl.on .tl-ill{opacity:1;transform:none;transition-delay:.15s}
+#hist .tl{--cw:420px;flex:none;width:var(--cw);height:100%;position:relative;border-left:1px solid #eaeaea}
+#hist .tl.wide{width:var(--cw)}
+#hist .tl-text{position:absolute;left:24px;top:112px;width:calc(100% - 48px)}
+#hist .tl-head{margin-bottom:15px}
+#hist .tl h3{margin:0;font:400 36px/1.03 Inter,sans-serif;letter-spacing:-.03em;max-width:330px}
+#hist .tl h3[data-hist-title="2016"],#hist .tl h3[data-hist-title="2023"]{max-width:none}
+#hist .tl-desc{max-width:280px;color:#101010;font:500 14px/22px Inter,sans-serif}
+#hist .tl-ill{position:absolute;left:24px;width:calc(100% - 48px);height:148px;bottom:calc(var(--axis) + 24px);opacity:0;transform:translateY(24px);transition:opacity 1s var(--p3),transform 1.2s var(--p3)}
+#hist .tl-ill img{display:block;width:100%;height:100%;object-fit:contain;object-position:left bottom;opacity:.82}
+#hist .tl.on .tl-ill{opacity:1;transform:none;transition-delay:.15s}
 .hist{--axis:96px}
 .hist-axis{position:absolute;left:0;bottom:var(--axis);height:1px;width:0;background:#eaeaea;pointer-events:none;z-index:1}
-.tl-dot{position:absolute;left:-4.5px;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .6s var(--p3) .1s}
-.tl.hit .tl-dot{transform:none}
-.tl-dot{z-index:2}
-.tl-axis{position:absolute;left:24px;bottom:calc(var(--axis) - 41px);font:500 14px/22px Inter,sans-serif;color:var(--red)}
+#hist .tl-dot{position:absolute;left:-4px;bottom:calc(var(--axis) - 4px);width:8px;height:8px;border-radius:50%;background:var(--red);transform:scale(0);transition:transform .6s var(--p3) .1s;z-index:2}
+#hist .tl.hit .tl-dot{transform:none}
+#hist .tl-axis{position:absolute;left:24px;bottom:calc(var(--axis) - 41px);font:500 14px/22px Inter,sans-serif;color:var(--red)}
 .tl-end{flex:none;width:0;height:100%} /* фото после ленты встаёт вплотную к последней карточке */
+#hist .hist-company-point{position:absolute;bottom:calc(var(--axis) - 22px);width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--red);transform:translateX(-50%);z-index:3;opacity:0;visibility:hidden;cursor:pointer;touch-action:pan-y}
+#hist .hist-company-point.is-ready{opacity:1;visibility:visible}
+#hist .hist-company-point::before{content:"";position:absolute;inset:14px;border:1px solid var(--red);border-radius:50%;background:#fff;transition:transform .28s var(--p3),box-shadow .28s}
+#hist .hist-company-point::after{content:"";position:absolute;inset:19px;border-radius:50%;background:var(--red)}
+#hist .hist-company-point:hover::before,#hist .hist-company-point[aria-expanded=true]::before{transform:scale(1.35);box-shadow:0 0 0 5px #FF1D2E12}
+#hist .hist-company-date{position:absolute;left:50%;top:48px;transform:translateX(-50%);font:500 12px/16px Inter,sans-serif;white-space:nowrap;color:#8c8c8c}
+#hist .hist-company-popup{position:absolute;z-index:8;width:min(320px,calc(100% - 32px));bottom:calc(var(--axis) + 24px);max-height:calc(100% - var(--axis) - 112px);overflow:auto;background:#fff;border:1px solid #eaeaea;box-shadow:0 12px 32px #10101012;opacity:0;transform:translateY(12px);transition:opacity .22s,transform .28s var(--p3);pointer-events:none}
+#hist .hist-company-popup[hidden]{display:none}
+#hist .hist-company-popup.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#hist .hist-company-photo{height:142px;position:relative;display:grid;place-items:center;background:#F7F7F7;border-bottom:1px solid #eaeaea;color:#8c8c8c;font:400 14px/20px Inter,sans-serif;text-align:center;padding:30px}
+#hist .hist-company-photo::before,#hist .hist-company-photo::after{content:"";position:absolute;width:18px;height:18px;border-color:#D7D7D7;border-style:solid}
+#hist .hist-company-photo::before{left:16px;top:16px;border-width:1px 0 0 1px}
+#hist .hist-company-photo::after{right:16px;bottom:16px;border-width:0 1px 1px 0}
+#hist .hist-company-content{padding:18px 22px 22px}
+#hist .hist-company-year{color:var(--red);font:500 12px/18px Inter,sans-serif;margin:0 0 8px}
+#hist .hist-company-title{margin:0 0 10px;font:400 25px/1.06 Inter,sans-serif;letter-spacing:-.03em}
+#hist .hist-company-copy{margin:0;font:400 14px/21px Inter,sans-serif}
+#hist .hist-company-close{position:absolute;top:6px;right:6px;z-index:2;border:0;background:#fff;color:#101010;width:36px;height:36px;display:grid;place-items:center;font:400 25px/1 Inter,sans-serif;cursor:pointer}
+@media(max-width:900px){
+  #hist .tl{--cw:calc(100vw - 48px)}
+  #hist .tl-text{left:20px;top:96px;width:calc(100% - 40px)}
+  #hist .tl h3{font-size:30px;max-width:270px}
+  #hist .tl-desc{max-width:250px}
+  #hist .tl-ill{left:20px;width:calc(100% - 40px);height:133px}
+  #hist .tl-axis{left:20px}
+  #hist .hist-company-popup{width:calc(100% - 32px)}
+  #hist .hist-company-date{font-size:11px}
+  #hist .hist-company-photo{height:140px}
+}
+@media(max-height:700px){#hist .tl-text{top:92px}#hist .tl-ill{height:130px}}
+@media(prefers-reduced-motion:reduce){#hist .tl-ill,#hist .tl-dot,#hist .hist-company-popup,#hist .hist-company-point::before{transition:none!important}#hist .tl-ill,#hist .tl-dot{opacity:1!important;transform:none!important}}
 @media(max-width:900px){
   .list-more{padding:40px var(--g) 0}
   .cta-block{padding:64px var(--g)}
@@ -414,7 +444,7 @@ a.aw-a{cursor:pointer}
   .hdr,.cta{opacity:1;transition:none}
 }
 </style>
-<script src="wide.js?v=20261231-0830"></script>
+<script src="wide.js?v=20261231-0915"></script>
 <style id="mob">/* ===== мобильная версия главной (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -438,7 +468,7 @@ html{overflow-x:clip}
 /* шторка с фото команды на телефоне не нужна — фото стоит над списком людей */
 .cur-fix{display:none!important}
 .tp{padding-top:0!important}
-.tp::before{content:"наша команда";display:flex;align-items:flex-end;box-sizing:border-box;height:75vh;padding:0 var(--g) 24px;margin-bottom:56px;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45)),url(img/team.jpg) 50% 30%/cover;color:#fff;font:400 40px/1 Inter,sans-serif;letter-spacing:-.02em}
+.tp::before{content:"наша команда";display:flex;align-items:flex-end;box-sizing:border-box;height:75vh;padding:0 var(--g) 24px;margin-bottom:56px;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45)),var(--team-image,none) 50% 30%/cover;color:#fff;font:400 40px/1 Inter,sans-serif;letter-spacing:-.02em}
 /* вопрос-ответ и форма: текст на всю ширину */
 .fq-l p,.fq-acc details p{max-width:none}
 .fq-acc summary{font-size:20px;line-height:28px}
@@ -497,7 +527,8 @@ html{overflow-x:clip}
 .mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
 .mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
 </style>
-<link rel="stylesheet" href="type.css?v=20261231-0830">
+<script src="/dev-stat/events.js" defer referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="type.css?v=20261231-0915">
 </head>
 <body>
 <div class="pre" id="pre" aria-hidden="true">
@@ -507,7 +538,7 @@ html{overflow-x:clip}
   <div class="pre-num" id="preNum">0%</div>
 </div>
 <aside class="push" id="push" aria-label="Новости" aria-live="polite">
-        <a class="push-c" id="pushCard" href="news/index.html"><i class="push-im"><img id="pushImg" src="novosti/img/n1.jpg" alt=""></i><b class="push-t" id="pushT"></b><time class="push-d" id="pushD"></time><span class="push-r">читать ↗</span></a>
+        <a class="push-c" id="pushCard" href="news/index.html"><i class="push-im"><img id="pushImg" sizes="(min-width:1601px) 6.3vw, 90px" srcset="novosti/img/n1-push-128.webp 128w, novosti/img/n1-push-288.webp 288w, novosti/img/n1.jpg 1680w" src="novosti/img/n1.jpg" alt=""></i><b class="push-t" id="pushT"></b><time class="push-d" id="pushD"></time><span class="push-r">читать ↗</span></a>
         <div class="push-sw"><button type="button" id="pushPrev" aria-label="Предыдущая новость">←</button><button type="button" id="pushNext" aria-label="Следующая новость">→</button></div>
       </aside>
 <header class="hdr" id="hdr">
@@ -515,7 +546,7 @@ html{overflow-x:clip}
   <nav class="nav"><a href="muzei/index.html">создание музеев</a><a href="av/index.html">AV-интеграция</a><a href="#list">проекты</a><a href="#">компания</a><a href="#">новости</a><a href="#">связаться</a><a href="#" data-calc>калькулятор</a></nav>
   <button class="down" id="down" type="button" aria-label="Дальше">↓</button>
 </header>
-<a class="cta" href="#"><span>обсудить проект</span></a>
+<a class="cta" href="#ctaBlock" id="ctaTop"><span>обсудить проект</span></a>
 <div class="hcur" id="hcur" aria-hidden="true">подробнее о проекте</div>
 
 <section class="track" id="track">
@@ -523,14 +554,14 @@ html{overflow-x:clip}
     <div class="panel p-scene" data-p="scene"><div class="inner">
       <div class="media"><div data-img="hero"></div></div>
       <h1 data-split="ch">строим<br>сцену истории</h1>
-      <p class="lead" data-split="ln" style="--d:350ms">с 2001 года создаём музеи, выставки и мультимедийные пространства: находим историю, проектируем сцену, монтируем технику и обслуживаем её годами.</p>
+      <p class="lead" data-split="ln" style="--d:350ms">50 000 м² музеев, экспозиций и пространств мультимедиа. 25 лет строим сцену истории компаний, регионов и институций. Одна компания два направления деятельности которые усиливают друг друга.</p>
     </div></div>
 
     <div class="panel p-red" data-p="red"><div class="inner">
       <div class="media"><div data-img="svc1"></div></div>
       <div class="txt" id="t1"><h2 data-split="ch">музеи и экспозиции</h2><p data-split="ln" style="--d:200ms">исследуем архивы и коллекции, пишем сценарий маршрута, проектируем экспозицию, создаём графику, видео и интерактив, монтируем и запускаем.</p></div>
-      <a class="sarr" href="#" aria-label="Музеи и экспозиции — подробнее"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></a>
-      <a class="more fade" href="#">подробнее</a>
+      <a class="sarr" href="muzei/index.html" aria-label="Музеи и экспозиции — подробнее"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 6.79 5.54 1.28 1.32 1.27V0l6.4.03-.02 6.39-1.26.01.01-4.23L.91 7.7z"/></svg></a>
+      <a class="more fade" href="muzei/index.html">подробнее</a>
       <span class="num">01</span>
     </div></div>
 
@@ -586,7 +617,7 @@ html{overflow-x:clip}
     <div class="hist-track" id="histTrack">
       <div class="hist-built" aria-hidden="true">
         <h2 class="reel-h">что мы<br>уже построили</h2>
-        <div class="hb-frame"><i style="background-image:url('img/c1.jpg')"></i></div>
+        <div class="hb-frame"><i data-still="img/c1.jpg"></i></div>
         <div class="reel-side on"><p>Музеи, выставки и деловые пространства — более 1 500 проектов за 25 лет.</p><a class="btn-o dark" href="#" tabindex="-1">смотреть все кейсы</a></div>
       </div>
       <div class="hist-break" aria-hidden="true"><i></i></div>
@@ -596,6 +627,16 @@ html{overflow-x:clip}
         <span class="hist-hint">листайте вниз →</span>
       </div>
     </div>
+    <aside class="hist-company-popup" id="histCompanyPopup" role="dialog" aria-modal="false" aria-labelledby="histCompanyTitle" hidden>
+      <button class="hist-company-close" type="button" aria-label="Закрыть историю">×</button>
+      <div class="hist-company-photo"></div>
+      <div class="hist-company-content">
+        <p class="hist-company-year"></p>
+        <h4 class="hist-company-title" id="histCompanyTitle"></h4>
+        <p class="hist-company-copy"></p>
+      </div>
+    </aside>
+    <div class="hist-company-live sr" aria-live="polite"></div>
   </div>
 </section>
 
@@ -615,7 +656,7 @@ html{overflow-x:clip}
   <div class="st-list">
     <article class="st" style="--i:0">
       <div class="st-head"><h3 data-split="ln">сценарий</h3><div class="st-term" data-split="ln" style="--d:120ms">срок: 1–2 месяца</div></div>
-      <div class="st-img" id="stFirst"><img src="img/wave/door.jpg" alt="" decoding="async"></div>
+      <div class="st-img" id="stFirst"><img loading="lazy" src="img/wave/door.jpg" alt="" decoding="async"></div>
       <p class="st-desc" data-split="ln" style="--d:160ms">Изучаем архивы, коллекции и интервью, находим героев и сюжет. Выстраиваем драматургию маршрута: где посетитель входит в историю, где она поворачивает, чем заканчивается. Для AV-проектов на этом этапе описываем сценарии использования зала.</p>
       <p class="st-ex" data-split="ln" style="--d:260ms">Пример: в музее ЛУКОЙЛ ротонды керосина и бензина стали поворотами маршрута.</p>
       <span class="st-num">01</span>
@@ -653,7 +694,7 @@ html{overflow-x:clip}
 </section>
 
 <section class="tp" id="tp" aria-label="Люди команды">
-  <div class="tp-ph" id="tpPh"><img src="img/team/abramenko.jpg" alt="Виктор Абраменко" decoding="async" class="on"><img src="img/team/tarzyan.jpg" alt="Карен Тарзян" decoding="async"><img src="img/team/churuksaev.jpg" alt="Евгений Чуруксаев" decoding="async"><img src="img/team/nadezhdina.jpg" alt="Анастасия Надеждина" decoding="async"><img src="img/team/zhivotenko.jpg" alt="Иван Животенко" decoding="async"><img src="img/team/semenova.jpg" alt="Екатерина Семенова" decoding="async"></div>
+  <div class="tp-ph" id="tpPh"><img loading="lazy" src="img/team/abramenko.jpg" alt="Виктор Абраменко" decoding="async" class="on"><img loading="lazy" src="img/team/tarzyan.jpg" alt="Карен Тарзян" decoding="async"><img loading="lazy" src="img/team/churuksaev.jpg" alt="Евгений Чуруксаев" decoding="async"><img loading="lazy" src="img/team/nadezhdina.jpg" alt="Анастасия Надеждина" decoding="async"><img loading="lazy" src="img/team/zhivotenko.jpg" alt="Иван Животенко" decoding="async"><img loading="lazy" src="img/team/semenova.jpg" alt="Екатерина Семенова" decoding="async"></div>
   <ol class="tp-l" id="tpL">
     <li class="tp-i" data-i="0"><button type="button">Виктор Абраменко</button><div class="tp-r"><span class="ro">руководитель музейного департамента</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#boldino" tabindex="-1">музей-заповедник «Болдино»</a></span></div></li>
     <li class="tp-i" data-i="1"><button type="button">Карен Тарзян</button><div class="tp-r"><span class="ro">креативный директор</span><span class="pj"><span class="pl">проект:</span> <a class="pv" href="kejsy/index.html#staraya-ladoga" tabindex="-1">«Старая Ладога»</a></span></div></li>
@@ -733,13 +774,13 @@ html{overflow-x:clip}
 
 <section class="mz-sec mz-dark mz-form" id="ctaBlock" style="position:relative;z-index:2" aria-labelledby="mzFormH">
     <div class="mz-h"><h2 class="t60" id="mzFormH">расскажите<br>о вашей идее</h2><p class="t20">Опишите тему, город и помещение, что уже подготовлено и к какой дате нужен результат. Если пока есть только идея — этого достаточно.</p></div>
-    <form class="mz-f" id="mzForm" novalidate>
-      <label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться" autocomplete="name"></label>
-      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru" autocomplete="email"></label>
-      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+    <form class="mz-f" id="mzForm" method="dialog" novalidate autocomplete="off" aria-describedby="mzMsg">
+      <label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться"></label>
+      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru"></label>
+      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__"></label>
       <label class="mz-ok t14"><input type="checkbox" name="ok"> Я согласен на обработку персональных данных и с политикой конфиденциальности</label>
-      <button class="btn-o light" type="submit">отправить заявку</button>
-      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite"></p>
+      <button class="btn-o light" type="submit" disabled>проверить заявку</button>
+      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite">Тестовый режим. Используйте вымышленные данные. Отправка отключена.</p>
     </form>
   </section>
 <footer class="ft f9" style="position:relative;z-index:2">
@@ -753,7 +794,7 @@ html{overflow-x:clip}
   <div class="f9-bot"><a href="https://ascreen.ru">политика конфиденциальности</a><a href="#">cookies</a><span>ООО «Аскрин» © 2001–2026</span></div>
 </footer>
 <div class="cur-fix" id="curFix" aria-hidden="true">
-  <div class="cur-img" id="curImg"><img src="img/team.jpg" alt="" decoding="async"></div>
+  <div class="cur-img" id="curImg"><img data-team="img/team.jpg" alt="" decoding="async"></div>
   <h2 class="cur-title" id="curTitle" data-split="ch">наша команда</h2>
 </div>
 
@@ -771,14 +812,116 @@ const PH={
   svc2:'radial-gradient(50% 45% at 40% 40%,#e4e1da,transparent 70%),linear-gradient(150deg,#cfcac2,#8f8b84 55%,#2c2b29)',
   cases:['linear-gradient(140deg,#3b2a1c,#a06a35 50%,#1a120c)','linear-gradient(140deg,#4a3226,#9c8f86 55%,#20242c)','linear-gradient(160deg,#05070d,#1b2440 55%,#5a6a8f)','linear-gradient(150deg,#e6e2da,#7fb6c9 55%,#2a3a40)']
 };
+/* Progressive media only. Scroll geometry and animation remain with the page. */
+function videoLoadPlan(frame, options) {
+  const play = new Set(), need = new Set();
+  const last = 2 + frame.steps.length;
+  let primary = 0;
+  if (options.hidden || options.reduced || !options.posterReady) return {play, need};
+  if (frame.reelActive) {
+    primary = last;
+    if (frame.reelVisible) play.add(last);
+    else if (!options.conserve && options.direction < 0 && frame.reelProgress < 2.7) need.add(last);
+  } else {
+    let top = -1;
+    if (frame.listVisible) frame.steps.forEach((step, index) => {if (step > 0) top = index});
+    if (top >= 0) {
+      primary = 3 + top;
+      play.add(primary);
+      if (frame.steps[top] < 4) play.add(top ? primary - 1 : 2);
+    } else if (frame.stage < 3 || frame.f < .85) {
+      primary = Math.min(2, Math.max(0, Math.round(frame.stage)));
+      if (frame.stage < 1) play.add(0);
+      if (options.moved && frame.stage > 0 && frame.stage < 2) play.add(1);
+      if (options.moved && frame.stage > 1 && frame.f < .85) play.add(2);
+    }
+    if (options.moved && !options.conserve && play.size === 1) {
+      const neighbor = primary + options.direction;
+      if (neighbor >= 0 && neighbor <= last) need.add(neighbor);
+    }
+  }
+  play.forEach(index => need.add(index));
+  return {play, need};
+}
+
+function createVideoPlayback(videos, allowed) {
+  const states = videos.map(video => ({video, want:false, pending:false, blocked:false, failed:false, turn:0}));
+  states.forEach(state => {
+    if (!state.video) return;
+    state.video.addEventListener('error', () => {state.failed = true; state.video.pause()});
+  });
+  function pause(state) {
+    if (!state.video) return;
+    if (state.want) {state.want = false; state.turn++; state.blocked = false}
+    if (!state.video.paused || state.pending) state.video.pause();
+  }
+  return {
+    apply(plan) {
+      // Stop outgoing decoders before asking incoming videos to play.
+      states.forEach((state, index) => {if (!plan.play.has(index) || !allowed()) pause(state)});
+      const order = [...plan.play, ...[...plan.need].filter(index => !plan.play.has(index))];
+      order.forEach(index => {
+        const state = states[index], video = state && state.video;
+        if (!video || state.failed || !allowed()) return;
+        if (!video.hasAttribute('src') && video.dataset.file) {
+          video.preload = 'auto';
+          video.src = video.dataset.file;
+        }
+        if (!plan.play.has(index)) return;
+        if (!state.want) {state.want = true; state.turn++; state.blocked = false}
+        if (!video.paused || state.pending || state.blocked) return;
+        const turn = state.turn;
+        state.pending = true;
+        let attempt;
+        try {attempt = video.play()}
+        catch (error) {state.pending = false; state.blocked = true; return}
+        Promise.resolve(attempt).then(() => {
+          state.pending = false;
+          if (state.failed || !state.want || !allowed()) video.pause();
+        }).catch(error => {
+          state.pending = false;
+          if (state.want && turn === state.turn && (!error || error.name !== 'AbortError')) {
+            state.blocked = true;
+            video.pause();
+          }
+        });
+      });
+    },
+    pause() {states.forEach(pause)},
+    retry() {states.forEach(state => {state.blocked = false})}
+  };
+}
+
+function prepareHeroPoster(url) {
+  return new Promise(resolve => {
+    const image = new Image();
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      image.onload = image.onerror = null;
+      resolve();
+    };
+    const timer = setTimeout(done, 1000);
+    image.onload = image.onerror = done;
+    image.src = url;
+    if (image.complete && image.naturalWidth) done();
+  });
+}
+
+const mediaFrame={stage:0,steps:[],f:-1,x:-1,listVisible:false,reelActive:false,reelVisible:false,reelProgress:0};
+const heroPosterReady=prepareHeroPoster(IMG.hero.replace(/\.\w+$/,'-poster.jpg'));
 const fill=(el,src,ph)=>{
   if(!src){el.style.background=ph;return false}
   if(/\.(mp4|webm|mov)$/i.test(src)){
     const v=document.createElement('video');
-    v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
-    ['muted','playsinline','autoplay','loop'].forEach(a=>v.setAttribute(a,''));
-    v.poster=src.replace(/\.\w+$/,'-poster.jpg');v.src=src;
-    el.replaceWith(v);v.play().catch(()=>{});
+    v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';
+    ['muted','playsinline','loop'].forEach(a=>v.setAttribute(a,''));
+    const poster=src.replace(/\.\w+$/,'-poster.jpg');
+    if(el.hasAttribute('data-ci'))v.dataset.poster=poster;else v.poster=poster;
+    v.dataset.file=src;
+    el.replaceWith(v);
   }
   else el.style.backgroundImage=`url("${src}")`;
   return true;
@@ -854,9 +997,12 @@ function renderCases(){
   csStage.style.background=f0>=.98?'#101010':'transparent';
   csStage.style.opacity=r.bottom<H-1?'0':''; // отпустили экран — дальше тот же кадр держит лента, и она сразу едет вбок
   const x=(-r.top-H)/(1.1*H); // 0 — первый кейс открыт, k — переход к кейсу k+1
+  mediaFrame.f=f0;mediaFrame.x=x;mediaFrame.listVisible=r.top<H&&r.bottom>=H-1;
+  mediaFrame.steps.length=NC;
   let idx=-1;
   csSlides.forEach((s,k)=>{
     const rv=k===0?cl((f0-.45)/.4):cl((x-(k-1)-.5)/.35), st=Math.round(rv*4);
+    mediaFrame.steps[k]=st;
     s.style.clipPath=`inset(${CS_STEP[st]}%)`; s.style.zIndex=k+1;
     if(st>=2)idx=k;
   });
@@ -884,6 +1030,7 @@ function splitCh(el){
   el.classList.add('split');
 }
 function splitLn(el){
+  if(el.matches('#hist .tl h3[data-hist-title]'))el.dataset.src=histTitleSource(el);
   if(!el.dataset.src){const d=document.createElement('div');d.innerHTML=el.innerHTML.replace(/<br\s*\/?>/gi,' \u2029 ');el.dataset.src=typo(d.textContent.replace(WS,' ').trim())}
   const words=el.dataset.src.split(' ');
   el.innerHTML=words.map(w=>w==='\u2029'?'<br>':`<span class="m">${esc(w)}</span>`).join(' ');
@@ -952,6 +1099,7 @@ function stageOf(y){ // скролл → шаг 0..3 с паузой на каж
   return i+ease(f);
 }
 function render(s){
+  mediaFrame.stage=s;
   const k=innerWidth/1440, H=innerHeight, Z=innerWidth>1600?k:1; // Z — масштаб px-констант на широких экранах (как в wide.js)
   let x=0;
   for(const n of order){const w=seg(W[n],s)*k;const p=P[n];p.el.style.left=x+'px';p.el.style.width=w+'px';p.w=w;x+=w}
@@ -995,29 +1143,224 @@ if(false){
     msg.textContent='спасибо! это демо-страница: заявка никуда не отправлена';});
 }
 /* ---- лента 2001–2026 ---- */
+/* Редакторские группы только заголовков истории. Пересчитываются после
+   загрузки шрифта и при каждом splitLn на resize, не меняя названия HIST. */
+function histTitleSource(el){
+  const title=el.getAttribute('aria-label'),year=el.dataset.histTitle;
+  const group=text=>typo(text).replace(/ /g,NB);
+  if(year==='2021')return 'Большая \u2029 '+group('история нефти');
+  if(year==='2016'||year==='2023'){
+    const probe=document.createElement('span');
+    probe.style.cssText='position:absolute;visibility:hidden;display:inline-block;white-space:nowrap;width:auto;max-width:none;padding:0;margin:0;border:0;pointer-events:none';
+    el.append(probe);
+    const fits=text=>{probe.textContent=text;return probe.offsetWidth<=el.clientWidth-1};
+    let rows;
+    if(year==='2016')rows=fits('становится опытом')?['История','становится опытом']:['История','становится','опытом'];
+    else rows=fits('Магаданская область')?['Магаданская область','на ВЭФ']:
+      fits('область на ВЭФ')?['Магаданская','область на ВЭФ']:['Магаданская','область','на ВЭФ'];
+    probe.remove();return rows.map(group).join(' \u2029 ');
+  }
+  return typo(title).replace('Факел Ямал','Факел'+NB+'Ямал');
+}
 const HIST=[
-  {y:'2008',t:'«Вселенная Воды»',d:'Мультимедийная экспозиция в Петербурге становится поворотной точкой в развитии музейного направления.'},
-  {y:'2016',t:'История становится опытом',d:'Музеи «История денег» и ФК «Спартак»: новые способы рассказать о наследии.'},
-  {y:'2019',t:'Павильон «Нефть»',d:'Мультимедийная экспозиция на ВДНХ — о нефти, технологиях и людях.',wide:true},
-  {y:'2021',t:'Большая история нефти',d:'Корпоративный музей ЛУКОЙЛа: история отрасли через интерактивные экспонаты.'},
-  {y:'2023',t:'Магаданская область на ВЭФ',d:'Рассказываем о регионе языком пространства и мультимедиа.'},
-  {y:'2025',t:'«Факел Ямал»',d:'Музей клуба получает награды «Музей для всех» и «Открытие года» премии «Корпоративный музей».'},
-  {y:'2026',t:'25 лет Аскрин',d:'Более 1 500 проектов. Более 150 специалистов. Продолжаем создавать пространства, которые рассказывают истории.'}
+  {
+    "y": "2001",
+    "t": "начало истории",
+    "d": "Основание Ascreen в Санкт-Петербурге. Два основателя и первый офис на Таллинской улице.",
+    "art": "img/tl/approved-2026-12-09/office-2001-v1.svg",
+    "alt": "Авторский архитектурный эскиз небольшого офиса с двумя рабочими местами. Условный образ основания компании, не документальная реконструкция помещения на Таллинской улице."
+  },
+  {
+    "y": "2002",
+    "t": "полный цикл",
+    "d": "Концепция, проект, собственное оборудование, программирование и монтаж. Проект для Водоканала Санкт-Петербурга.",
+    "art": "img/tl/approved-2026-12-09/full-cycle-2002-v1.svg",
+    "alt": "Авторский архитектурный эскиз полного цикла: чертёжный стол, рабочее место программирования и сборки оборудования, установка проекционной системы. Условная композиция, не реконструкция конкретного объекта Водоканала."
+  },
+  {
+    "y": "2003",
+    "t": "первая экспозиция",
+    "d": "«Мир воды Санкт-Петербурга» в Водонапорной башне. Первое экспозиционное пространство компании.",
+    "art": "img/tl/approved-2026-12-09/first-exhibition-2003-v1.svg",
+    "alt": "Архитектурный эскиз Водонапорной башни на Шпалерной улице, где находится экспозиция «Мир воды Санкт-Петербурга». Фасад, арочные окна, карнизы, низкие корпуса и стеклянная пристройка прорисованы по фотографиям. Композиция упрощена для масштаба таймлайна."
+  },
+  {
+    "y": "2008",
+    "t": "«Вселенная Воды»",
+    "d": "Мультимедийная экспозиция в Петербурге становится поворотной точкой в развитии музейного направления.",
+    "art": "img/tl/approved-2008-2026-12-09/universe-water-2008-v1.svg",
+    "alt": "Архитектурный эскиз экспозиции «Вселенная воды»: перспективная колоннада бывшего резервуара, своды, подвесные экраны и мультимедийный зал. Художественная композиция по фотографиям, не обмерная реконструкция."
+  },
+  {
+    "y": "2016",
+    "t": "История становится опытом",
+    "d": "Музеи «История денег» и ФК «Спартак»: новые способы рассказать о наследии.",
+    "art": "img/tl/approved-2016-2026-12-09/history-experience-2016-v1.svg",
+    "alt": "Архитектурный эскиз двух музейных проектов: слева монетная башня, банкноты и витрина Музея истории денег; справа стеклянная экспозиция с исторической футбольной формой, кубком и подвижным интерактивным экраном музея ФК «Спартак». Два самостоятельных сюжета по фотографиям, не точная реконструкция помещений."
+  },
+  {
+    "y": "2019",
+    "t": "Павильон «Нефть»",
+    "d": "Мультимедийная экспозиция на ВДНХ — о нефти, технологиях и людях.",
+    "art": "img/tl/approved-2019-2026-12-09/neft-pavilion-2019-v1.svg",
+    "alt": "Архитектурный эскиз павильона №25 «Нефть» на ВДНХ: фасад с пятью центральными арками, боковыми аркадами, двумя шпилями, орнаментальными навершиями и фронтоном. Справа отдельно показан интерактивный глобус экспозиции на столе с сенсорными панелями. Художественная композиция по фотографиям, не обмерный чертёж."
+  },
+  {
+    "y": "2021",
+    "t": "Большая история нефти",
+    "d": "Корпоративный музей ЛУКОЙЛа: история отрасли через интерактивные экспонаты.",
+    "art": "img/tl/approved-2021-2026-12-09/lukoil-history-2021-v2.svg",
+    "alt": "Архитектурный эскиз керосиновой ротонды музея ЛУКОЙЛа: изогнутая металлическая стена, полукруглая витрина с историческими лампами и приборами, три подвесных светильника, деревянные бочки и ящики. Ручная композиция по фотографии экспозиции, не обмерная реконструкция."
+  },
+  {
+    "y": "2023",
+    "t": "Магаданская область на ВЭФ",
+    "d": "Рассказываем о регионе языком пространства и мультимедиа.",
+    "art": "img/tl/approved-2023-2026-12-09/magadan-vef-2023-v2.svg",
+    "alt": "Архитектурный эскиз экспозиции Магаданской области на ВЭФ 2023: ступенчатые выставочные острова, витрины с минералами и промышленным макетом, угловые ниши, медиастена и боковые экспонаты с поворотными секциями и природными сюжетами. Полупрозрачные подвесные светильники оставляют задний план видимым. Художественная композиция по фотографиям, не обмерная реконструкция."
+  },
+  {
+    "y": "2025",
+    "t": "«Факел Ямал»",
+    "d": "Музей клуба получает награды «Музей для всех» и «Открытие года» премии «Корпоративный музей».",
+    "art": "img/tl/approved-2025-2026-12-09/fakel-yamal-2025-v1.svg",
+    "alt": "Архитектурный эскиз музея волейбольного клуба «Факел Ямал»: историческая форма на манекенах, ступенчатые подиумы с кубками и волейбольными мячами, полка наград, стеклянное ограждение и экран виртуальной примерки. Художественная композиция по фотографиям проекта, не обмерная реконструкция."
+  },
+  {
+    "y": "2026",
+    "t": "25 лет Ascreen",
+    "d": "Четверть века работы с музеями, экспозициями и мультимедийными пространствами.",
+    "art": "img/tl/approved-2026-12-09/anniversary-2026-v1.svg",
+    "alt": "Открытый архитектурный эскиз современной студии и мультимедийного шоурума: проектные рабочие места, библиотека материалов, стол с музейным макетом, интерактивный экран и презентационная стена с числом 25. Юбилейный образ команды и её компетенций; не реконструкция фактического офиса Ascreen."
+  }
+];
+const HIST_COMPANIES=[
+  {
+    "id": "first-office",
+    "year": "2001",
+    "title": "Таллинская улица",
+    "copy": "Первый офис — 15 м². В команде два человека, основатели компании.",
+    "photo": "Архивное фото первого офиса",
+    "at": 0,
+    "eventDate": true
+  },
+  {
+    "id": "fontanka",
+    "year": "Декабрь 2001",
+    "axisLabel": "дек. 2001",
+    "title": "Переезд на Фонтанку",
+    "copy": "Набережная Фонтанки, 117. Две комнаты по 50 м². К началу 2002 года в команде шесть человек.",
+    "photo": "Архивное фото офиса на Фонтанке",
+    "at": 0.65
+  },
+  {
+    "id": "office-2011",
+    "year": "2011",
+    "title": "Офис 400 м²",
+    "copy": "Офис компании занимает 400 м².",
+    "photo": "Архивное фото офиса 2011 года",
+    "at": 3.375
+  },
+  {
+    "id": "office-2016",
+    "year": "2016",
+    "title": "Офис 1 000 м²",
+    "copy": "Площадь офиса достигает 1 000 м².",
+    "photo": "Архивное фото офиса 2016 года",
+    "at": 4,
+    "eventDate": true
+  },
+  {
+    "id": "showroom",
+    "year": "2026",
+    "title": "Офис и шоурум",
+    "copy": "Торфяная дорога, 7Ф. Офис и шоурум Ascreen в год 25-летия компании.",
+    "photo": "Фотография офиса и команды",
+    "at": 9,
+    "eventDate": true
+  }
 ];
 const hist=document.getElementById('hist'), histTrack=document.getElementById('histTrack');
-histTrack.insertAdjacentHTML('beforeend',HIST.map(h=>`
-  <article class="tl${h.wide?' wide':''}">
+histTrack.insertAdjacentHTML('beforeend',HIST.map((h,index)=>`
+  <article class="tl" aria-label="${h.y} — ${h.t}">
     <div class="tl-text">
-      <div class="tl-head"><h3 data-split="ln" style="--d:60ms">${h.t}</h3></div>
+      <div class="tl-head"><h3 data-split="ln" data-hist-title="${h.y}" aria-label="${esc(h.t)}" style="--d:60ms">${esc(h.t)}</h3></div>
       <p class="tl-desc" data-split="ln" style="--d:160ms;margin:0">${h.d}</p>
-      <span class="tl-logo" aria-hidden="true">${h.logo?`<img src="${h.logo}" alt="">`:'логотип'}</span>
     </div>
-    <div class="tl-ill"><img src="img/tl/${h.y}.svg" alt="" loading="lazy" decoding="async"></div>
-    <span class="tl-dot"></span><span class="tl-axis">${h.y}</span>
+    <div class="tl-ill"><img src="${h.art}" alt="${h.alt}" loading="lazy" decoding="async" width="1000" height="440"></div>
+    ${!HIST_COMPANIES.some(item=>item.eventDate&&item.at===index)?'<span class="tl-dot" aria-hidden="true"></span>':''}<span class="tl-axis">${h.y}</span>
   </article>`).join('')+'<div class="tl-end"></div><div class="hist-door" aria-hidden="true"><i></i></div>');
 const tlCards=[...histTrack.querySelectorAll('.tl')];
 histTrack.insertAdjacentHTML('beforeend','<span class="hist-axis" id="histAxis" aria-hidden="true"></span>');
 const histAxis=document.getElementById('histAxis'), histDot=histTrack.querySelector('.hist-dot');
+const histCompanyPopup=hist.querySelector('.hist-company-popup'),histCompanyLive=hist.querySelector('.hist-company-live');
+const histFinePointer=matchMedia('(hover: hover) and (pointer: fine)');
+let histCompanyActive=null,histCompanyPinned=false,histCompanyCloseTimer=0,histCompanyFrame=0;
+const histCompanyButtons=HIST_COMPANIES.map(item=>{
+  const button=document.createElement('button');button.type='button';button.className='hist-company-point';
+  button.dataset.company=item.id;button.tabIndex=-1;
+  button.setAttribute('aria-label',item.year+' — '+item.title+'. Офис и команда');
+  button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','histCompanyPopup');
+  if(!item.eventDate){const date=document.createElement('span');date.className='hist-company-date';date.textContent=item.axisLabel||item.year;button.append(date)}
+  button.addEventListener('pointerenter',()=>{if(histFinePointer.matches&&!histCompanyPinned)openHistCompany(item,false)});
+  button.addEventListener('pointerleave',()=>{if(!histCompanyPinned)queueHistCompanyClose()});
+  button.addEventListener('focus',()=>{if(!histCompanyPinned)openHistCompany(item,false)});
+  button.addEventListener('click',()=>{if(histCompanyActive?.id===item.id&&histCompanyPinned)closeHistCompany();else openHistCompany(item,true)});
+  histTrack.append(button);return button;
+});
+function layoutHistCompanies(){
+  const start=tlCards[0].offsetLeft,width=tlCards[0].offsetWidth;
+  histCompanyButtons.forEach((button,index)=>{button.style.left=(start+HIST_COMPANIES[index].at*width)+'px'});
+}
+function placeHistCompanyPopup(){
+  if(!histCompanyActive)return;
+  const button=histCompanyButtons[HIST_COMPANIES.indexOf(histCompanyActive)],b=button.getBoundingClientRect();
+  const pin=hist.querySelector('.hist-pin'),r=pin.getBoundingClientRect();
+  const scale=r.width/pin.clientWidth||1,center=(b.left+b.width/2-r.left)/scale;
+  const width=histCompanyPopup.offsetWidth;
+  histCompanyPopup.style.left=Math.max(16,Math.min(pin.clientWidth-width-16,center-width/2))+'px';
+}
+function openHistCompany(item,pin){
+  clearTimeout(histCompanyCloseTimer);cancelAnimationFrame(histCompanyFrame);
+  histCompanyActive=item;histCompanyPinned=pin;
+  histCompanyPopup.querySelector('.hist-company-year').textContent=item.year+' · офис и команда';
+  histCompanyPopup.querySelector('.hist-company-title').textContent=item.title;
+  histCompanyPopup.querySelector('.hist-company-copy').textContent=item.copy;
+  histCompanyPopup.querySelector('.hist-company-photo').textContent=item.photo;
+  histCompanyPopup.hidden=false;placeHistCompanyPopup();
+  histCompanyFrame=requestAnimationFrame(()=>{if(histCompanyActive?.id===item.id)histCompanyPopup.classList.add('is-visible')});
+  histCompanyButtons.forEach(button=>button.setAttribute('aria-expanded',String(button.dataset.company===item.id)));
+  if(pin)histCompanyLive.textContent=item.year+'. '+item.title+'. '+item.copy;
+}
+function closeHistCompany(returnFocus=false){
+  const previous=histCompanyActive&&histCompanyButtons[HIST_COMPANIES.indexOf(histCompanyActive)];
+  clearTimeout(histCompanyCloseTimer);cancelAnimationFrame(histCompanyFrame);
+  histCompanyActive=null;histCompanyPinned=false;
+  histCompanyPopup.classList.remove('is-visible');histCompanyPopup.hidden=true;
+  histCompanyButtons.forEach(button=>button.setAttribute('aria-expanded','false'));
+  if(returnFocus&&previous&&previous.tabIndex===0){
+    // Focus return must not reopen the popup through the focus preview handler.
+    histCompanyPinned=true;previous.focus({preventScroll:true});histCompanyPinned=false;
+  }
+}
+function queueHistCompanyClose(){clearTimeout(histCompanyCloseTimer);histCompanyCloseTimer=setTimeout(()=>{if(!histCompanyPinned)closeHistCompany()},180)}
+histCompanyPopup.addEventListener('pointerenter',()=>clearTimeout(histCompanyCloseTimer));
+histCompanyPopup.addEventListener('pointerleave',()=>{if(!histCompanyPinned)queueHistCompanyClose()});
+histCompanyPopup.querySelector('.hist-company-close').addEventListener('click',()=>closeHistCompany(true));
+hist.addEventListener('keydown',event=>{if(event.key==='Escape'&&histCompanyActive){event.preventDefault();closeHistCompany(true)}});
+hist.addEventListener('focusout',event=>{if(!hist.contains(event.relatedTarget)&&!histCompanyPinned)closeHistCompany()});
+hist.querySelector('.hist-pin').addEventListener('click',event=>{if(histCompanyActive&&!event.target.closest('.hist-company-popup,.hist-company-point'))closeHistCompany()});
+function renderHistCompanies(x,top){
+  histCompanyButtons.forEach(button=>{
+    const center=parseFloat(button.style.left)-x;
+    const visible=top<innerHeight&&top>=-histDist-1&&center>=0&&center<=innerWidth;
+    const reached=parseFloat(button.style.left)<=axisStart+parseFloat(histAxis.style.width||0);
+    const ready=visible&&reached;
+    button.classList.toggle('is-ready',ready);button.tabIndex=ready?0:-1;
+    if(!ready&&histCompanyActive?.id===button.dataset.company)closeHistCompany();
+  });
+  if(histCompanyActive)placeHistCompanyPopup();
+}
 let axisStart=0;
 /* точка встаёт сразу после последнего слова подзаголовка — как точка в конце фразы; из неё растёт ось */
 function placeDot(){ // точка оси — у начала абзаца интро, из неё растёт ось
@@ -1025,7 +1368,7 @@ function placeDot(){ // точка оси — у начала абзаца ин�
   histDot.style.left=x+'px';histDot.classList.add('placed');axisStart=x+4;
 }
 let histDist=0;
-function sizeHist(){histDist=Math.max(0,histTrack.scrollWidth-innerWidth);hist.style.height=`calc(100vh + ${histDist}px)`}
+function sizeHist(){layoutHistCompanies();histDist=Math.max(0,histTrack.scrollWidth-innerWidth);hist.style.height=`calc(100vh + ${histDist}px)`;closeHistCompany()}
 sizeHist();addEventListener('resize',sizeHist);
 const histIntro=histTrack.querySelector('.hist-intro'), histBreak=histTrack.querySelector('.hist-break i'), histDoor=histTrack.querySelector('.hist-door i'), hPin=hist.querySelector('.hist-pin');
 /* ---- переход в «как мы работаем»: крупное фото двери сжимается на месте и становится фото первой карточки этапов ---- */
@@ -1072,6 +1415,7 @@ function renderHist(){
   const w=Math.max(0,Math.min(end-axisStart,tip-axisStart));
   histAxis.style.left=axisStart+'px';histAxis.style.width=w+'px';
   for(const c of tlCards)c.classList.toggle('hit',c.offsetLeft<=axisStart+w);
+  renderHistCompanies(x,top);
   // параллакс внутри перебивки: фото едет медленнее рамки
   for(const im of [histBreak,histDoor]){const bb=im.parentNode.getBoundingClientRect();
     if(bb.right>0&&bb.left<innerWidth){const pr=(bb.left+bb.width/2-innerWidth/2)/innerWidth;im.style.transform=`translate3d(${(-pr*8).toFixed(3)}%,0,0)`}}
@@ -1093,9 +1437,24 @@ const RK=[[0,0,1440,900],[20,51,1400,798],[62,51,1316,798],[138,96,1164,709],[21
 const lastCase=cases[NC-1];
 /* фото на каждом шаге: два первых — последний кейс, финал — «история русской нефти», как в раскадровке */
 const RIMG=[lastCase.v||IMG.cases[lastCase.img],'img/st/s1.jpg','img/svc2.jpg','img/st/s3.jpg','img/hero.jpg','img/svc1.jpg',IMG.cases[0]]; // шаги 0 и 1 — один и тот же кадр (видео последнего кейса)
-reelFrame.insertAdjacentHTML('afterbegin',RIMG.map(src=>/\.mp4$/i.test(src)?`<video muted loop playsinline autoplay preload="auto" src="${src}" poster="${src.replace(/\.mp4$/i,'-poster.jpg')}"></video>`:`<i style="background-image:url('${src}')"></i>`).join(''));
+reelFrame.insertAdjacentHTML('afterbegin',RIMG.map(src=>`<i data-still="${src.replace(/\.mp4$/i,'-poster.jpg')}"></i>`).join(''));
 const rEls=[...reelFrame.querySelectorAll(':scope>i,:scope>video')], reelImgs=[rEls[0],...rEls];
-const reelVid=reelFrame.querySelector('video'); if(reelVid){reelVid.muted=true;reelVid.play().catch(()=>{})}
+// One decoder is shared by the last case and reel: no asynchronous seek at the seam.
+const reelVid=csSlides[NC-1].querySelector('video'), reelPlaceholder=rEls[0];
+const reelVideoHome=reelVid&&reelVid.parentNode, reelVideoNext=reelVid&&reelVid.nextSibling;
+const reelVideoStyle=reelVid&&reelVid.getAttribute('style');
+function placeReelVideo(active){
+  if(!reelVid)return;
+  if(active){
+    reelPlaceholder.style.visibility='hidden';
+    reelFrame.insertBefore(reelVid,reelPlaceholder.nextSibling);
+    rEls[0]=reelVid;reelImgs[0]=reelVid;reelImgs[1]=reelVid;
+  }else{
+    reelVideoHome.insertBefore(reelVid,reelVideoNext&&reelVideoNext.parentNode===reelVideoHome?reelVideoNext:null);
+    if(reelVideoStyle===null)reelVid.removeAttribute('style');else reelVid.setAttribute('style',reelVideoStyle);
+    rEls[0]=reelPlaceholder;reelImgs[0]=reelPlaceholder;reelImgs[1]=reelPlaceholder;
+  }
+}
 let reelWas=false;
 reelCap.innerHTML=`<div class="cs-titles"><h3 class="cs-t">${lastCase.t}</h3></div><div class="cs-meta">`+
   ['c-y','c-c','c-t','c-k','c-n'].map((c,k)=>`<div class="cs-cell ${c}"><span>${metaOf(lastCase,NC-1)[k]}</span></div>`).join('')+'</div>';
@@ -1124,15 +1483,18 @@ let reelCur=-1, reelCover=false, reelOn=false;
 function renderReel(){
   const H=innerHeight, r=list.getBoundingClientRect(), q=(-r.top-H-(NC-1)*1.1*H)/(4*H); // слайдер дошёл до последнего кейса → q идёт 0..1
   const act=q>=0&&r.bottom>0; reelPin.classList.toggle('act',act);
+  mediaFrame.reelActive=act;mediaFrame.reelVisible=false;
   // видео в кадре подхватывает позицию видео последнего слайда — стык не дёргается
-  if(act&&!reelWas&&reelVid){const sv=csSlides[NC-1].querySelector('video');if(sv)try{reelVid.currentTime=sv.currentTime}catch(e){}}
+  if(act!==reelWas&&reelVid)placeReelVideo(act);
   reelWas=act;
   if(!act){reelOn=false;return}
   const p=cl(q), u0=cl(p/.86), s=7*(.5-.5*Math.cos(Math.PI*u0)); // одна общая кривая на весь переход, без остановок на каждом кадре // последние 14% скролла финал стоит
+  mediaFrame.reelProgress=s;
   const i=Math.min(6,Math.floor(s)), f=s-i, [x,y,w,h]=reelBox(s);
   Object.assign(reelFrame.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
   // плавная смена как на savor: следующее фото проявляется поверх текущего по скроллу, с лёгким отъездом 1.06 → 1
   const A=s>=7?reelImgs[7]:reelImgs[i], B=s>=7?null:reelImgs[i+1], t=B&&B!==A?cl((f-.1)/.8):0, tt=t*t*(3-2*t);
+  mediaFrame.reelVisible=A===reelVid||(B===reelVid&&tt>0);
   for(const el of rEls){const on=el===A||(el===B&&tt>0);el.style.visibility=on?'visible':'hidden';
     if(on){el.style.zIndex=el===A?1:2;el.style.opacity=el===A?1:tt.toFixed(3);el.style.transform=''}}
   reelCap.style.opacity=(1-cl(s/.35)).toFixed(3);
@@ -1275,7 +1637,7 @@ requestAnimationFrame(tpFrame);
 {
 const aw=document.getElementById('aw'),btn=document.getElementById('awBtn'),pv=document.getElementById('awPv'),pi=pv.querySelector('img');
 btn.addEventListener('click',()=>{const o=aw.classList.toggle('open');btn.textContent=o?'свернуть':'показать больше';btn.setAttribute('aria-expanded',o)});
-aw.querySelectorAll('[data-img].aw-a').forEach(a=>{const im=new Image();im.src=a.dataset.img});
+// The hovered award asks for its own image. No eager fetch of the full list.
 let mx=0,my=0,px=0,py=0,on=false;
 aw.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;const a=e.target.closest('[data-img].aw-a');
   if(a){if(!on){px=mx;py=my}on=true;if(pi.getAttribute('src')!==a.dataset.img)pi.src=a.dataset.img}else on=false;pv.classList.toggle('on',on)});
@@ -1306,11 +1668,8 @@ const vis=()=>Math.max(1,Math.round(t.parentElement.clientWidth/(c[0].offsetWidt
 function go(k){i=Math.max(0,Math.min(mx(),k));t.style.transform=`translate3d(${-i*(c[0].offsetWidth+24)}px,0,0)`;n.textContent=(i+1)+' / '+c.length;pv.disabled=i===0;nx.disabled=i>=mx()}
 pv.addEventListener('click',()=>go(i-1));nx.addEventListener('click',()=>go(i+1));addEventListener('resize',()=>go(i));go(0);
 }
-/* ---- форма: проверка без отправки; «наверх» в футере ---- */
+/* ---- «наверх» в футере ---- */
 {
-const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
-if(fm)fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
-  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Не получилось отправить. Попробуйте ещё раз или напишите на info@ascreen.ru.'});
 const tt=document.getElementById('toTop');
 if(tt)tt.addEventListener('click',e=>{e.preventDefault();try{if(typeof lenis!=='undefined'&&lenis){lenis.scrollTo(0,{duration:1.2});return}}catch(_){}scrollTo({top:0,behavior:'smooth'})});
 }
@@ -1329,10 +1688,51 @@ function renderCursor(){
   cx+=(mx-cx)*.2; cy+=(my-cy)*.2;
   hcur.style.left=cx.toFixed(1)+'px'; hcur.style.top=cy.toFixed(1)+'px';
 }
+const mediaVideos=[P.scene.media.querySelector('video'),P.red.media.querySelector('video'),P.pink.media.querySelector('video'),...csSlides.map(slide=>slide.querySelector('video'))];
+// Load stills before their sections, including deep links and reverse scrolling.
+function nearSection(node, load, margin) {
+  if(!node || !('IntersectionObserver' in window)){load();return}
+  const watcher=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){watcher.disconnect();load()}
+  },{rootMargin:margin+'px 0px'});
+  watcher.observe(node);
+}
+nearSection(list,()=>{
+  mediaVideos.forEach(v=>{if(v&&v.dataset.poster)v.poster=v.dataset.poster});
+},Math.max(900,innerHeight*1.25));
+nearSection(document.getElementById('hist'),()=>{
+  document.querySelectorAll('[data-still]').forEach(el=>{el.style.backgroundImage='url("'+el.dataset.still+'")'});
+  document.documentElement.style.setProperty('--break-image','url("img/break.jpg")');
+},Math.max(2400,innerHeight*6));
+function prepareTeamImage(){
+  if(curPic.hasAttribute('src'))return;
+  curPic.src=curPic.dataset.team;
+  document.documentElement.style.setProperty('--team-image','url("img/team.jpg")');
+}
+nearSection(stLast,prepareTeamImage,Math.max(1280,2*innerHeight));
+nearSection(document.getElementById('tp'),prepareTeamImage,innerHeight);
+const mediaMotion=matchMedia('(prefers-reduced-motion: reduce)'), mediaConnection=navigator.connection;
+let mediaPosterReady=false, mediaMoved=false, mediaDirection=1, mediaY=0, mediaDirectionY=0;
+const mediaPlayback=createVideoPlayback(mediaVideos,()=>!document.hidden&&!mediaMotion.matches);
+function syncMedia(y){
+  if(Math.abs(y-mediaDirectionY)>2){mediaDirection=y>mediaDirectionY?1:-1;mediaDirectionY=y}
+  if(Math.abs(y)>3)mediaMoved=true;
+  mediaY=y;
+  const conserve=!!(mediaConnection&&(mediaConnection.saveData||/^(slow-)?2g$/.test(mediaConnection.effectiveType)));
+  mediaPlayback.apply(videoLoadPlan(mediaFrame,{hidden:document.hidden,reduced:mediaMotion.matches||!!mediaConnection?.saveData,conserve,
+    direction:mediaDirection,moved:mediaMoved,posterReady:mediaPosterReady}));
+}
+heroPosterReady.then(()=>{mediaPosterReady=true;syncMedia(mediaY)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mediaPlayback.pause()});
+addEventListener('pagehide',()=>mediaPlayback.pause());
+addEventListener('pageshow',()=>mediaPlayback.pause());
+if(mediaMotion.addEventListener)mediaMotion.addEventListener('change',()=>syncMedia(mediaY));
+if(mediaConnection&&mediaConnection.addEventListener)mediaConnection.addEventListener('change',()=>syncMedia(mediaY));
+document.addEventListener('pointerdown',()=>{mediaPlayback.retry();syncMedia(mediaY)},{passive:true});
 function tick(t){
   if(lenis)lenis.raf(t);
   const y=lenis?lenis.scroll:scrollY;
-  renderCases(); renderReel(); render(stageOf(y)); renderHist(); renderWave(); renderCurtain(); renderCursor();
+  renderCases(); renderReel(); render(stageOf(y)); renderHist(); renderWave(); renderCurtain(); renderCursor(); syncMedia(y);
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -1351,8 +1751,6 @@ requestAnimationFrame(tick);
   const gRed=document.getElementById('preRed'), preNum=document.getElementById('preNum');
   const draw=sc=>{const tr=`translate(${px-A.x*sc} ${py-A.y*sc}) scale(${sc})`;g.setAttribute('transform',tr);gRed.setAttribute('transform',tr)};
   layout(); draw(s0); addEventListener('resize',()=>{if(!pre.classList.contains('gone')){layout();draw(s0)}});
-  const video=()=>new Promise(r=>{const v=document.querySelector('.p-scene video');if(!v||v.readyState>=3)return r();
-    v.addEventListener('canplay',r,{once:true});v.addEventListener('error',r,{once:true});});
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const reveal=()=>{
     document.body.classList.add('ready');
@@ -1360,10 +1758,19 @@ requestAnimationFrame(tick);
     setTimeout(()=>document.body.classList.add('done'),1500);
   };
   const finish=()=>{pre.classList.add('gone');stage.style.transform='';document.documentElement.classList.remove('loading');if(lenis)lenis.start()};
-  /* счётчик загрузки: шрифты, первое видео и минимальная пауза; цифры догоняют реальный прогресс плавно */
+  // If the document itself took a while to arrive, reveal the page without
+  // making the visitor wait through the decorative counter and zoom as well.
+  const slowStart=performance.now()>1200 || (mediaConnection &&
+    (mediaConnection.saveData || /^(slow-)?[23]g$/.test(mediaConnection.effectiveType)));
+  if(slowStart){
+    Promise.race([Promise.all([heroPosterReady,fontsReady]),wait(550)]).then(()=>{
+      reveal();finish();
+    });
+  }else{
+  /* счётчик загрузки: шрифты, постер и прежняя минимальная пауза; видео не задерживает открытие */
   let target=0, shown=0;
   const add=n=>()=>{target+=n};
-  const P=[fontsReady.then(add(35)),Promise.race([video(),wait(4000)]).then(add(45)),wait(reduce?300:1100).then(add(20))];
+  const P=[Promise.race([fontsReady,wait(1800)]).then(add(35)),heroPosterReady.then(add(45)),wait(reduce?300:1100).then(add(20))];
   const count=new Promise(res=>{const st=()=>{shown=Math.min(target,shown+Math.max(.4,(target-shown)*.08));preNum.textContent=Math.floor(shown)+'%';
     if(shown>=100)res();else requestAnimationFrame(st)};requestAnimationFrame(st)});
   Promise.all([...P,count]).then(()=>wait(150)).then(()=>{
@@ -1381,6 +1788,7 @@ requestAnimationFrame(tick);
     };
     requestAnimationFrame(step);
   });
+  }
 }
 
 function scrollToY(to){
@@ -1409,7 +1817,12 @@ document.getElementById('down').addEventListener('click',()=>{
   const box=document.getElementById('push');if(!box)return;
   const im=document.getElementById('pushImg'),t=document.getElementById('pushT'),d=document.getElementById('pushD'),n=document.getElementById('pushN');
   let i=0,tm=0,busy=0;
-  const set=k=>{i=(k+N.length)%N.length;im.src=N[i][0];t.textContent=N[i][1];d.textContent=N[i][2];n&&(n.textContent=(i+1)+' / '+N.length)};
+  const set=k=>{i=(k+N.length)%N.length;const src=N[i][0],stem=src.slice(0,-4);
+    if(im.getAttribute('src')!==src){
+      im.srcset=stem+'-push-128.webp 128w, '+stem+'-push-288.webp 288w, '+src+(i===3?' 1198w':' 1680w');
+      im.src=src;
+    }
+    t.textContent=N[i][1];d.textContent=N[i][2];n&&(n.textContent=(i+1)+' / '+N.length)};
   const run=()=>{clearTimeout(tm);box.classList.remove('run');void box.offsetWidth;box.classList.add('run');tm=setTimeout(()=>go(i+1),7000)};
   const go=k=>{if(busy)return;busy=1;box.classList.add('sw');setTimeout(()=>{set(k);box.classList.remove('sw');busy=0;run()},350)};
   set(0);setTimeout(()=>{box.classList.add('in');run()},300);
@@ -1420,6 +1833,6 @@ document.getElementById('down').addEventListener('click',()=>{
   const chk=()=>box.classList.toggle('gone',scrollY>innerHeight*.25);addEventListener('scroll',chk,{passive:true});chk();
 })();
 </script>
-<link rel="stylesheet" href="calc/calc.css?v=20261231-0830"><script src="calc/calc.js?v=20261231-0830"></script><script src="nav.js?v=20261231-0830"></script>
+<link rel="stylesheet" href="calc/calc.css?v=20261231-0915"><script src="calc/calc.js?v=20261231-0915"></script><script src="nav.js?v=20261231-0915"></script>
 </body>
 </html>

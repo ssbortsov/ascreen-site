@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="build" content="20261231-0830">
+<meta name="build" content="20261231-0915">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — создание музеев и экспозиций</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,37 +266,98 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 .tp-n{position:fixed;right:var(--g);bottom:20px;font:500 14px/22px Inter,sans-serif;opacity:0;transition:opacity .4s;pointer-events:none}.tp.is-active .tp-n{opacity:1}
 @media(max-width:900px){.tp{display:block;padding:80px 0}.tp-ph,.tp-n{display:none}.tp-l{padding:0 var(--g)}.tp-i{opacity:1!important}.tp-r{grid-template-columns:1fr;row-gap:2px}.tp-r .pl,.tp-r .pv{opacity:1}}
 .mz-th{display:flex;flex-direction:column;gap:32px}.mz-th p{max-width:calc(608.89 * var(--k))}
-/* 03 замысел и проект */
+.mz-team .mz-th>.btn-o{align-self:flex-start}
+/* Решения до первого чертежа. Ряды следуют сетке 2 + 2 + 2 + 3 колонки. */
+.mz-dec-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:92px 0 64px}
+.mz-dec-list{list-style:none;padding:0;margin:80px calc(-1 * var(--g)) 0;border-bottom:1px solid #d9d9d9}
+.mz-dec-row{--step:calc((100% + var(--gut)) * 2 / 9);position:relative;display:grid;grid-template-columns:repeat(3,var(--step)) 1fr;align-items:start;min-height:280px;padding:40px var(--g);border-top:1px solid #d9d9d9;transition:background .45s}
+.mz-dec-row.is-current{background:#ebebeb}
+.mz-dec-no,.mz-dec-title,.mz-dec-copy{margin:0;color:rgba(16,16,16,.3);transition:color .45s}
+.mz-dec-title{grid-area:1/2;min-width:0;overflow-wrap:anywhere;font:400 clamp(20px,2.22vw,32px)/1.1 Inter,sans-serif;padding-right:12px}
+.mz-dec-body{grid-area:1/4;min-width:0;overflow-wrap:anywhere;display:flex;align-items:flex-start;flex-direction:column;gap:24px;max-width:440px}
+.mz-dec-copy{font:400 16px/24px Inter,sans-serif}
+.mz-dec-body .btn-o{opacity:.35;transition:opacity .45s,color .3s,background .3s}
+.mz-dec-row:is(.is-current,:focus-within,:hover) :is(.mz-dec-title,.mz-dec-no,.mz-dec-copy){color:var(--ink)}
+.mz-dec-row:is(.is-current,:focus-within,:hover) .btn-o{opacity:1}
+.mz-dec-photo{position:relative;grid-area:1/3;width:calc(100% - var(--gut));margin:0;aspect-ratio:698/478;pointer-events:none;overflow:hidden;clip-path:inset(0 0 100%);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+.mz-dec-photo img,.mz-dec-panel img{display:block;width:100%;height:100%;object-fit:cover}
+.mz-dec-photo img{position:absolute;inset:0;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mz-dec-row.is-current .mz-dec-photo{clip-path:inset(0)}
+.mz-dec-row.is-current .mz-dec-photo img{transform:none}
+.mz-dec-panel{position:fixed;inset:0 0 0 auto;margin:0;padding:92px var(--g) 56px var(--gut);width:calc(100% - var(--ct) + var(--gut));height:100%;max-height:none;max-width:none;overflow-y:auto;overscroll-behavior:contain;border:0;background:#fff;color:var(--ink)}
+.mz-dec-panel::backdrop{background:rgba(16,16,16,.6)}
+.mz-dec-panel h2{margin:0;font:400 40px/1 Inter,sans-serif}
+.mz-dec-panel .mz-dec-intro{max-width:510px;margin:24px 0 40px;color:var(--mute)}
+.mz-dec-panel img{aspect-ratio:16/9;height:auto;background:#ebebeb}
+.mz-dec-result{margin:40px 0 20px;color:var(--mute)}
+.mz-dec-panel .mz-acc{margin-bottom:40px}
+.mz-dec-panel details{padding:18px 0}
+.mz-dec-panel summary{font:400 20px/28px Inter,sans-serif;overflow-wrap:anywhere}
+.mz-dec-panel details p{font:400 14px/22px Inter,sans-serif;margin:8px 0 0;max-width:510px}
+.mz-dec-panel .mz-dec-close{position:absolute;top:20px;right:var(--g);width:52px;padding:0;font:400 24px/1 Inter,sans-serif}
+html.mz-dec-lock{overflow:hidden}
+@keyframes mzDecIn{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes mzDecShade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .mz-dec-panel[open]{animation:mzDecIn .65s var(--io)}
+ .mz-dec-panel[open]::backdrop{animation:mzDecShade .4s}
+}
+@media(max-width:900px){
+ .mz-dec-head{gap:24px;padding-top:0}
+ .mz-dec-head .t60{font-size:clamp(24px,8.4vw,34px)!important}
+ .mz-dec-list{margin-top:48px}
+ .mz-dec-row{grid-template-columns:48px 1fr;row-gap:16px;padding:24px var(--g);min-height:0}
+ .mz-dec-title{grid-area:1/2;font-size:24px;padding:0;overflow-wrap:anywhere}
+ .mz-dec-photo{grid-area:2/2;width:100%}
+ .mz-dec-body{grid-area:3/2;gap:16px;max-width:none}
+ .mz-dec-copy{font-size:15px;line-height:22px}
+ .mz-dec-body .btn-o{opacity:1}
+ .mz-dec-panel{width:100%;padding:96px var(--g) 48px}
+ .mz-dec-panel h2{font-size:clamp(26px,7vw,36px);overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+ .mz-dec-row,.mz-dec-photo,.mz-dec-photo img,.mz-dec-row *{transition:none!important}
+ .mz-dec-photo{clip-path:none}.mz-dec-photo img{transform:none}
+}
+
+/* Инженеры: при прокрутке открывается следующая карточка. */
 .mz-plan{padding:0}.mz-center{padding:0 var(--g)}
-/* стадии — как akaru/expertises: блок закреплён на экран (заголовок поверх), стадии лежат стопкой.
-   Фото квадратное, прибито к низу экрана, размер min(35vw, 60vh) — как у akaru; текст слева и теги справа центрированы по фото.
-   Следующая стадия открывается снизу (clip-path inset сверху 100%→0), её фото — из щели (по бокам ¼ от верхнего отступа) с зумом 1→1.3; шаг = экран */
-.mz-stw{position:relative;height:calc(var(--n) * 100vh)}
+.mz-stw{position:relative;height:calc(var(--n) * 100vh + 25vh)}
 .mz-stp{position:sticky;top:0;height:100vh;overflow:hidden;--ph:min(calc(600 * var(--k)),calc(100vh - 300px))}
-.mz-plan-h{position:absolute;left:0;right:0;top:0;z-index:5;padding:120px var(--g) 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px;pointer-events:none}
-.mz-plan-h p{max-width:calc(608.89 * var(--k))}
+.mz-plan-h{position:absolute;left:0;right:0;top:0;z-index:5;padding-inline:var(--g);padding-top:88px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;pointer-events:none}
+.mz-plan-h p{width:100%;max-width:1160px}
+@media(min-width:901px){.mz-plan-h p{font-size:clamp(16px,1.6vw,18px);line-height:1.35}}
 .mz-st{position:absolute;inset:0;background:var(--bg,#fff);will-change:clip-path}
-.mz-st:nth-of-type(1){--bg:#fff}.mz-st:nth-of-type(2){--bg:#f4f3f0}.mz-st:nth-of-type(3){--bg:#ebe9e4}.mz-st:nth-of-type(4){--bg:#e1dfd9}
-.mz-st:nth-of-type(5){--bg:#d8d6cf}
-.mz-st:nth-of-type(6){--bg:#cfccc5}
+.mz-st:nth-of-type(1){--bg:#fff}.mz-st:nth-of-type(2){--bg:#f4f3f0}.mz-st:nth-of-type(3){--bg:#ebe9e4}.mz-st:nth-of-type(4){--bg:#e1dfd9}.mz-st:nth-of-type(5){--bg:#d8d5ce}.mz-st:nth-of-type(6){--bg:#d0cdc6}
 .mz-st:not(:nth-of-type(1)){clip-path:inset(100% 0 0)}
-/* по макету 10 · блок 03: текст кол. 1–3, фото кол. 4–6 (451×600, прибито к низу экрана), теги кол. 8–9; текст и теги — по центру фото */
-.mz-st-h,.mz-tags{position:absolute;bottom:calc(var(--ph) / 2);transform:translateY(50%)}
+/* Рамка 451 × 600, постер и видео всегда занимают одно и то же место. */
+.mz-st-h{position:absolute;bottom:calc(var(--ph) / 2);transform:translateY(50%)}
 .mz-st-h{left:var(--g);width:calc(450.67 * var(--k));display:grid;grid-template-columns:16px 1fr;column-gap:24px;align-items:start}.mz-st-h .num{margin-top:calc(clamp(26px,2.78vw,40px) / 2 - 11px)}
 .mz-st-h p{margin-top:12px;max-width:calc(343 * var(--k))}
-.mz-tags{left:var(--tagX,var(--cl));width:calc(100% - var(--tagX,var(--cl)) - var(--g))}
 .mz-st-p{position:absolute;left:calc(494.67 * var(--k));bottom:0;margin:0}
 .mz-imc{position:relative;height:var(--ph);width:calc(var(--ph) * 451 / 600);overflow:hidden;will-change:clip-path}
-.mz-imc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.mz-imc img,.mz-imc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+button.mz-imc{display:block;appearance:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer;touch-action:manipulation}
+button.mz-imc:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.mz-imc video{opacity:0}
+.mz-imc.has-frame video{opacity:1}
 .mz-st:not(:nth-of-type(1)) .mz-imc{clip-path:inset(100% 25% 0)}
+/* В низком окне карточки прокручиваются целиком, без обрезки описаний. */
+@media (min-width:901px) and (max-height:559px), (min-width:901px) and (min-aspect-ratio:3/1){
+ .mz-stw{height:auto}
+ .mz-stp{position:static;height:auto;--ph:min(calc(600 * var(--k)),75vh)}
+ .mz-plan-h{position:static;padding-top:90px}
+ .mz-st{position:static;height:auto;display:flex;align-items:center;gap:calc(24 * var(--k));padding:32px var(--g)}
+ .mz-st,.mz-imc{clip-path:none!important}
+ .mz-st-h,.mz-st-p{position:static;transform:none}
+}
 .mz-center{margin-top:140px;text-align:center}
 .mz-st-p{margin:0}.mz-st-p figcaption{margin-top:12px}
-.mz-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}
-.mz-tags li:not(.mz-st-bl)::before{content:'\\';margin-right:.3em} /* обратный слеш перед тегом — отсылка к логотипу */
 .mz-center{text-align:center}
 /* 04 стройка */
 .mz-build{padding-top:120px;padding-bottom:120px;background:#101010;color:#fff}
-.mz-state.mz-fill{margin:0 0 100px;max-width:calc(1242 * var(--k));line-height:1}
+.mz-state.mz-fill{margin:0 0 24px;max-width:calc(1242 * var(--k));line-height:1}
+.mz-build-lead{margin:0 0 100px}
 .mz-fill span{color:#3d3d3d;transition:color .35s}
 .mz-fill span.on{color:#fff}
 .mz-cols{display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px}
@@ -309,13 +371,6 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 @keyframes mzMarq{to{transform:translateX(calc(-50% - 4px))}}
 @media(prefers-reduced-motion:reduce){.mz-strip-t{animation:none}}
 .mz-strip-t .pic{flex:0 0 calc(587 * var(--k));height:calc(440 * var(--k))}
-/* 05 открытие */
-.mz-open .mz-state{margin:0 0 80px;color:#101010}
-.mz-open-g{display:grid;grid-template-columns:calc(var(--ct) - var(--g) - var(--gut)) 1fr;column-gap:var(--gut);align-items:end}
-.mz-open-big{height:100%;min-height:calc(560 * var(--k))}
-.mz-ast{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(16,16,16,.2)}
-.mz-ast li{display:grid;grid-template-columns:calc(134.22 * var(--k)) 1fr;column-gap:var(--gut);align-items:center;padding:40px 0;border-top:1px solid rgba(16,16,16,.2)}
-.mz-open-b{margin-top:64px;padding-left:calc(var(--ct) - var(--g))}
 /* 06 годы спустя */
 .mz-years{display:grid;grid-template-columns:calc(608.89 * var(--k)) 1fr;column-gap:var(--gut)}
 .mz-years-p{margin:0}.mz-years-p .pic{height:calc(800 * var(--k))}.mz-years-p figcaption{margin-top:12px}
@@ -353,17 +408,12 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 .mz-msg{min-height:22px}.mz-msg.err{color:var(--red)}
 .pic.ph{clip-path:none}
 @media(max-width:900px){.mz-stw{height:auto}.mz-stp{position:static;height:auto;overflow:visible}.mz-st{position:static;clip-path:none!important;height:auto;padding:60px var(--g)}.mz-imc{clip-path:none!important}.mz-hero{height:auto}.mz-stage{position:relative;height:auto;padding-top:140px}.mz-top,.mz-car{position:static}.mz-top .crumb,.mz-top h1,.mz-lede{position:static;width:auto}.mz-fly{display:none}.mz-sl.first{visibility:visible}
- .mz-h,.mz-st,.mz-cols,.mz-open-g,.mz-years,.mz-team-g,.mz-fac li,.mz-faq,.mz-f2{grid-template-columns:1fr;row-gap:24px}.mz-f,.mz-team-b,.mz-open-b{margin-left:0;padding-left:0}.mz-faq-l{position:static}}
+ .mz-h,.mz-st,.mz-cols,.mz-years,.mz-team-g,.mz-fac li,.mz-faq,.mz-f2{grid-template-columns:1fr;row-gap:24px}.mz-f,.mz-team-b{margin-left:0;padding-left:0}.mz-faq-l{position:static}}
 
 /* стройка: колонки всплывают снизу по очереди, пункты внутри — по одному */
 .mz-col{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.215,.61,.355,1),transform .8s cubic-bezier(.215,.61,.355,1);transition-delay:var(--cd,0ms)}
 .mz-col li{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s cubic-bezier(.215,.61,.355,1);transition-delay:var(--ld,0ms)}
 .mz-cols.in .mz-col,.mz-cols.in .mz-col li{opacity:1;transform:none}
-/* мультимедиа: фото слева сменяется по наведению на пункт ✱ */
-.mz-open-big img{opacity:0;transition:opacity .45s}
-.mz-open-big img.on{opacity:1}
-.mz-ast li{cursor:default;transition:opacity .3s}
-.mz-ast:hover li:not(:hover){opacity:.35}
 @media(prefers-reduced-motion:reduce){.mz-col,.mz-col li{opacity:1!important;transform:none!important}}
 
 /* стоимость: факторы — стопка карточек как «как мы работаем» на главной: заголовок слева, фото по центру, описание справа, номер внизу */
@@ -405,12 +455,14 @@ a.btn,.btn{display:inline-flex;align-items:center;justify-content:center;height:
 .mz-first-img img,.mz-fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mz-first-t{position:absolute;left:var(--cc);top:calc(535 * var(--k) + 20px);width:calc(377 * var(--k) + 20px)}
 .mz-first-t .btn{margin-top:calc(56 * var(--k) + 16px);height:52px;min-width:round(down,calc(203 * var(--k)),1px);padding:0 32px}
+.mz-cost .mz-h{grid-template-columns:1fr!important;row-gap:24px}@media(min-width:901px){.mz-cost .mz-h>p{max-width:calc(608.89 * var(--k) + 40px)!important}.mz-cost #mzCostH{white-space:nowrap}} /* «стоимость»: заголовок в строку, лид под ним */
 .mz-fly{position:fixed;left:0;top:0;z-index:1;overflow:hidden;pointer-events:none;visibility:hidden;will-change:transform,width,height}
 @media(max-width:900px){.mz-first{margin:60px 0 0;height:auto;min-height:0}.mz-first-p{position:static;display:flex;flex-direction:column;gap:24px}
  .mz-first-h,.mz-first-img,.mz-first-t{position:static;width:auto}.mz-first-img{height:auto;aspect-ratio:451/320}.mz-first-t .btn{margin-top:24px}.mz-fly{display:none}}
-.mz-cost .mz-h{grid-template-columns:1fr!important;row-gap:24px}@media(min-width:901px){.mz-cost .mz-h>p{max-width:calc(608.89 * var(--k) + 40px)!important}.mz-cost #mzCostH{white-space:nowrap}} /* «стоимость»: заголовок в строку, лид под ним */
+/* «стройка» и лента кадров — на белом (дизайнер, 14.12) */
+section.mz-build,section.mz-strip{background:#fff!important}
 </style>
-<script src="../wide.js?v=20261231-0830"></script>
+<script src="../wide.js?v=20261231-0915"></script>
 <style id="mob">/* ===== мобильная версия «создание музеев» (≤900px) ===== */
 @media(max-width:900px){
 html{overflow-x:clip}
@@ -429,28 +481,22 @@ html{overflow-x:clip}
 .mz-hero.done .mz-sl .mz-cap{opacity:1}.mz-sl::after{opacity:.35!important}
 .mz-cap .t24{font-size:18px;line-height:24px}
 .mz-car-b{padding-top:16px!important}
-/* от идеи до чертежей: стадии одна под другой */
+/* На телефоне карточки инженеров идут одна под другой. */
+.mz-plan{padding:0!important}
 .mz-plan-h{position:static!important;padding:80px var(--g) 0!important;text-align:left!important;align-items:flex-start!important}
 .mz-st{padding:40px var(--g)!important}
-.mz-st-h,.mz-tags,.mz-st-p{position:static!important;transform:none!important;width:auto!important;left:auto!important;bottom:auto!important}
+.mz-st-h,.mz-st-p{position:static!important;transform:none!important;width:auto!important;left:auto!important;bottom:auto!important}
 .mz-st-h{margin-bottom:24px}
 .mz-st-p{margin:0 0 24px!important}
 .mz-imc{width:100%!important;height:auto!important;aspect-ratio:451/600}
-.mz-tags{gap:4px 16px!important}
 /* стройка */
 .mz-build{padding:80px var(--g)!important}
-.mz-state.mz-fill{margin-bottom:56px!important}
+.mz-state.mz-fill{margin-bottom:24px!important}
+.mz-build-lead{margin-bottom:56px}
 .mz-cols{row-gap:48px!important}
 .mz-col ul{padding-left:40px!important}
 .mz-strip{padding-bottom:80px}
 .mz-strip-t .pic{flex-basis:70vw!important;height:52vw!important}
-/* мультимедиа */
-.mz-open .mz-state{margin-bottom:40px}
-.mz-open-big{min-height:0!important;aspect-ratio:4/5}
-.mz-ast li{grid-template-columns:40px 1fr!important;padding:20px 0!important}
-.mz-ast .t40{font-size:24px!important}
-.mz-ast .t24{font-size:18px;line-height:26px}
-.mz-open-b{padding-left:0!important;margin-top:40px}
 /* стоимость */
 .mz-fac li{padding:20px 0}
 /* вопрос-ответ */
@@ -459,8 +505,8 @@ html{overflow-x:clip}
 }
 @media(max-width:900px){.mz-track>.mz-sl:first-child{order:99}}
 </style>
-<link rel="stylesheet" href="../calc/calc.css?v=20261231-0830">
-<link rel="stylesheet" href="../type.css?v=20261231-0830">
+<script src="/dev-stat/events.js" defer referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="../type.css?v=20261231-0915">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -487,70 +533,134 @@ html{overflow-x:clip}
     </div>
   </section>
 
-  <section class="mz-sec mz-plan" aria-labelledby="mzPlanH">
-    <div class="mz-stw" style="--n:5"><div class="mz-stp">
-    <div class="mz-plan-h">
-      <h2 class="t60" id="mzPlanH" data-split="ch">больше ста решений<br>до первого чертежа</h2>
+  <section class="mz-sec mz-decisions" aria-labelledby="mzDecisionsH">
+    <div class="mz-dec-head">
+      <h2 class="t60" id="mzDecisionsH" data-split="ch">больше ста решений <br>до первого чертежа</h2>
       <p class="t20" data-split="ln">Пять стадий. У каждой свой результат, который вы получаете на руки.</p>
     </div>
-    <article class="mz-st">
-      <div class="mz-st-h"><span class="t14 num">01</span><div><h3 class="t40">концепция</h3></div></div>
-      <figure class="mz-st-p"><div class="mz-imc"><img src="img/istoriya-deneg.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>исследование</li><li>концепция содержания</li><li>сценарий и драматургия</li><li>архитектурно-художественное решение</li><li>описание каждой инсталляции и её контента</li><li>оценка мультимедиа</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="0" aria-haspopup="dialog">подробнее</button></li></ul>
-    </article>
-    <article class="mz-st">
-      <div class="mz-st-h"><span class="t14 num">02</span><div><h3 class="t40">проектирование</h3></div></div>
-      <figure class="mz-st-p"><div class="mz-imc"><img src="img/epribor.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>проект мультимедиа</li><li>задания на нагрузки</li><li>электроснабжение</li><li>сети и микроклимат</li><li>требования к аппаратной</li><li>увязка с проектом здания</li><li>рабочая документация</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="1" aria-haspopup="dialog">подробнее</button></li></ul>
-    </article>
-    <article class="mz-st">
-      <div class="mz-st-h"><span class="t14 num">03</span><div><h3 class="t40">производство и монтаж</h3></div></div>
-      <figure class="mz-st-p"><div class="mz-imc"><img src="img/boldino.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>конструкции</li><li>витрины</li><li>контент</li><li>монтаж</li><li>авторский надзор</li><li>кураторский надзор</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="2" aria-haspopup="dialog">подробнее</button></li></ul>
-    </article>
-    <article class="mz-st">
-      <div class="mz-st-h"><span class="t14 num">04</span><div><h3 class="t40">пусконаладка</h3></div></div>
-      <figure class="mz-st-p"><div class="mz-imc"><img src="img/ladoga.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>запуск систем</li><li>проверка сценариев</li><li>обучение персонала</li><li>исполнительная документация</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="3" aria-haspopup="dialog">подробнее</button></li></ul>
-    </article>
-    <article class="mz-st">
-      <div class="mz-st-h"><span class="t14 num">05</span><div><h3 class="t40">сервис</h3></div></div>
-      <figure class="mz-st-p"><div class="mz-imc"><img src="img/tgk-1.jpg" alt="" loading="lazy"></div></figure>
-      <ul class="mz-tags t14"><li>обслуживание</li><li>обновление контента</li><li>модернизация</li><li class="mz-st-bl"><button type="button" class="btn-o mz-st-b" data-stp="4" aria-haspopup="dialog">подробнее</button></li></ul>
-    </article>
-    </div></div>
+    <ol class="mz-dec-list">
+      <li class="mz-dec-row is-current">
+        <span class="mz-dec-no">01</span>
+        <figure class="mz-dec-photo"><img src="img/istoriya-deneg.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <h3 class="mz-dec-title">концепция</h3>
+        <div class="mz-dec-body">
+          <p class="mz-dec-copy">Исследование, концепция содержания, сценарий и драматургия, архитектурно-художественное решение, описание каждой инсталляции и её контента, оценка мультимедиа.</p>
+          <button type="button" class="btn-o" aria-label="подробнее — концепция" aria-haspopup="dialog" aria-controls="mzDecision1">подробнее</button>
+        </div>
+      </li>
+      <li class="mz-dec-row">
+        <span class="mz-dec-no">02</span>
+        <figure class="mz-dec-photo"><img src="img/epribor.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <h3 class="mz-dec-title">проектирование</h3>
+        <div class="mz-dec-body">
+          <p class="mz-dec-copy">Проект мультимедиа, задания на нагрузки, электроснабжение, сети и микроклимат, требования к аппаратной, увязка с проектом здания, рабочая документация.</p>
+          <button type="button" class="btn-o" aria-label="подробнее — проектирование" aria-haspopup="dialog" aria-controls="mzDecision2">подробнее</button>
+        </div>
+      </li>
+      <li class="mz-dec-row">
+        <span class="mz-dec-no">03</span>
+        <figure class="mz-dec-photo"><img src="img/boldino.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <h3 class="mz-dec-title">производство и монтаж</h3>
+        <div class="mz-dec-body">
+          <p class="mz-dec-copy">Конструкции, витрины, контент, монтаж под авторским и кураторским надзором.</p>
+          <button type="button" class="btn-o" aria-label="подробнее — производство и монтаж" aria-haspopup="dialog" aria-controls="mzDecision3">подробнее</button>
+        </div>
+      </li>
+      <li class="mz-dec-row">
+        <span class="mz-dec-no">04</span>
+        <figure class="mz-dec-photo"><img src="img/ladoga.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <h3 class="mz-dec-title">пусконаладка</h3>
+        <div class="mz-dec-body">
+          <p class="mz-dec-copy">Запуск систем, проверка сценариев, обучение персонала, исполнительная документация.</p>
+          <button type="button" class="btn-o" aria-label="подробнее — пусконаладка" aria-haspopup="dialog" aria-controls="mzDecision4">подробнее</button>
+        </div>
+      </li>
+      <li class="mz-dec-row">
+        <span class="mz-dec-no">05</span>
+        <figure class="mz-dec-photo"><img src="img/tgk-1.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <h3 class="mz-dec-title">сервис</h3>
+        <div class="mz-dec-body">
+          <p class="mz-dec-copy">Обслуживание, обновление контента, модернизация.</p>
+          <button type="button" class="btn-o" aria-label="подробнее — сервис" aria-haspopup="dialog" aria-controls="mzDecision5">подробнее</button>
+        </div>
+      </li>
+    </ol>
   </section>
 
-  <section class="mz-sec mz-build" aria-label="Стройка">
-    <p class="t40 mz-state mz-fill" id="mzFill"><span>Основные</span> <span>деньги</span> <span>и риски</span> <span>проекта —</span> <span>на стройке.</span> <span>Мы не передаём</span> <span>чертежи</span> <span>и не исчезаем:</span> <span>ведём</span> <span>экспозицию</span> <span>вместе</span> <span>с генподрядчиком</span> <span>и следим,</span> <span>чтобы</span> <span>построенное</span> <span>совпало</span> <span>с задуманным.</span> </p>
+  <section class="mz-sec mz-build" aria-labelledby="mzFill">
+    <h2 class="t40 mz-state mz-fill" id="mzFill"><span>Стройка</span> <span>под</span> <span>надзором</span> <span>авторов</span></h2>
+    <p class="t20 mz-build-lead">Мы ведём объект до открытия вместе с генподрядчиком.</p>
     <div class="mz-cols" id="mzCols">
-      <div class="mz-col"><div class="mz-col-h"><span class="t14">01</span><h3 class="t40">сопровождение</h3></div><ul class="t20"><li>технические условия строителям</li><li>работа с генподрядчиком</li><li>приёмка помещения под экспозицию</li><li>авторский надзор по дизайн-проекту</li><li>согласование изменений на площадке</li><li>координация смежников: свет, вентиляция, слаботочка</li></ul></div>
-      <div class="mz-col"><div class="mz-col-h"><span class="t14">02</span><h3 class="t40">контроль</h3></div><ul class="t20"><li>контроль монтажа</li><li>кураторский надзор</li><li>контроль производства витрин и конструкций</li><li>проверка закладных и кабельных трасс</li><li>пусконаладка мультимедиа</li><li>приёмка и исполнительная документация</li></ul></div>
-      <div class="mz-col"><div class="mz-col-h"><span class="t14">03</span><h3 class="t40">допуски</h3></div><ul class="t20"><li>СРО на проектирование</li><li>СРО на строительство</li><li>лицензия Минкультуры на работы на объектах культурного наследия</li><li>лицензия МЧС на монтаж систем безопасности</li></ul></div>
+      <div class="mz-col"><div class="mz-col-h"><span class="t14">01</span><h3 class="t40">Сопровождение</h3></div><ul class="t20"><li>Выдаём технические условия под экспозицию: нагрузки, закладные, электроснабжение, слаботочные сети, микроклимат.</li><li>Принимаем помещение.</li><li>Согласуем каждое изменение проекта со сценарием.</li></ul></div>
+      <div class="mz-col"><div class="mz-col-h"><span class="t14">02</span><h3 class="t40">Контроль</h3></div><ul class="t20"><li>Проверяем закладные и кабельные трассы до закрытия стен.</li><li>Ведём авторский и кураторский надзор за производством и монтажом.</li><li>Запускаем мультимедиа и сдаём исполнительную документацию.</li></ul></div>
+      <div class="mz-col"><div class="mz-col-h"><span class="t14">03</span><h3 class="t40">Допуски</h3></div><ul class="t20"><li>СРО на проектирование и строительство,</li><li>лицензия Минкультуры на работы на объектах культурного наследия,</li><li>лицензия МЧС на монтаж систем безопасности.</li></ul></div>
     </div>
   </section>
   <section class="mz-strip" aria-label="Кадры из кейсов">
     <div class="mz-strip-t" id="mzStrip"><div class="pic on"><img src="img/epribor.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/gps.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/boldino.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/ladoga.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/teatr.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/fakel.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/epribor.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/gps.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/boldino.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/ladoga.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/teatr.jpg" alt="" draggable="false"></div><div class="pic on"><img src="img/fakel.jpg" alt="" draggable="false"></div></div>
   </section>
 
-  <section class="mz-sec mz-open" aria-labelledby="mzGalH">
-    <div class="mz-plan-h mz-stages-h">
-      <h2 class="t60" id="mzGalH" data-split="ch">за каждой инсталляцией<br>наши инженеры</h2>
-      <p class="t20" data-split="ln">Разрабатываем, программируем и собираем руками сами.</p>
+  <section class="mz-sec mz-plan" id="engineers" aria-labelledby="mzPlanH">
+    <div class="mz-stw" style="--n:6"><div class="mz-stp">
+    <div class="mz-plan-h">
+      <h2 class="t60" id="mzPlanH" data-split="ch">Инженерная школа Ascreen</h2>
+      <p class="t20" data-split="ln">За четверть века в Ascreen сформировалась собственная инженерная школа. Многие компетенции, которыми сегодня обладает наша команда, практически невозможно найти на открытом рынке. Они складывались десятилетиями в процессе решения уникальных технологических задач и передаются от одного поколения инженеров к другому.</p>
+      <p class="t20" data-split="ln">Так создаются технологии, которые позволяют воплощать самые сложные художественные замыслы.</p>
     </div>
-    <ol class="mz-tech" id="mzTech">
-      <li class="mz-tr on"><span class="mz-tr-n">01</span><figure class="mz-tr-ph"><img src="img/boldino.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">Realbook</h3><div class="mz-tr-c"><p class="mz-tr-d">Страницы книги оживают в&nbsp;виртуальной реальности.</p><p class="mz-tr-m">[проект, год]</p></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">02</span><figure class="mz-tr-ph"><img src="img/transgaz-tomsk.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">бурение</h3><div class="mz-tr-c"><p class="mz-tr-d">Посетитель управляет буровой джойстиком.</p><p class="mz-tr-m">[проект, год]</p></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">03</span><figure class="mz-tr-ph"><img src="img/vef-25.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">заправка танкера</h3><div class="mz-tr-c"><p class="mz-tr-d">Игра на&nbsp;точность управления.</p><p class="mz-tr-m">[проект, год]</p></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">04</span><figure class="mz-tr-ph"><img src="img/fizika.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">интерактивные метки</h3><div class="mz-tr-c"><p class="mz-tr-d">Игра с&nbsp;интерактивными метками.</p><p class="mz-tr-m">[проект, год]</p></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">05</span><figure class="mz-tr-ph"><img src="../img/cases/c-lukoil-poster.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">Ford&nbsp;T</h3><div class="mz-tr-c"><p class="mz-tr-d">Подлинный Ford&nbsp;T: посетитель за&nbsp;рулём, вокруг движется проекционная панорама.</p><p class="mz-tr-m">музей ЛУКОЙЛ</p></div></li>
-      <li class="mz-tr"><span class="mz-tr-n">06</span><figure class="mz-tr-ph"><img src="img/epribor.jpg" alt="" loading="lazy"></figure><h3 class="mz-tr-t">манипуляторы</h3><div class="mz-tr-c"><p class="mz-tr-d">Манипуляторы на&nbsp;основе приборов завода объясняют, как работает навигация.</p><p class="mz-tr-m">«Электроприбор», Тамбов</p></div></li>
-    </ol>
+    <article class="mz-st" aria-labelledby="mzStageH1">
+      <div class="mz-st-h"><span class="t14 num">01</span><div><h3 class="t40" id="mzStageH1">RealBook</h3><p class="t14">Посетитель перелистывает настоящую книгу. На её страницах проекция оживляет старинные карты и рисунки.</p></div></div>
+      <figure class="mz-st-p">
+        <button class="mz-imc" type="button" aria-label="Видео «RealBook»" aria-pressed="false">
+          <img src="img/engineers/realbook.webp?v=20261231-0915" alt="" loading="lazy" decoding="async">
+          <video data-src="img/engineers/realbook.mp4?v=20261231-0915" muted playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </figure>
+    </article>
+    <article class="mz-st" aria-labelledby="mzStageH2">
+      <div class="mz-st-h"><span class="t14 num">02</span><div><h3 class="t40" id="mzStageH2">Кинетические инсталляции</h3><p class="t14">Панели видеостены меняют положение в такт изображению. Движение экранов придаёт плоской картинке объём.</p></div></div>
+      <figure class="mz-st-p">
+        <button class="mz-imc" type="button" aria-label="Видео «Кинетические инсталляции»" aria-pressed="false">
+          <img src="img/engineers/kinetic.webp?v=20261231-0915" alt="" loading="lazy" decoding="async">
+          <video data-src="img/engineers/kinetic.mp4?v=20261231-0915" muted playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </figure>
+    </article>
+    <article class="mz-st" aria-labelledby="mzStageH3">
+      <div class="mz-st-h"><span class="t14 num">03</span><div><h3 class="t40" id="mzStageH3">Манипуляторы роборуки</h3><p class="t14">Две роборуки поворачивают экраны и сводят их вместе. В этот момент два фрагмента пейзажа складываются в одну картину.</p></div></div>
+      <figure class="mz-st-p">
+        <button class="mz-imc" type="button" aria-label="Видео «Манипуляторы роборуки»" aria-pressed="false">
+          <img src="img/engineers/robot.webp?v=20261231-0915" alt="" loading="lazy" decoding="async">
+          <video data-src="img/engineers/robot.mp4?v=20261231-0915" muted playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </figure>
+    </article>
+    <article class="mz-st" aria-labelledby="mzStageH4">
+      <div class="mz-st-h"><span class="t14 num">04</span><div><h3 class="t40" id="mzStageH4">Воссоздание исторической среды</h3><p class="t14">В «Болдине» интерактивные экспонаты дополняют интерьер усадьбы и рассказывают о жизни Пушкина.</p></div></div>
+      <figure class="mz-st-p">
+        <div class="mz-imc"><img src="../kejsy/img/boldino-g10.jpg" alt="Восстановленный интерьер усадьбы в Большом Болдине" loading="lazy" decoding="async"></div>
+      </figure>
+    </article>
+    <article class="mz-st" aria-labelledby="mzStageH5">
+      <div class="mz-st-h"><span class="t14 num">05</span><div><h3 class="t40" id="mzStageH5">Динамический терминал</h3><p class="t14">В музее «ОДК-Климов» посетитель перемещает экран вдоль авиадвигателя и видит, как устроены и работают его узлы.</p></div></div>
+      <figure class="mz-st-p">
+        <div class="mz-imc"><img src="../img/cases/c-odk-klimov-poster.jpg" alt="Передвижной экран у авиадвигателя в музее «ОДК-Климов»" loading="lazy" decoding="async"></div>
+      </figure>
+    </article>
+    <article class="mz-st" aria-labelledby="mzStageH6">
+      <div class="mz-st-h"><span class="t14 num">06</span><div><h3 class="t40" id="mzStageH6">Кинетические люстры</h3></div></div>
+      <figure class="mz-st-p">
+        <button class="mz-imc" type="button" aria-label="Видео «Кинетические люстры»" aria-pressed="false">
+          <img src="img/engineers/lights.webp?v=20261231-0915" alt="" loading="lazy" decoding="async">
+          <video data-src="img/engineers/lights.mp4?v=20261231-0915" muted playsinline preload="none" aria-hidden="true"></video>
+        </button>
+      </figure>
+    </article>
+    </div></div>
   </section>
 
 
   <section class="mz-sec mz-team" aria-labelledby="mzTeamH" style="padding-bottom:0">
-    <div class="mz-th"><h2 class="t60" id="mzTeamH" data-split="ch">у музея будет автор</h2><p class="t20" data-split="ln">С вами работает команда проекта, а не отдел продаж. Креативный директор ведёт музей от первого исследования до открытия.</p></div>
+    <div class="mz-th"><h2 class="t60" id="mzTeamH" data-split="ch">Команда вашего наследия</h2><p class="t20" data-split="ln">Кураторы, архитекторы и инженеры работают в одной компании, поэтому замысел доходит до открытия без потерь.</p><a class="btn-o" href="../kompaniya/index.html#tp">Вся команда →</a></div>
 
   </section>
   <section class="tp" id="tp" aria-label="Люди команды">
@@ -594,16 +704,92 @@ html{overflow-x:clip}
 
   <section class="mz-sec mz-dark mz-form" id="ctaBlock" aria-labelledby="mzFormH">
     <div class="mz-h"><h2 class="t60" id="mzFormH" data-split="ch">расскажите<br>о вашей идее</h2><p class="t20" data-split="ln">Опишите тему, город и помещение, что уже подготовлено и к какой дате нужен результат. Если пока есть только идея — этого достаточно.</p></div>
-    <form class="mz-f" id="mzForm" novalidate>
-      <label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться" autocomplete="name"></label>
-      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru" autocomplete="email"></label>
-      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+    <form class="mz-f" id="mzForm" method="dialog" novalidate autocomplete="off" aria-describedby="mzMsg">
+      <label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться"></label>
+      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru"></label>
+      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__"></label>
       <label class="mz-ok t14"><input type="checkbox" name="ok"> Я согласен на обработку персональных данных и с политикой конфиденциальности</label>
-      <button class="btn-o light" type="submit">отправить заявку</button>
-      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite"></p>
+      <button class="btn-o light" type="submit" disabled>проверить заявку</button>
+      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite">Тестовый режим. Используйте вымышленные данные. Отправка отключена.</p>
     </form>
   </section>
 </main>
+
+<dialog class="mz-dec-panel" id="mzDecision1" aria-labelledby="mzDecTitle1" data-lenis-prevent>
+  <button type="button" class="btn-o mz-dec-close" aria-label="Закрыть" autofocus>×</button>
+  <h2 id="mzDecTitle1">концепция</h2>
+  <p class="mz-dec-intro">Определяем, о чём и для кого будет музей, и превращаем материал в маршрут с драматургией.</p>
+  <img src="img/istoriya-deneg.jpg" alt="" loading="lazy" decoding="async">
+  <p class="mz-dec-result">что вы получаете</p>
+  <div class="mz-acc">
+    <details><summary>исследование<span class="pm" aria-hidden="true"></span></summary><p>Изучаем фонды, архивы и аудиторию, интервьюируем команду музея и смотрим аналоги.</p></details>
+    <details><summary>концепция содержания<span class="pm" aria-hidden="true"></span></summary><p>Формулируем главную идею экспозиции и делим материал на темы и разделы.</p></details>
+    <details><summary>сценарий и драматургия<span class="pm" aria-hidden="true"></span></summary><p>Выстраиваем маршрут посетителя: порядок залов, ритм, кульминации и паузы.</p></details>
+    <details><summary>архитектурно-художественное решение<span class="pm" aria-hidden="true"></span></summary><p>Пространство, свет, цвет и материалы экспозиции в планах и визуализациях.</p></details>
+    <details><summary>описание каждой инсталляции и её контента<span class="pm" aria-hidden="true"></span></summary><p>Для каждой точки — что видит и делает посетитель, какой контент и техника нужны.</p></details>
+    <details><summary>оценка мультимедиа<span class="pm" aria-hidden="true"></span></summary><p>Состав оборудования и предварительная стоимость мультимедийной части.</p></details>
+  </div>
+  <a class="btn" href="#ctaBlock">обсудить проект</a>
+</dialog>
+<dialog class="mz-dec-panel" id="mzDecision2" aria-labelledby="mzDecTitle2" data-lenis-prevent>
+  <button type="button" class="btn-o mz-dec-close" aria-label="Закрыть" autofocus>×</button>
+  <h2 id="mzDecTitle2">проектирование</h2>
+  <p class="mz-dec-intro">Переводим концепцию в проект, по которому можно строить: мультимедиа, инженерия и увязка со зданием.</p>
+  <img src="img/epribor.jpg" alt="" loading="lazy" decoding="async">
+  <p class="mz-dec-result">что вы получаете</p>
+  <div class="mz-acc">
+    <details><summary>проект мультимедиа<span class="pm" aria-hidden="true"></span></summary><p>Схемы, спецификации оборудования и программные решения для всех инсталляций.</p></details>
+    <details><summary>задания на нагрузки<span class="pm" aria-hidden="true"></span></summary><p>Нагрузки на перекрытия и стены от конструкций, витрин и техники.</p></details>
+    <details><summary>электроснабжение<span class="pm" aria-hidden="true"></span></summary><p>Мощности, точки подключения и схемы питания экспозиции.</p></details>
+    <details><summary>сети и микроклимат<span class="pm" aria-hidden="true"></span></summary><p>Слаботочные сети, вентиляция и климат для техники и экспонатов.</p></details>
+    <details><summary>требования к аппаратной<span class="pm" aria-hidden="true"></span></summary><p>Размещение серверов и управляющего оборудования, охлаждение и доступ.</p></details>
+    <details><summary>увязка с проектом здания<span class="pm" aria-hidden="true"></span></summary><p>Согласуем решения экспозиции с архитекторами и инженерами здания.</p></details>
+    <details><summary>рабочая документация<span class="pm" aria-hidden="true"></span></summary><p>Комплект чертежей, по которому строят, производят и монтируют.</p></details>
+  </div>
+  <a class="btn" href="#ctaBlock">обсудить проект</a>
+</dialog>
+<dialog class="mz-dec-panel" id="mzDecision3" aria-labelledby="mzDecTitle3" data-lenis-prevent>
+  <button type="button" class="btn-o mz-dec-close" aria-label="Закрыть" autofocus>×</button>
+  <h2 id="mzDecTitle3">производство и монтаж</h2>
+  <p class="mz-dec-intro">Изготавливаем конструкции, витрины и контент и монтируем под авторским и кураторским надзором.</p>
+  <img src="img/boldino.jpg" alt="" loading="lazy" decoding="async">
+  <p class="mz-dec-result">что вы получаете</p>
+  <div class="mz-acc">
+    <details><summary>конструкции<span class="pm" aria-hidden="true"></span></summary><p>Изготавливаем несущие и декоративные конструкции экспозиции на своём производстве.</p></details>
+    <details><summary>витрины<span class="pm" aria-hidden="true"></span></summary><p>Музейные витрины с подсветкой, замками и климатом для экспонатов.</p></details>
+    <details><summary>контент<span class="pm" aria-hidden="true"></span></summary><p>Снимаем, рисуем, анимируем и программируем контент для инсталляций.</p></details>
+    <details><summary>монтаж под авторским и кураторским надзором<span class="pm" aria-hidden="true"></span></summary><p>Монтируем на объекте и сверяем результат с проектом и замыслом кураторов.</p></details>
+  </div>
+  <a class="btn" href="#ctaBlock">обсудить проект</a>
+</dialog>
+<dialog class="mz-dec-panel" id="mzDecision4" aria-labelledby="mzDecTitle4" data-lenis-prevent>
+  <button type="button" class="btn-o mz-dec-close" aria-label="Закрыть" autofocus>×</button>
+  <h2 id="mzDecTitle4">пусконаладка</h2>
+  <p class="mz-dec-intro">Запускаем все системы, проверяем сценарии и передаём музей команде, которая будет с ним работать.</p>
+  <img src="img/ladoga.jpg" alt="" loading="lazy" decoding="async">
+  <p class="mz-dec-result">что вы получаете</p>
+  <div class="mz-acc">
+    <details><summary>запуск систем<span class="pm" aria-hidden="true"></span></summary><p>Включаем и настраиваем оборудование, свет, звук и управление залом.</p></details>
+    <details><summary>проверка сценариев<span class="pm" aria-hidden="true"></span></summary><p>Проходим маршрут как посетитель и отлаживаем каждый сценарий взаимодействия.</p></details>
+    <details><summary>обучение персонала<span class="pm" aria-hidden="true"></span></summary><p>Учим сотрудников музея включать, обслуживать и обновлять экспозицию.</p></details>
+    <details><summary>исполнительная документация<span class="pm" aria-hidden="true"></span></summary><p>Передаём документацию по тому, как всё построено и подключено.</p></details>
+  </div>
+  <a class="btn" href="#ctaBlock">обсудить проект</a>
+</dialog>
+<dialog class="mz-dec-panel" id="mzDecision5" aria-labelledby="mzDecTitle5" data-lenis-prevent>
+  <button type="button" class="btn-o mz-dec-close" aria-label="Закрыть" autofocus>×</button>
+  <h2 id="mzDecTitle5">сервис</h2>
+  <p class="mz-dec-intro">Остаёмся рядом после открытия: обслуживаем технику, обновляем контент и модернизируем экспозицию.</p>
+  <img src="img/tgk-1.jpg" alt="" loading="lazy" decoding="async">
+  <p class="mz-dec-result">что вы получаете</p>
+  <div class="mz-acc">
+    <details><summary>обслуживание<span class="pm" aria-hidden="true"></span></summary><p>Регламентные работы, ремонт и замена оборудования.</p></details>
+    <details><summary>обновление контента<span class="pm" aria-hidden="true"></span></summary><p>Меняем и дополняем контент под новые выставки и события.</p></details>
+    <details><summary>модернизация<span class="pm" aria-hidden="true"></span></summary><p>Обновляем технику и добавляем новые инсталляции в действующую экспозицию.</p></details>
+  </div>
+  <a class="btn" href="#ctaBlock">обсудить проект</a>
+</dialog>
+
 <footer class="ft f9">
   <div class="f9-top">
     <p class="f9-addr">Санкт-Петербург,<br>Торфяная дорога, 7Ф, офис 1114</p>
@@ -669,14 +855,66 @@ const hdr=document.getElementById('hdr'),ctaB=document.getElementById('ctaBlock'
 const ftEl=document.querySelector('.ft');const onScroll=()=>{hdr.classList.toggle('plain',[ftEl].some(el=>{const r=el.getBoundingClientRect();return r.top<81&&r.bottom>0}))};
 
 
+/* Решения: выделяем ближайшую к центру строку. Диалог не меняет прокрутку страницы. */
+{
+  const list=document.querySelector('.mz-dec-list');
+  const rows=[...list.children];
+  let active=rows[0], pending=false;
+  function select(row){
+    if(row===active)return;
+    active.classList.remove('is-current');
+    row.classList.add('is-current');
+    active=row;
+  }
+  function update(){
+    pending=false;
+    const middle=innerHeight/2, box=list.getBoundingClientRect();
+    if(box.top>=middle){select(rows[0]);return}
+    if(box.bottom<=middle){select(rows[rows.length-1]);return}
+    const current=rows.find(row=>row.getBoundingClientRect().bottom>=middle);
+    if(current)select(current);
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  if(window.ResizeObserver)new ResizeObserver(schedule).observe(list);
+  update();
+
+  for(const row of rows){
+    const button=row.querySelector('button'), panel=document.getElementById(button.getAttribute('aria-controls'));
+    button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))select(row)});
+    button.addEventListener('click',()=>{
+      select(row);
+      if(lenis)lenis.stop();
+      document.documentElement.classList.add('mz-dec-lock');
+      panel.querySelectorAll('details[open]').forEach(item=>{item.open=false});
+      panel.showModal();
+      panel.scrollTop=0;
+    });
+    panel.querySelector('button').addEventListener('click',()=>panel.close());
+    panel.addEventListener('click',e=>{
+      if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close();
+    });
+    panel.addEventListener('close',()=>{
+      document.documentElement.classList.remove('mz-dec-lock');
+      if(lenis)lenis.start();
+      if(panel.returnValue==='form'){
+        panel.returnValue='';
+        ctaB.querySelector('h2').setAttribute('tabindex','-1');
+        ctaB.querySelector('h2').focus({preventScroll:true});
+        scrollToY(ctaB.offsetTop);
+      }else button.focus({preventScroll:true});
+      schedule();
+    });
+    panel.querySelector('a').addEventListener('click',e=>{e.preventDefault();panel.close('form')});
+  }
+}
+
 /* стройка: колонки целиком всплывают снизу по очереди, пункты в каждой появляются один за другим */
 {const cols=document.getElementById('mzCols');if(cols){
   [...cols.children].forEach((c,ci)=>{c.style.setProperty('--cd',ci*180+'ms');c.querySelectorAll('li').forEach((li,i)=>li.style.setProperty('--ld',ci*180+350+i*110+'ms'))});
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cols.classList.add('in');io.disconnect()}}),{rootMargin:'0px 0px -15% 0px'});io.observe(cols)}}
-/* мультимедиа: наведение на пункт ✱ меняет фото слева (остаётся последнее выбранное) */
-{const ph=document.getElementById('mzOpenPh'),ast=document.getElementById('mzAst');if(ph&&ast){const ims=[...ph.querySelectorAll('img')];
-  ims.slice(1).forEach(im=>{const i=new Image();i.src=im.src});
-  ast.querySelectorAll('li').forEach(li=>li.addEventListener('mouseenter',()=>{const n=+li.dataset.i;ims.forEach((im,i)=>im.classList.toggle('on',i===n))}))}}
 
 /* стоимость: тексты карточки фактора проявляются, когда она въезжает */
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-split]').forEach(x=>x.classList.add('on'));io.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
@@ -746,12 +984,6 @@ function drag(el,get,set){let sx=0,s0=0,on=false,moved=0;
   el.addEventListener('pointermove',e=>{if(!on)return;moved=Math.max(moved,Math.abs(e.clientX-sx));set(s0+e.clientX-sx)});
   el.addEventListener('pointerup',()=>{on=false;el.classList.remove('drag')});
   el.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true)}
-/* силовая линия: теги стадий начинаются там же, где текст «обсудить проект» в шапке (сверяем каждый кадр — шапка меняет вид на узких окнах и после загрузки шрифта) */
-{const root=document.documentElement;let tx=null;
- (function f(){const c=document.querySelector('a.cta'),t=[...document.querySelectorAll('.mz-tags')].find(x=>x.offsetWidth);
-  if(c&&t){const rg=document.createRange();rg.selectNodeContents(c);const cr=rg.getBoundingClientRect(),tr=t.getBoundingClientRect(),d=cr.left-tr.left;
-   if(Math.abs(d)>.5&&tr.width){const sc=t.offsetWidth/tr.width,cur=parseFloat(getComputedStyle(t).left)||0;tx=cur+d*sc;root.style.setProperty('--tagX',tx+'px')}}
-  requestAnimationFrame(f)})()}
 /* ---- люди команды: активное — имя, ближайшее к центру экрана (как dontmatter.eu/about) ---- */
 {
 const tp=document.getElementById('tp'), tpItems=[...tp.querySelectorAll('.tp-i')], tpImgs=[...document.querySelectorAll('#tpPh img')], tpN=document.getElementById('tpN');
@@ -785,38 +1017,34 @@ requestAnimationFrame(tpFrame);
  (function f(){const r=fp.getBoundingClientRect(),h=innerHeight,p=Math.min(1,Math.max(0,(h*.85-r.top)/(h*.85-h*.35+r.height*.3)));
   const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n));requestAnimationFrame(f)})()}}
 
-/* стадии: шаг = innerHeight скролла; p — доля открытия очередной стадии (линейно от скролла, плавность — от Lenis, как у akaru) */
-const stw=document.querySelector('.mz-stw'), stg=[...document.querySelectorAll('.mz-st')];
+/* Инженеры: одна карточка на экран, на телефоне обычная колонка. */
+const stw=document.querySelector('.mz-stw'), stg=[...document.querySelectorAll('.mz-plan .mz-st')];
+const stFlow=matchMedia('(max-width:900px), (max-height:559px), (min-aspect-ratio:3/1)');
+stw.style.setProperty('--n',stg.length);
+let stActive=null;
+function stAccess(active){
+  if(stActive===active)return;
+  stActive=active;
+  stg.forEach((st,i)=>{const hidden=active!==-1&&i!==active;st.inert=hidden;st.setAttribute('aria-hidden',String(hidden))});
+}
 function stFrame(){
-  if(innerWidth<=900)return;
+  if(stFlow.matches){
+    stAccess(-1);return;
+  }
   const H=innerHeight, y=-stw.getBoundingClientRect().top;
+  stAccess(Math.min(stg.length-1,Math.max(0,Math.floor(y/H+.5))));
   stg.forEach((st,i)=>{if(!i)return;
     const p=cl((y-(i-1)*H)/H), t=(1-p)*100;
     st.style.clipPath=`inset(${t.toFixed(3)}% 0% 0%)`;
     const ic=st.querySelector('.mz-imc');ic.style.clipPath=`inset(${t.toFixed(3)}% ${(t/4).toFixed(3)}% 0%)`;
-    const im=ic.querySelector('img');if(im)im.style.transform=`scale(${(1+.3*p).toFixed(4)})`;
   });
 }
 const tick=()=>{frame();stFrame();requestAnimationFrame(tick)};requestAnimationFrame(tick);
-/* форма: проверка без отправки */
-const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
-fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
-  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Не получилось отправить. Попробуйте ещё раз или напишите на info@ascreen.ru.'});
 }
 
 if(lenis)lenis.on('scroll',onScroll); else addEventListener('scroll',onScroll,{passive:true});
-document.getElementById('down').addEventListener('click',()=>scrollToY(document.querySelector('.mz-plan').offsetTop-81));
+document.getElementById('down').addEventListener('click',()=>{const target=document.querySelector('.mz-decisions');if(target)scrollToY(target.offsetTop-81)});
 document.getElementById('ctaTop').addEventListener('click',e=>{e.preventDefault();scrollToY(ctaB.offsetTop)});
-
-
-/* форма — маска телефона, демо-подтверждение */
-
-/* форма заявки: проверка без отправки */
-{const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
- if(fm){const ph=fm.tel;ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(!d){ph.value='';return}if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
-  const p=d.slice(1);let o='+7';if(p.length)o+=' ('+p.slice(0,3);if(p.length>=3)o+=')';if(p.length>3)o+=' '+p.slice(3,6);if(p.length>6)o+='-'+p.slice(6,8);if(p.length>8)o+='-'+p.slice(8,10);ph.value=o});
- fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
-  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Заполните имя, почту или телефон и отметьте согласие.'})}}
 
 
 }
@@ -931,70 +1159,6 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
 .aw ::placeholder,.mz-form ::placeholder,.cta-block ::placeholder,.mz-dark ::placeholder{color:rgba(16,16,16,.45)!important}
 .mz-form .mz-ok input,.cta-block .mz-ok input{border:1px solid #101010!important}
 .mz-build .mz-fill span{color:#c4c4c4!important}.mz-build .mz-fill span.on{color:#101010!important}
-
-/* технологии — строки по референсу lympro.ru: номер · фото · заголовок · текст; активная строка (ближе к центру экрана) подсвечена,
-   её фото проявляется и выходит за нижний край строки, текст «собирается» из случайных символов */
-.mz-tech{list-style:none;margin:80px calc(-1 * var(--g)) 0;padding:0;counter-reset:none}
-.mz-tr{position:relative;display:grid;grid-template-columns:calc(var(--c3) - var(--g)) calc(var(--ct) - var(--c3)) calc(var(--cc) - var(--ct)) 1fr;align-items:start;min-height:280px;padding:40px var(--g);border-top:1px solid #d9d9d9;transition:background .45s}
-.mz-tr:last-child{border-bottom:1px solid #d9d9d9}
-.mz-tr.on{background:#ebebeb;z-index:2}
-.mz-tr-n,.mz-tr-t{margin:0;font:400 clamp(24px,2.22vw,32px)/1.1 Inter,sans-serif;color:rgba(16,16,16,.3);transition:color .45s}
-.mz-tr-n{font:500 14px/22px Inter,sans-serif}
-.mz-tr-d{margin:0;max-width:440px;font:400 16px/24px Inter,sans-serif;color:rgba(16,16,16,.3);transition:color .45s}
-.mz-tr.on .mz-tr-n,.mz-tr.on .mz-tr-t,.mz-tr.on .mz-tr-d{color:#101010}
-.mz-tr-m{margin:16px 0 0;font:500 14px/22px Inter,sans-serif;color:rgba(16,16,16,.3)}.mz-tr.on .mz-tr-m{color:rgba(16,16,16,.5)}
-.mz-plan .mz-tag-m{color:#8c8c8c}
-section.mz-build,section.mz-strip{background:#fff!important}
-.mz-plan .mz-imc{width:var(--ph)}
-@media(max-width:900px){.mz-plan .mz-imc{width:100%!important;aspect-ratio:1!important}.mz-plan .mz-st-p{left:auto!important}}
-.mz-stages-h{position:static!important;padding:0 0 64px!important;align-items:flex-start!important;text-align:left!important}
-.mz-tr-ph{position:absolute;left:var(--c3);top:40px;width:calc(var(--ct) - var(--c3) - var(--gut));aspect-ratio:1;margin:0;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-.mz-tr-ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.mz-tr.on .mz-tr-ph{clip-path:inset(0 0 0 0)}
-@media(min-width:901px){.mz-tr-ph{bottom:40px;height:auto;aspect-ratio:auto;left:var(--ct);width:calc(var(--cc) - var(--ct) - var(--gut))}.mz-tech .mz-tr .mz-tr-t{grid-column:2;grid-row:1}} /* фото не выходит за плашку; заголовок во 2-й колонке, фото — в 3-й */ /* фото не выходит за плашку строки: высота = высота строки минус отступы */
-.mz-tr.on .mz-tr-ph img{transform:none}
-.mz-tr-t{grid-column:3}.mz-tr-c{grid-column:4;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.mz-tr-b{opacity:.35;pointer-events:none;transition:opacity .45s,background .3s,color .3s}.mz-tr.on .mz-tr-b{opacity:1;pointer-events:auto}.mz-tr-b:hover{background:#101010;color:#fff}
-@media(max-width:900px){.mz-tech{margin-top:48px}.mz-tr{grid-template-columns:48px 1fr;row-gap:16px;min-height:0;padding:24px var(--g)}
-.mz-tr-n{grid-row:1}.mz-tr-t{grid-column:2;grid-row:1}.mz-tr-c{grid-column:2;grid-row:3;gap:16px}.mz-tr-d{font-size:15px;line-height:22px}.mz-tr-b{opacity:1;pointer-events:auto}
-.mz-tr-ph{position:relative;left:auto;top:auto;grid-column:2;grid-row:2;width:100%;aspect-ratio:4/3}}
-
-/* стадии: заголовок в одну строку, лид в одну строку */
-@media(min-width:901px){.mz-plan-h{padding-top:92px!important;gap:16px!important}.mz-plan-h h2{white-space:nowrap}.mz-plan-h p{max-width:none!important;white-space:nowrap}}
-/* заявление над технологиями — 2/3 ширины экрана */
-.mz-open .mz-state{max-width:calc(100vw * 2 / 3 - var(--g))}
-@media(max-width:900px){.mz-open .mz-state{max-width:none}}
-
-.mz-st-bl{flex-basis:100%;margin-top:20px}.mz-st-b{pointer-events:auto}
-.mz-st-b:hover{background:#101010;color:#fff}
-/* попап технологии — в стиле калькулятора: справа на полэкрана */
-#tpScrim{pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}#tpScrim.on{pointer-events:auto;visibility:visible;transition:opacity .5s}
-.tch-pop .calc-x{display:grid!important}
-.tch-pop .calc-h{margin-top:0}
-.tch-pop{padding-top:96px!important}
-.tch-ph{margin:40px 0 0;aspect-ratio:16/9;overflow:hidden;background:#ebebeb}
-.tch-ph img{width:100%;height:100%;object-fit:cover;display:block}
-.tch-in,.tch-cs{list-style:none;margin:0;padding:0}
-.tch-in li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid #eaeaea;font:400 20px/28px Inter,sans-serif}
-.tch-in li:last-child{border-bottom:0}
-.tch-in li::before{content:"✱";position:absolute;left:0;top:12px;color:#8c8c8c}
-.tch-cs a{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #eaeaea;color:#101010;text-decoration:none;font:400 20px/28px Inter,sans-serif;transition:color .2s}
-.tch-cs li:last-child a{border-bottom:0}
-.tch-cs a::after{content:"↗";color:#8c8c8c}
-.tch-cs a:hover{color:#8c8c8c}
-.tch-go{margin-top:40px}
-@media(max-width:900px){.tch-pop{width:100%}.tch-in li,.tch-cs a{font-size:16px;line-height:24px}}
-
-.tch-in li::before{content:none!important}
-.tch-in li{padding-left:0!important}
-.tch-in details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-.tch-in details summary::-webkit-details-marker{display:none}
-.tch-in .pm{flex:none;position:relative;width:16px;height:16px;margin-top:4px}
-.tch-in .pm::before,.tch-in .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .4s cubic-bezier(.76,0,.24,1)}
-.tch-in .pm::after{transform:rotate(90deg)}
-.tch-in details[open] .pm::after{transform:rotate(0)}
-.tch-in details p{margin:8px 0 0;max-width:none;font:400 14px/22px Inter,sans-serif;color:#6b6b6b}
-.tch-go{display:flex!important;width:max-content;margin-left:auto!important}
 </style>
 <!-- калькулятор проекта: открывается по ссылке «калькулятор» в шапке -->
 <div class="calc-scrim" id="calcScrim" hidden></div>
@@ -1082,11 +1246,11 @@ section.mz-build,section.mz-strip{background:#fff!important}
   </section>
 
   <div class="calc-total">
-    <p class="calc-k">порядок бюджета</p>
+    <p class="calc-k">пример расчёта · цены условные</p>
     <p class="calc-val">—</p>
     <p class="calc-hint" id="calcHint" aria-live="polite"></p>
   </div>
-  <a class="calc-btn" href="#ctaBlock" data-calc-send>отправить заявку</a>
+  <a class="calc-btn" href="#ctaBlock" data-calc-send>приложить расчёт</a>
 
   <section class="calc-step calc-duo">
     <div><a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать портфолио</b><span>Презентация с&nbsp;портфолио, PDF</span></span></a></div>
@@ -1107,7 +1271,7 @@ section.mz-build,section.mz-strip{background:#fff!important}
   const shut=()=>{if(!box.classList.contains('on'))return;
     scrim.classList.remove('on');box.classList.remove('on');box.setAttribute('aria-hidden','true');
     document.documentElement.classList.remove('calc-open');const l=L();l&&l.start&&l.start();
-    setTimeout(()=>{scrim.hidden=true},500);back&&back.focus&&back.focus()};
+    setTimeout(()=>{if(!box.classList.contains('on'))scrim.hidden=true},500);back&&back.focus&&back.focus()};
   document.querySelectorAll('[data-calc]').forEach(a=>a.addEventListener('click',open));
   box.querySelector('[data-calc-close]').addEventListener('click',shut);
   scrim.addEventListener('click',shut);
@@ -1130,19 +1294,28 @@ section.mz-build,section.mz-strip{background:#fff!important}
     box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
     box.querySelectorAll('.calc-prod').forEach((p,i)=>{const s=p.querySelector('.calc-pr');if(!s||!PR[i])return;const v=i===0?PR[0][cd][ct]:PR[i][ct];s.textContent=fmt(v)+' ₽/м²'+(i===3?' в год':'')});
     depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
-    const a=parseInt(area.value,10)||0;
+    const a=area.valueAsNumber;
     pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
     const n=prods.filter(p=>p.classList.contains('on')).length;
     /* итог: разовые разделы (концепция, проектирование, реализация) × площадь, диапазон −15% / +20%; сервис отдельно, в год */
     const on=prods.map(p=>p.classList.contains('on')),pr=i=>i===0?PR[0][cd][ct]:PR[i][ct];
     const once=[0,1,2].filter(i=>on[i]).reduce((s,i)=>s+pr(i)*a,0),svc=on[3]?pr(3)*a:0;
     const M=v=>v>=1e6?String(Math.round(v/1e5)/10).replace('.',',')+'\u00a0млн':Math.round(v/1e3)+'\u00a0тыс.';
-    const val=box.querySelector('.calc-val');
+    const val=box.querySelector('.calc-val'),hint=box.querySelector('#calcHint');
+    const valid=area.validity.valid&&Number.isFinite(a)&&a>0&&Number.isSafeInteger(Math.ceil(once*1.2+svc));
+    area.setAttribute('aria-invalid',String(!valid));
+    if(!valid){
+      if(val)val.textContent='—';
+      hint.classList.remove('calc-tags');
+      hint.textContent=area.validity.stepMismatch?'Укажите площадь с шагом '+area.step+' м².':'Проверьте площадь. Минимум '+area.min+' м².';
+      box.dataset.sum='';
+      return;
+    }
     if(val)val.textContent=once?`от ${M(once*.85)} до ${M(once*1.2)} ₽`:(svc?`${M(svc)} ₽ в год`:'—');
     const names=['концепция ('+(cd?'полная':'эскизная')+')','проектирование','реализация','сервис'].filter((_,i)=>on[i]&&!(i===3&&once));
-    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(once&&svc?`; сервис — ${M(svc)} ₽ в год`:'');
+    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(svc?(once?'; сервис':'')+` — ${M(svc)} ₽ в год`:'');
     const tags=[`${a} м²`,`класс ${['S','M','L','XL'][ct]}`,...names,...(once&&svc?[`сервис — ${M(svc)} ₽ в год`]:[])];
-    const hint=box.querySelector('#calcHint');hint.classList.toggle('calc-tags',!!n);
+    hint.classList.toggle('calc-tags',!!n);
     if(n)hint.innerHTML=tags.map(t=>'<span>'+t+'</span>').join('');else hint.textContent='Выберите хотя бы один раздел.';
     box.dataset.sum=n?sum+(once?`. Порядок бюджета: от ${M(once*.85)} до ${M(once*1.2)} ₽`:''):'';
   };
@@ -1151,13 +1324,20 @@ section.mz-build,section.mz-strip{background:#fff!important}
   pres.forEach(b=>b.addEventListener('click',()=>{area.value=b.dataset.a;calc()}));
   area.addEventListener('input',calc);
 
-  /* «отправить заявку»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
+  /* «приложить расчёт»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
   const sendBtn=box.querySelector('[data-calc-send]');
   sendBtn&&sendBtn.addEventListener('click',e=>{
     const f=document.getElementById('mzForm')||document.querySelector('#ctaBlock form'),blk=document.getElementById('ctaBlock');
     if(!f||!blk)return;e.preventDefault();
+    calc();
+    if(!box.dataset.sum){
+      const target=area.getAttribute('aria-invalid')==='true'?area:box.querySelector('.calc-chk');
+      target.focus();
+      return;
+    }
     let h=f.querySelector('input[name=calc]');if(!h){h=document.createElement('input');h.type='hidden';h.name='calc';f.prepend(h)}
     h.value=box.dataset.sum||'';
+    h.dispatchEvent(new Event('input',{bubbles:true}));
     let note=f.querySelector('.calc-att');if(!note){note=document.createElement('p');note.className='calc-att';f.prepend(note)}
     note.textContent=h.value?'К заявке приложен расчёт: '+h.value+'.':'';
     shut();
@@ -1173,52 +1353,137 @@ section.mz-build,section.mz-strip{background:#fff!important}
 })();
 </script>
 <script>
-/* технологии: активна строка, ближайшая к центру экрана; текст описания проявляется через фейд */
-(function(){const L=[...document.querySelectorAll('#mzTech .mz-tr')];if(!L.length)return;
-const G='абвгдежзиклмнопрстуфхцчшэюя0123456789/*+=<>';
-L.forEach(li=>{const d=li.querySelector('.mz-tr-d');d.dataset.t=d.textContent});
-function scramble(d){if(d._a)d._a.cancel();d._a=d.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-out'})} // описание проявляется через фейд
-let cur=-1,raf=0;
-function pick(){raf=0;const mid=innerHeight*.45;let best=-1,bd=1e9;
-  L.forEach((li,i)=>{const r=li.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const d=Math.abs(r.top+Math.min(r.height,300)/2-mid);if(d<bd){bd=d;best=i}});
-  if(best<0||best===cur)return;cur=best;L.forEach((li,i)=>li.classList.toggle('on',i===best));scramble(L[best].querySelector('.mz-tr-d'))}
-addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(pick)},{passive:true});
-L.forEach((li,i)=>li.addEventListener('mouseenter',()=>{if(innerWidth<900||i===cur)return;cur=i;L.forEach((x,k)=>x.classList.toggle('on',k===i));scramble(li.querySelector('.mz-tr-d'))}));
-pick();
-})();
-</script>
+/* Инженеры: один показ в видимой карточке, повтор только по нажатию. */
+(() => {
+  const plan = document.querySelector('.mz-plan');
+  if (!plan) return;
 
-<div class="calc-scrim" id="tpScrim"></div>
-<aside class="calc tch-pop" id="tpPop" role="dialog" aria-modal="true" aria-labelledby="tpH" data-lenis-prevent tabindex="-1">
-  <button class="calc-x" type="button" id="tpX" aria-label="Закрыть">×</button>
-  <h2 class="calc-h" id="tpH"></h2>
-  <p class="calc-lead" id="tpLead"></p>
-  <figure class="tch-ph"><img id="tpImg" alt=""></figure>
-  <div class="calc-step"><p class="calc-k" id="tpInK">что входит</p><ul class="tch-in" id="tpIn"></ul></div>
-  <div class="calc-step" id="tpCsW"><p class="calc-k">где применяли</p><ul class="tch-cs" id="tpCs"></ul></div>
-  <a class="btn tch-go" href="#ctaBlock" id="tpGo">обсудить проект</a>
-</aside>
-<script>
-/* попап технологии */
-(function(){const T=[{"t": "кинетика", "im": "fizika", "lead": "Подвижные экраны, кинетические скульптуры и механические инсталляции. Механику, приводы и управление проектируем сами и синхронизируем движение со светом, звуком и видео.", "in": ["кинетические экраны и подвижные проекционные поверхности", "механические макеты и скульптуры с приводами", "синхронизация движения со светом, звуком и видео", "расчёт нагрузок, безопасность и сервисный доступ"], "cs": [["fizika", "инсталляция «Физика финала»"], ["odk-klimov", "музей авиадвигателей «ОДК-Климов»"]]}, {"t": "VR и AR", "im": "boldino", "lead": "Виртуальная и дополненная реальность возвращает то, чего уже нет: здания, интерьеры, события. Делаем VR для групповых сеансов и AR-слои поверх экспонатов на планшетах и смартфонах.", "in": ["VR-сеансы на группу с синхронным запуском", "AR-слои поверх экспонатов и макетов", "реконструкции утраченных зданий и интерьеров", "оборудование, гигиена и сценарий работы смотрителя"], "cs": [["boldino", "музей-заповедник «Болдино»"], ["staraya-ladoga", "музей-заповедник «Старая Ладога»"]]}, {"t": "симуляторы", "im": "transgaz-tomsk", "lead": "Тренажёры и игровые симуляторы, где посетитель сам управляет техникой или процессом. Собираем корпус, подвижную платформу и программу под сценарий экспозиции.", "in": ["пульты и кабины по мотивам реальной техники", "игровая механика и сценарий на 2–5 минут", "подвижные платформы и обратная связь", "рейтинги, статистика и контент для соцсетей"], "cs": [["transgaz-tomsk", "музей «Газпром трансгаз Томск»"], ["fakel", "музей ВК «Факел Ямал»"]]}, {"t": "робототехника", "im": "muzej-vody", "lead": "Манипуляторы, автоматические витрины и движущиеся макеты. Программируем сценарии взаимодействия с посетителем и встраиваем их в общую систему управления залом.", "in": ["манипуляторы и роботизированные демонстрации", "автоматические витрины и подъёмные механизмы", "движущиеся макеты производственных процессов", "интеграция в систему управления залом"], "cs": [["muzej-vody", "музей воды"], ["ink", "музей Иркутской нефтяной компании"]]}, {"t": "ИИ", "im": "fakel", "lead": "Цифровые собеседники, голосовые гиды и генеративные портреты. Обучаем модели на материалах музея, чтобы они отвечали точно и в характере эпохи.", "in": ["цифровые собеседники и герои экспозиции", "голосовые гиды на базе архивов музея", "генеративные портреты и фото посетителей", "модерация ответов и работа без интернета"], "cs": [["fakel", "музей ВК «Факел Ямал»"], ["epribor", "ИВЦ ПАО «Электроприбор»"]]}, {"t": "контент и приложения", "im": "tgk-1", "lead": "Пишем сценарии, снимаем, рисуем и анимируем. Разрабатываем софт для инсталляций и систему, через которую музей сам обновляет экспозицию.", "in": ["сценарии, тексты и работа с архивами", "съёмка, графика, 2D- и 3D-анимация", "софт для интерактивных инсталляций", "CMS: музей сам обновляет экспозицию"], "cs": [["tgk-1", "входная зона ТГК-1"], ["istoriya-deneg", "экспозиция «История денег»"]]}];
-const pop=document.getElementById('tpPop'),scr=document.getElementById('tpScrim');if(!pop)return;let last=null;
-const L=window.lenis||null;
-const SD={"исследование": "Изучаем фонды, архивы и аудиторию, интервьюируем команду музея и смотрим аналоги.", "концепция содержания": "Формулируем главную идею экспозиции и делим материал на темы и разделы.", "сценарий и драматургия": "Выстраиваем маршрут посетителя: порядок залов, ритм, кульминации и паузы.", "архитектурно-художественное решение": "Пространство, свет, цвет и материалы экспозиции в планах и визуализациях.", "описание каждой инсталляции и её контента": "Для каждой точки — что видит и делает посетитель, какой контент и техника нужны.", "оценка мультимедиа": "Состав оборудования и предварительная стоимость мультимедийной части.", "проект мультимедиа": "Схемы, спецификации оборудования и программные решения для всех инсталляций.", "задания на нагрузки": "Нагрузки на перекрытия и стены от конструкций, витрин и техники.", "электроснабжение": "Мощности, точки подключения и схемы питания экспозиции.", "сети и микроклимат": "Слаботочные сети, вентиляция и климат для техники и экспонатов.", "требования к аппаратной": "Размещение серверов и управляющего оборудования, охлаждение и доступ.", "увязка с проектом здания": "Согласуем решения экспозиции с архитекторами и инженерами здания.", "рабочая документация": "Комплект чертежей, по которому строят, производят и монтируют.", "конструкции": "Изготавливаем несущие и декоративные конструкции экспозиции на своём производстве.", "витрины": "Музейные витрины с подсветкой, замками и климатом для экспонатов.", "контент": "Снимаем, рисуем, анимируем и программируем контент для инсталляций.", "монтаж под авторским и кураторским надзором": "Монтируем на объекте и сверяем результат с проектом и замыслом кураторов.", "запуск систем": "Включаем и настраиваем оборудование, свет, звук и управление залом.", "проверка сценариев": "Проходим маршрут как посетитель и отлаживаем каждый сценарий взаимодействия.", "обучение персонала": "Учим сотрудников музея включать, обслуживать и обновлять экспозицию.", "исполнительная документация": "Передаём документацию по тому, как всё построено и подключено.", "обслуживание": "Регламентные работы, ремонт и замена оборудования.", "обновление контента": "Меняем и дополняем контент под новые выставки и события.", "модернизация": "Обновляем технику и добавляем новые инсталляции в действующую экспозицию."};
-const S=[{"t": "концепция", "im": "istoriya-deneg", "lead": "Определяем, о чём и для кого будет музей, и превращаем материал в маршрут с драматургией.", "in": ["исследование", "концепция содержания", "сценарий и драматургия", "архитектурно-художественное решение", "описание каждой инсталляции и её контента", "оценка мультимедиа"], "cs": []}, {"t": "проектирование", "im": "epribor", "lead": "Переводим концепцию в проект, по которому можно строить: мультимедиа, инженерия и увязка со зданием.", "in": ["проект мультимедиа", "задания на нагрузки", "электроснабжение", "сети и микроклимат", "требования к аппаратной", "увязка с проектом здания", "рабочая документация"], "cs": []}, {"t": "производство и монтаж", "im": "boldino", "lead": "Изготавливаем конструкции, витрины и контент и монтируем под авторским и кураторским надзором.", "in": ["конструкции", "витрины", "контент", "монтаж под авторским и кураторским надзором"], "cs": []}, {"t": "пусконаладка", "im": "ladoga", "lead": "Запускаем все системы, проверяем сценарии и передаём музей команде, которая будет с ним работать.", "in": ["запуск систем", "проверка сценариев", "обучение персонала", "исполнительная документация"], "cs": []}, {"t": "сервис", "im": "tgk-1", "lead": "Остаёмся рядом после открытия: обслуживаем технику, обновляем контент и модернизируем экспозицию.", "in": ["обслуживание", "обновление контента", "модернизация"], "cs": []}];
-function open(i,src){const t=(src||T)[i];document.getElementById('tpCsW').hidden=!t.cs.length;document.getElementById('tpInK').textContent=src?'что вы получаете':'что входит';document.getElementById('tpH').textContent=t.t;document.getElementById('tpLead').textContent=t.lead;
-  const im=document.getElementById('tpImg');im.src='img/'+t.im+'.jpg';
-  document.getElementById('tpIn').innerHTML=t.in.map(x=>SD[x]?'<li><details><summary>'+x+'<span class="pm"></span></summary><p>'+SD[x]+'</p></details></li>':'<li>'+x+'</li>').join('');
-  document.getElementById('tpCs').innerHTML=t.cs.map(c=>'<li><a href="../kejsy/index.html#'+c[0]+'">'+c[1]+'</a></li>').join('');
-  pop.scrollTop=0;scr.classList.add('on');pop.classList.add('on');document.documentElement.style.overflow='hidden';try{lenis&&lenis.stop()}catch(e){}
-  setTimeout(()=>pop.focus(),50)}
-function close(){scr.classList.remove('on');pop.classList.remove('on');document.documentElement.style.overflow='';try{lenis&&lenis.start()}catch(e){}if(last)last.focus()}
-document.querySelectorAll('[data-tp]').forEach(b=>b.addEventListener('click',()=>{last=b;open(+b.dataset.tp)}));
-document.querySelectorAll('[data-stp]').forEach(b=>b.addEventListener('click',()=>{last=b;open(+b.dataset.stp,S)}));
-document.getElementById('tpX').addEventListener('click',close);scr.addEventListener('click',close);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});
-document.getElementById('tpGo').addEventListener('click',e=>{e.preventDefault();close();const f=document.getElementById('ctaBlock');if(f)setTimeout(()=>{try{lenis?lenis.scrollTo(f,{duration:1.2}):f.scrollIntoView({behavior:'smooth'})}catch(_){f.scrollIntoView()}},300)});
+  const cards = new Map();
+  for (const button of plan.querySelectorAll('article.mz-st button.mz-imc')) {
+    const video = button.querySelector('video[data-src]');
+    if (video?.dataset.src) {
+      cards.set(button, {button, video, slide: button.closest('article.mz-st'), ratio: 0, auto: true});
+    }
+  }
+  if (!cards.size) return;
+
+  const autoThreshold = 0.30;
+  const manualThreshold = 0.01;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let selected, active, suspended = false;
+
+  function available(card, manual = false) {
+    return card && !suspended && !document.hidden && card.button.isConnected &&
+      card.ratio >= (manual ? manualThreshold : autoThreshold) &&
+      !card.slide.inert && !card.slide.hasAttribute('inert') &&
+      card.slide.getAttribute('aria-hidden') !== 'true';
+  }
+
+  function pause() {
+    if (!active) return;
+    const {button, video} = active.card;
+    active = undefined;
+    button.setAttribute('aria-pressed', 'false');
+    video.pause(); // Сохраняем позицию при уходе с карточки.
+  }
+
+  async function play(card, manual) {
+    if (!available(card, manual) || (!manual && (reduced.matches || card.video.ended))) return;
+    pause();
+    const {button, video} = card;
+    const request = {card, manual};
+    active = request;
+    try {
+      video.muted = true;
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      if (manual && video.ended) video.currentTime = 0;
+      await video.play();
+
+      if (active !== request) {
+        if (active?.card !== card) video.pause();
+        return;
+      }
+      if (!available(card, manual) || (!manual && reduced.matches)) {
+        pause();
+        return;
+      }
+      button.classList.add('has-frame');
+      button.setAttribute('aria-pressed', 'true');
+    } catch {
+      if (active === request) {
+        card.auto = false; // Если автозапуск запрещён, ждём нажатия.
+        pause();
+      }
+    }
+  }
+
+  function update() {
+    if (active?.manual && available(active.card, true)) return;
+
+    // На мобильном запускаем одну карточку с наибольшей видимой частью.
+    if (!available(selected)) selected = undefined;
+    for (const card of cards.values()) {
+      if (available(card) && (!selected || card.ratio > selected.ratio)) selected = card;
+    }
+    if (active && (active.card !== selected || reduced.matches)) pause();
+    if (!active && !reduced.matches && selected?.auto && !selected.video.ended) play(selected, false);
+  }
+
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      cards.get(entry.target).ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+    }
+    update();
+  }, {threshold: [manualThreshold, autoThreshold, 0.5, 0.75, 1]});
+  const access = new MutationObserver(update);
+
+  for (const card of cards.values()) {
+    const {button, video, slide} = card;
+    visibility.observe(button);
+    access.observe(slide, {attributes: true, attributeFilter: ['inert', 'aria-hidden']});
+
+    button.addEventListener('click', () => {
+      if (!available(card, true)) return;
+      if (active?.card === card && !video.ended) {
+        card.auto = false;
+        pause();
+        return;
+      }
+      card.auto = true;
+      selected = card;
+      play(card, true);
+    });
+
+    video.addEventListener('ended', () => {
+      if (!video.ended) return;
+      card.auto = false;
+      if (active?.card === card) pause();
+      // Видео остаётся видимым на последнем кадре.
+    });
+
+    video.addEventListener('pause', () => {
+      if (active?.card === card && video.paused && !video.ended) {
+        card.auto = false;
+        pause();
+      }
+    });
+
+    video.addEventListener('error', () => {
+      if (!video.error) return;
+      card.auto = false;
+      if (active?.card === card) pause();
+      button.classList.remove('has-frame');
+      video.removeAttribute('src');
+      video.load();
+    });
+  }
+
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  window.addEventListener('pagehide', () => { suspended = true; pause(); });
+  window.addEventListener('pageshow', () => { suspended = false; update(); });
 })();
 </script>
-<script src="../nav.js?v=20261231-0830"></script>
+<script src="../nav.js?v=20261231-0915"></script>
 </body>
 </html>

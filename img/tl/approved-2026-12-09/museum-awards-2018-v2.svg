@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">2018 — Музейные награды</title>
+  <desc id="desc">Детальный фронтальный эскиз Музея хлеба и его награды «Музейный Олимп». Горизонтальные карнизы, семь совмещённых оконных осей, козырёк по центру входа. Приз показан крупно, на одной линии основания со зданием. Художественная композиция по фотографиям, не обмерный чертёж.</desc>
+  <defs>
+    <g id="upper-window" stroke-linejoin="round">
+      <path d="M-23 74H23V174H-23Z" fill="#fff" stroke-width="1.05" />
+      <path d="M-20 77H20V171H-20ZM-17 80H17V169H-17Z" stroke-width=".6" />
+      <path d="M-14 83H14V167H-14ZM-14 108H14M-14 111H14M-1.6 111V167M1.6 111V167M-14 138H14M-14 140H14" stroke-width=".7" />
+      <path d="M-11 86H11V105H-11ZM-11 114H-4V135H-11ZM4 114H11V135H4ZM-11 143H-4V164H-11ZM4 143H11V164H4Z" stroke-width=".32" />
+      <path d="M-25 173H25V177H-25ZM-21 178H21M-17 178V181H17V178" fill="#fff" stroke-width=".65" />
+      <path d="M-22 75L-18 80M22 75L18 80M-21 171L-17 168M21 171L17 168" stroke-width=".4" />
+      <path d="M-10 115L-6 120M5 145L9 150M-10 91L-5 96M5 98L9 102" stroke-width=".3" />
+      <path d="M-3 133H3M-3 160H3" stroke-width=".45" />
+    </g>
+    <g id="lower-window" stroke-linejoin="round">
+      <path d="M-22 217H22V304H-22Z" fill="#fff" stroke-width="1.05" />
+      <path d="M-19 220H19V301H-19ZM-16 223H16V298H-16Z" stroke-width=".6" />
+      <path d="M-14 225H14V296H-14ZM-14 243H14M-14 246H14M-1.4 225V242M1.4 225V242M-1.4 246V296M1.4 246V296" stroke-width=".7" />
+      <path d="M-11 228H-4V239H-11ZM4 228H11V239H4ZM-11 249H-4V293H-11ZM4 249H11V293H4Z" stroke-width=".32" />
+      <path d="M-25 303H25V307H-25ZM-21 308H21M-19 309H19" fill="#fff" stroke-width=".7" />
+      <path d="M-22 217H22M-9 207H9L5 216H-5Z" fill="#fff" stroke-width=".6" />
+      <path d="M-12 250L-5 259M5 279L11 286M-11 264L-5 271M-10 231L-6 235" stroke-width=".3" />
+      <path d="M-9 251V293M9 251V293M-9 268Q0 258 9 268Q0 278-9 268M-9 286Q0 276 9 286Q0 295-9 286" stroke-width=".35" />
+    </g>
+    <g id="cornice-bracket">
+      <path d="M-4 49H4V54H3Q7 60 3 65V71H-2V65Q-6 60-3 55H-4Z" fill="#fff" stroke-width=".7" />
+      <path d="M-2 53H2M-1 57Q3 59 0 63V68M-2 70H3" stroke-width=".35" />
+    </g>
+    <g id="iron-scroll">
+      <path d="M0 0Q8 1 8 6Q8 11 3 10Q-1 9 2 6Q5 4 5 7M16 0Q8 1 8 6Q8 11 13 10Q17 9 14 6Q11 4 11 7M8 0V12" stroke-width=".55" />
+    </g>
+    <g id="canopy-post">
+      <path d="M-2 250H2V264L4 268L2 274V288L4 292L2 298V322H4V326H-4V322H-2V298L-4 292L-2 288V274L-4 268L-2 264Z" fill="#fff" stroke-width=".85" />
+      <path d="M-2 255H2M-2 260H2M-3 267H3M-3 270H3M-2 283H2M-3 291H3M-3 294H3M-2 317H2M0 300V321" stroke-width=".35" />
+    </g>
+    <g id="roof-vent">
+      <path d="M-8 18V-6L-1-12L12-8V17Z" fill="#fff" stroke-width=".8" />
+      <path d="M-8-6L4-3L12-8M4-3V18M-9-6L-2-14L13-9L14-6L4-1L-9-4ZM-6 1L2 3M6 3L10 1M-6 7L2 9M6 9L10 7" fill="#fff" stroke-width=".45" />
+    </g>
+  </defs>
+  <g stroke="#8c8c8c" stroke-linecap="round" stroke-linejoin="round">
+    <g id="museum-building">
+      <g id="museum-roof">
+        <path d="M59 96L111 58H631L683 96Z" stroke-width="1.25" fill="#fff" />
+        <path d="M69 94L115 62H627L673 94M111 58H631" stroke-width="0.65" fill="none" />
+        <path d="M84 82H658M97 72H644" stroke-width="0.35" fill="none" />
+        <path d="M133 62L109.20 94" stroke-width="0.4" fill="none" />
+        <path d="M174 62L154.30 94" stroke-width="0.4" fill="none" />
+        <path d="M215 62L199.40 94" stroke-width="0.4" fill="none" />
+        <path d="M256 62L244.50 94" stroke-width="0.4" fill="none" />
+        <path d="M297 62L289.60 94" stroke-width="0.4" fill="none" />
+        <path d="M338 62L334.70 94" stroke-width="0.4" fill="none" />
+        <path d="M379 62L379.80 94" stroke-width="0.4" fill="none" />
+        <path d="M420 62L424.90 94" stroke-width="0.4" fill="none" />
+        <path d="M461 62L470.00 94" stroke-width="0.4" fill="none" />
+        <path d="M502 62L515.10 94" stroke-width="0.4" fill="none" />
+        <path d="M543 62L560.20 94" stroke-width="0.4" fill="none" />
+        <path d="M584 62L605.30 94" stroke-width="0.4" fill="none" />
+        <path d="M625 62L650.40 94" stroke-width="0.4" fill="none" />
+        <path d="M170 77V50H188V77Z" stroke-width="0.8" fill="#fff" />
+        <path d="M167 50L172 44H186L191 50V53H167Z" stroke-width="0.8" fill="#fff" />
+        <path d="M172 56H186M172 61H186M172 66H186M179 53V76" stroke-width="0.35" fill="none" />
+        <path d="M168 77H190V80H168Z" stroke-width="0.65" fill="#fff" />
+        <path d="M426 77V50H444V77Z" stroke-width="0.8" fill="#fff" />
+        <path d="M423 50L428 44H442L447 50V53H423Z" stroke-width="0.8" fill="#fff" />
+        <path d="M428 56H442M428 61H442M428 66H442M435 53V76" stroke-width="0.35" fill="none" />
+        <path d="M424 77H446V80H424Z" stroke-width="0.65" fill="#fff" />
+        <path d="M542 77V50H560V77Z" stroke-width="0.8" fill="#fff" />
+        <path d="M539 50L544 44H558L563 50V53H539Z" stroke-width="0.8" fill="#fff" />
+        <path d="M544 56H558M544 61H558M544 66H558M551 53V76" stroke-width="0.35" fill="none" />
+        <path d="M540 77H562V80H540Z" stroke-width="0.65" fill="#fff" />
+        <path d="M617 62V29H639V62Z" stroke-width="0.9" fill="#fff" />
+        <path d="M614 28H642V33H614Z" stroke-width="0.8" fill="#fff" />
+        <path d="M618 40H638M618 48H638M618 56H638M628 34V40M623 40V48M633 40V48M628 48V56M623 56V61M633 56V61" stroke-width="0.4" fill="none" />
+      </g>
+      <g transform="matrix(1.13 0 0 1 66 56)" id="museum-facade">
+        <path d="M0 44H540V330H0Z" fill="#fff" stroke-width="1.35" />
+        <path d="M1 80H539M1 88H539M1 96H539M1 104H539M1 112H539M1 120H539M1 128H539M1 136H539M1 144H539M1 152H539M1 160H539M1 168H539M1 176H539" stroke-width=".43" />
+        <path d="M8 54V73M16 54V73M24 54V73M32 54V73M40 54V73M48 54V73M56 54V73M64 54V73M72 54V73M80 54V73M88 54V73M96 54V73M104 54V73M112 54V73M120 54V73M128 54V73M136 54V73M144 54V73M152 54V73M160 54V73M168 54V73M176 54V73M184 54V73M192 54V73M200 54V73M208 54V73M216 54V73M224 54V73M232 54V73M240 54V73M248 54V73M256 54V73M264 54V73M272 54V73M280 54V73M288 54V73M296 54V73M304 54V73M312 54V73M320 54V73M328 54V73M336 54V73M344 54V73M352 54V73M360 54V73M368 54V73M376 54V73M384 54V73M392 54V73M400 54V73M408 54V73M416 54V73M424 54V73M432 54V73M440 54V73M448 54V73M456 54V73M464 54V73M472 54V73M480 54V73M488 54V73M496 54V73M504 54V73M512 54V73M520 54V73M528 54V73M536 54V73" stroke-width=".3" />
+        <path d="M0 182H540V188H0ZM0 191H540V196H0ZM0 199H540V205H0Z" fill="#fff" stroke-width=".8" />
+        <path d="M0 310H540V330H0Z" fill="#fff" stroke-width=".9" />
+        <path d="M0 317H540M0 324H540M18 310V317M64 310V317M110 310V317M156 310V317M202 310V317M248 310V317M294 310V317M340 310V317M386 310V317M432 310V317M478 310V317M524 310V317M41 317V324M87 317V324M133 317V324M179 317V324M225 317V324M271 317V324M317 317V324M363 317V324M409 317V324M455 317V324M501 317V324M18 324V330M64 324V330M110 324V330M156 324V330M202 324V330M248 324V330M294 324V330M340 324V330M386 324V330M432 324V330M478 324V330M524 324V330" stroke-width=".4" />
+        <path d="M8 329H532M0 206V309M540 206V309" stroke-width=".5" />
+        <use href="#upper-window" transform="translate(42)" />
+        <use href="#upper-window" transform="translate(118)" />
+        <use href="#upper-window" transform="translate(194)" />
+        <use href="#upper-window" transform="translate(270)" />
+        <use href="#upper-window" transform="translate(346)" />
+        <use href="#upper-window" transform="translate(422)" />
+        <use href="#upper-window" transform="translate(498)" />
+        <use href="#lower-window" transform="translate(42)" />
+        <use href="#lower-window" transform="translate(118)" />
+        <use href="#lower-window" transform="translate(194)" />
+        <use href="#lower-window" transform="translate(346)" />
+        <use href="#lower-window" transform="translate(422)" />
+        <use href="#lower-window" transform="translate(498)" />
+        <path d="M244 217H296V323H244Z" fill="#fff" stroke-width="1.1" />
+        <path d="M248 221H292V321H248ZM251 224H289V320H251ZM269 224V320M271 224V320" stroke-width=".6" />
+        <path d="M254 228H266V275H254ZM274 228H286V275H274ZM254 281H266V294H254ZM274 281H286V294H274ZM254 299H266V316H254ZM274 299H286V316H274Z" stroke-width=".55" />
+        <path d="M257 232H263V271H257M277 232H283V271H277M257 283H263V291H257M277 283H283V291H277M257 302H263V313H257M277 302H283V313H277M266 279V284M274 279V284" stroke-width=".3" />
+        <path d="M238 323H302V327H238ZM234 327H306V331H234Z" fill="#fff" stroke-width=".7" />
+        <path d="M306 254H323V280H306Z" fill="#fff" stroke-width=".65" />
+        <path d="M309 258H320M309 261H320M309 265H318M309 268H320M309 271H317M309 276H320" stroke-width=".32" />
+        <path d="M2 42H538M-6 39H546V46H-6ZM-3 48H543V54H-3Z" fill="#fff" stroke-width="1" />
+        <use href="#cornice-bracket" transform="translate(10)" />
+        <use href="#cornice-bracket" transform="translate(80)" />
+        <use href="#cornice-bracket" transform="translate(156)" />
+        <use href="#cornice-bracket" transform="translate(232)" />
+        <use href="#cornice-bracket" transform="translate(308)" />
+        <use href="#cornice-bracket" transform="translate(384)" />
+        <use href="#cornice-bracket" transform="translate(460)" />
+        <use href="#cornice-bracket" transform="translate(530)" />
+        <path d="M78 48L78 62L81 69V307L78 321L72 324M83 48V61L86 68V307L83 323L75 328" stroke="#fff" stroke-width="5" />
+        <path d="M78 48V62L81 69V307L78 321L72 324M83 48V61L86 68V307L83 323L75 328M77 48H84V55H77ZM80 90H87V94H80M80 177H87V181H80M80 246H87V250H80" stroke-width=".75" />
+        <path d="M451 48V63L454 70V308L451 320L445 324M456 48V62L459 69V309L456 323L448 328" stroke="#fff" stroke-width="5" />
+        <path d="M451 48V63L454 70V308L451 320L445 324M456 48V62L459 69V309L456 323L448 328M450 48H457V55H450ZM453 96H460V100H453M453 181H460V185H453M453 254H460V258H453" stroke-width=".75" />
+        <g id="museum-canopy">
+          <path d="M229 213H311L320 225H220Z" stroke-width="1" fill="#fff" />
+          <path d="M232 216H308M226 222H314M240 216L236 224M255 216L253 224M270 216V224M285 216L287 224M300 216L304 224" stroke-width="0.4" fill="none" />
+          <path d="M220 225H320V230H220Z" stroke-width="0.85" fill="#fff" />
+          <path d="M222 230H318V244H222Z" stroke-width="0.65" fill="#fff" />
+          <use href="#iron-scroll" transform="translate(222 231)" />
+          <use href="#iron-scroll" transform="translate(238 231)" />
+          <use href="#iron-scroll" transform="translate(254 231)" />
+          <use href="#iron-scroll" transform="translate(270 231)" />
+          <use href="#iron-scroll" transform="translate(286 231)" />
+          <use href="#iron-scroll" transform="translate(302 231)" />
+          <path d="M221 244H319V248H221Z" stroke-width="0.8" fill="#fff" />
+          <g transform="translate(226 -2)">
+            <use href="#canopy-post" transform="translate(0 0)" />
+            <path d="M-4 326H4V331H-4Z" stroke-width="0.7" fill="#fff" />
+          </g>
+          <g transform="translate(314 -2)">
+            <use href="#canopy-post" transform="translate(0 0)" />
+            <path d="M-4 326H4V331H-4Z" stroke-width="0.7" fill="#fff" />
+          </g>
+        </g>
+      </g>
+      <path d="M54 387H689V392H54Z" stroke-width="0.85" fill="#fff" />
+      <path d="M58 389H685" stroke-width="0.3" fill="none" />
+      <path d="M90 388V391" stroke-width="0.3" fill="none" />
+      <path d="M162 388V391" stroke-width="0.3" fill="none" />
+      <path d="M234 388V391" stroke-width="0.3" fill="none" />
+      <path d="M306 388V391" stroke-width="0.3" fill="none" />
+      <path d="M378 388V391" stroke-width="0.3" fill="none" />
+      <path d="M450 388V391" stroke-width="0.3" fill="none" />
+      <path d="M522 388V391" stroke-width="0.3" fill="none" />
+      <path d="M594 388V391" stroke-width="0.3" fill="none" />
+      <path d="M666 388V391" stroke-width="0.3" fill="none" />
+    </g>
+    <g id="museum-award" transform="translate(799 60.8) scale(.9)">
+      <g id="award-plinth">
+        <path d="M10 304L20 294H112L122 304V368H10Z" stroke-width="1.3" fill="#fff" />
+        <path d="M10 304H122M20 294L23 301H109L112 294M14 309H118V363H14Z" stroke-width="0.6" fill="none" />
+        <path d="M15 314L21 317L18 324L22 331L18 340L21 346L17 355M117 313L112 318L115 327L111 335L115 344L112 353L116 359M25 363L34 360L44 363M91 361L103 363M31 308L38 311M88 308L96 310" stroke-width="0.4" fill="none" />
+        <path d="M25 319L29 321M32 313L35 316M106 320L110 323M24 349L29 352M35 355L40 357M91 353L95 356M102 347L108 350M47 309L51 312M76 359L81 362" stroke-width="0.32" fill="none" />
+      </g>
+      <path d="M51 291H81V300H51Z" stroke-width="0.85" fill="#fff" />
+      <path d="M56 280H76V292H56Z" stroke-width="0.7" fill="#fff" />
+      <path d="M56 286H76M53 298H79" stroke-width="0.35" fill="none" />
+      <g id="award-relief">
+        <path d="M47 4L54 11L67 16L74 28L83 36L81 44L91 54L93 72L94 111L91 149L89 182L86 217L91 239L86 261L77 279L58 283L47 275L43 264L33 255L35 242L29 230L33 211L30 190L24 171L25 150L20 132L16 108L16 81L20 61L29 43L40 35L37 26L44 18Z" fill="#fff" stroke-width="1.3" />
+        <path d="M47 4L50 17L45 28L42 34L55 39L65 38L76 46L83 45M39 35L28 43L24 57M83 48L86 65L88 107L85 151L83 185L80 216L85 240L80 258L73 272L58 276L47 270M20 66L19 88L22 113L27 137L29 156L28 171L35 191L37 213L33 230L39 243L37 253L46 261" stroke-width=".55" />
+        <path d="M43 32L51 34L56 31L61 36L68 35M45 13L46 22L43 25M53 16L59 20L61 27M65 20L66 28L71 32M25 64L28 58L31 61L30 69M22 83L25 78L27 82L25 89M25 104L28 100L30 106M31 49L35 46L38 50M34 67L36 62L39 65M25 120L30 124L29 131M38 182L42 185M34 223L38 226M79 244L82 249L78 253M74 267L76 263" stroke-width=".4" />
+        <path d="M56 64Q66 60 75 68L81 75L79 81L83 85L79 88L80 93L75 96L72 101L62 99L60 108" stroke-width=".9" />
+        <path d="M78 77L73 75L69 77M78 80L75 80M80 88L76 89M77 93L73 93M72 97L69 96" stroke-width=".48" />
+        <path d="M74 68Q60 57 49 62Q41 66 44 73Q48 79 60 75Q67 72 75 75M46 66Q51 72 59 70Q66 67 72 71M45 76Q50 84 60 79Q69 75 73 79M47 81Q51 91 61 85L68 82M49 87Q54 98 62 91L67 87M54 94Q58 99 65 93M62 96L59 105M66 93L66 102" stroke-width=".7" />
+        <path d="M61 105L53 109L47 107L39 99L34 88M54 108L54 115L65 118L76 108L80 103M74 101L77 107" stroke-width=".8" />
+        <path d="M39 100L35 89L32 83L29 85L32 96L37 108L47 118L57 123L72 117L84 108M36 94L33 91M37 102L41 108M47 111Q56 123 67 115M42 117Q59 138 80 119M47 124Q61 143 80 125" stroke-width=".65" />
+        <path d="M82 112L81 144L77 169L73 190L75 212M79 127L75 147L68 160M47 123L46 148L43 174L40 196L44 212" stroke-width=".8" />
+        <path d="M49 136Q56 150 69 151L77 144M47 147Q55 164 69 169L74 171M49 153Q50 176 44 196L43 210M54 158Q58 181 49 211L48 223M59 164Q65 187 55 215L54 230M65 169Q72 195 62 217L61 234M72 179Q77 197 69 218L68 235" stroke-width=".7" />
+        <path d="M43 211L48 215L52 213L56 220L60 217L66 222L71 218L77 220M47 224Q44 243 38 253M53 228Q51 249 44 260M59 233Q57 251 51 267M65 236Q64 253 58 271M72 235Q73 254 65 273M77 226Q81 247 73 269M45 264Q55 271 68 269" stroke-width=".65" />
+        <path d="M44 252L47 245M51 256L54 247M59 259L62 250M68 260L71 251M42 270L48 273M54 276L60 278M66 276L73 275" stroke-width=".35" />
+        <path d="M26 137Q43 133 47 150Q50 169 34 177M28 141Q41 138 43 152Q45 166 32 171M30 146Q35 143 39 148M30 157Q35 162 40 158M30 163L35 166" stroke-width=".65" />
+        <path d="M84 232Q78 229 77 236Q78 241 82 239M85 243Q79 240 78 246Q79 250 83 249M84 252Q78 249 76 256" stroke-width=".55" />
+      </g>
+      <path d="M43 340L51 328Q68 319 91 325Q80 344 55 341L45 349L42 348L47 337Z" stroke-width="0.85" fill="#fff" />
+      <path d="M51 336Q68 329 87 326M55 331L59 336M63 329L67 334M72 328L76 332M55 340L62 338M44 347L51 336" stroke-width="0.45" fill="none" />
+    </g>
+  </g>
+</svg>

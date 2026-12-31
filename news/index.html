@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
-<meta name="build" content="20261231-0830">
+<meta name="build" content="20261231-0915">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ascreen — новость</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,8 +264,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .mz-form .mz-msg{align-self:flex-end;text-align:right}
 @media(max-width:900px){.mz-form{grid-template-columns:1fr}.mz-form .mz-f{margin-top:40px!important}.mz-form .mz-f button{align-self:stretch!important}}
 </style>
-<script src="../wide.js?v=20261231-0830"></script>
-<link rel="stylesheet" href="../type.css?v=20261231-0830">
+<script src="../wide.js?v=20261231-0915"></script>
+<script src="/dev-stat/events.js" data-section="article" defer referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="../type.css?v=20261231-0915">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -335,13 +337,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
   <section class="mz-sec mz-dark mz-form" id="ctaBlock" aria-labelledby="mzFormH">
     <div class="mz-h"><h2 class="t60" id="mzFormH">расскажите<br>о вашей идее</h2><p class="t20">Опишите тему, город и помещение, что уже подготовлено и к какой дате нужен результат. Если пока есть только идея — этого достаточно.</p></div>
-    <form class="mz-f" id="mzForm" novalidate>
-      <label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться" autocomplete="name"></label>
-      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru" autocomplete="email"></label>
-      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"></label>
+    <form class="mz-f" id="mzForm" method="dialog" novalidate autocomplete="off" aria-describedby="mzMsg">
+      <label><input class="t20" name="name" aria-label="Имя" placeholder="Как к вам обращаться"></label>
+      <label><input class="t20" name="email" aria-label="Почта" type="email" placeholder="mail@example.ru"></label>
+      <label><input class="t20" name="tel" aria-label="Телефон" type="tel" placeholder="+7 (___) ___-__-__"></label>
       <label class="mz-ok t14"><input type="checkbox" name="ok"> Я согласен на обработку персональных данных и с политикой конфиденциальности</label>
-      <button class="btn-o light" type="submit">отправить заявку</button>
-      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite"></p>
+      <button class="btn-o light" type="submit" disabled>проверить заявку</button>
+      <p class="t14 mz-msg" id="mzMsg" role="status" aria-live="polite">Тестовый режим. Используйте вымышленные данные. Отправка отключена.</p>
     </form>
   </section>
 
@@ -444,15 +446,6 @@ document.getElementById('shTg').href=`https://t.me/share/url?url=${U}&text=${T}`
 document.getElementById('shVk').href=`https://vk.com/share.php?url=${U}`;
 const cp=document.getElementById('shCopy');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);cp.textContent='ссылка скопирована'}catch(e){cp.textContent='не получилось — скопируйте из адресной строки'}setTimeout(()=>cp.textContent='скопировать ссылку',2500)});
-
-/* форма — маска телефона, демо-подтверждение */
-
-/* форма заявки: проверка без отправки */
-{const fm=document.getElementById('mzForm'),msg=document.getElementById('mzMsg');
- if(fm){const ph=fm.tel;ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(!d){ph.value='';return}if(d.startsWith('8'))d='7'+d.slice(1);if(!d.startsWith('7'))d='7'+d;d=d.slice(0,11);
-  const p=d.slice(1);let o='+7';if(p.length)o+=' ('+p.slice(0,3);if(p.length>=3)o+=')';if(p.length>3)o+=' '+p.slice(3,6);if(p.length>6)o+='-'+p.slice(6,8);if(p.length>8)o+='-'+p.slice(8,10);ph.value=o});
- fm.addEventListener('submit',e=>{e.preventDefault();const ok=fm.name.value.trim()&&(fm.email.value.includes('@')||fm.tel.value.replace(/\D/g,'').length>=10)&&fm.ok.checked;
-  msg.classList.toggle('err',!ok);msg.textContent=ok?'Спасибо! Заявка у нас — ответим в течение [ДАННЫЕ: N] рабочих часов.':'Заполните имя, почту или телефон и отметьте согласие.'})}}
 
 
 }
@@ -654,11 +647,11 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   </section>
 
   <div class="calc-total">
-    <p class="calc-k">порядок бюджета</p>
+    <p class="calc-k">пример расчёта · цены условные</p>
     <p class="calc-val">—</p>
     <p class="calc-hint" id="calcHint" aria-live="polite"></p>
   </div>
-  <a class="calc-btn" href="#ctaBlock" data-calc-send>отправить заявку</a>
+  <a class="calc-btn" href="#ctaBlock" data-calc-send>приложить расчёт</a>
 
   <section class="calc-step calc-duo">
     <div><a class="calc-pres" href="#"><span class="calc-pi" aria-hidden="true">↓</span><span><b>скачать портфолио</b><span>Презентация с&nbsp;портфолио, PDF</span></span></a></div>
@@ -679,7 +672,7 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   const shut=()=>{if(!box.classList.contains('on'))return;
     scrim.classList.remove('on');box.classList.remove('on');box.setAttribute('aria-hidden','true');
     document.documentElement.classList.remove('calc-open');const l=L();l&&l.start&&l.start();
-    setTimeout(()=>{scrim.hidden=true},500);back&&back.focus&&back.focus()};
+    setTimeout(()=>{if(!box.classList.contains('on'))scrim.hidden=true},500);back&&back.focus&&back.focus()};
   document.querySelectorAll('[data-calc]').forEach(a=>a.addEventListener('click',open));
   box.querySelector('[data-calc-close]').addEventListener('click',shut);
   scrim.addEventListener('click',shut);
@@ -702,19 +695,28 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
     box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
     box.querySelectorAll('.calc-prod').forEach((p,i)=>{const s=p.querySelector('.calc-pr');if(!s||!PR[i])return;const v=i===0?PR[0][cd][ct]:PR[i][ct];s.textContent=fmt(v)+' ₽/м²'+(i===3?' в год':'')});
     depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
-    const a=parseInt(area.value,10)||0;
+    const a=area.valueAsNumber;
     pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
     const n=prods.filter(p=>p.classList.contains('on')).length;
     /* итог: разовые разделы (концепция, проектирование, реализация) × площадь, диапазон −15% / +20%; сервис отдельно, в год */
     const on=prods.map(p=>p.classList.contains('on')),pr=i=>i===0?PR[0][cd][ct]:PR[i][ct];
     const once=[0,1,2].filter(i=>on[i]).reduce((s,i)=>s+pr(i)*a,0),svc=on[3]?pr(3)*a:0;
     const M=v=>v>=1e6?String(Math.round(v/1e5)/10).replace('.',',')+'\u00a0млн':Math.round(v/1e3)+'\u00a0тыс.';
-    const val=box.querySelector('.calc-val');
+    const val=box.querySelector('.calc-val'),hint=box.querySelector('#calcHint');
+    const valid=area.validity.valid&&Number.isFinite(a)&&a>0&&Number.isSafeInteger(Math.ceil(once*1.2+svc));
+    area.setAttribute('aria-invalid',String(!valid));
+    if(!valid){
+      if(val)val.textContent='—';
+      hint.classList.remove('calc-tags');
+      hint.textContent=area.validity.stepMismatch?'Укажите площадь с шагом '+area.step+' м².':'Проверьте площадь. Минимум '+area.min+' м².';
+      box.dataset.sum='';
+      return;
+    }
     if(val)val.textContent=once?`от ${M(once*.85)} до ${M(once*1.2)} ₽`:(svc?`${M(svc)} ₽ в год`:'—');
     const names=['концепция ('+(cd?'полная':'эскизная')+')','проектирование','реализация','сервис'].filter((_,i)=>on[i]&&!(i===3&&once));
-    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(once&&svc?`; сервис — ${M(svc)} ₽ в год`:'');
+    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(svc?(once?'; сервис':'')+` — ${M(svc)} ₽ в год`:'');
     const tags=[`${a} м²`,`класс ${['S','M','L','XL'][ct]}`,...names,...(once&&svc?[`сервис — ${M(svc)} ₽ в год`]:[])];
-    const hint=box.querySelector('#calcHint');hint.classList.toggle('calc-tags',!!n);
+    hint.classList.toggle('calc-tags',!!n);
     if(n)hint.innerHTML=tags.map(t=>'<span>'+t+'</span>').join('');else hint.textContent='Выберите хотя бы один раздел.';
     box.dataset.sum=n?sum+(once?`. Порядок бюджета: от ${M(once*.85)} до ${M(once*1.2)} ₽`:''):'';
   };
@@ -723,13 +725,20 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   pres.forEach(b=>b.addEventListener('click',()=>{area.value=b.dataset.a;calc()}));
   area.addEventListener('input',calc);
 
-  /* «отправить заявку»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
+  /* «приложить расчёт»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
   const sendBtn=box.querySelector('[data-calc-send]');
   sendBtn&&sendBtn.addEventListener('click',e=>{
     const f=document.getElementById('mzForm')||document.querySelector('#ctaBlock form'),blk=document.getElementById('ctaBlock');
     if(!f||!blk)return;e.preventDefault();
+    calc();
+    if(!box.dataset.sum){
+      const target=area.getAttribute('aria-invalid')==='true'?area:box.querySelector('.calc-chk');
+      target.focus();
+      return;
+    }
     let h=f.querySelector('input[name=calc]');if(!h){h=document.createElement('input');h.type='hidden';h.name='calc';f.prepend(h)}
     h.value=box.dataset.sum||'';
+    h.dispatchEvent(new Event('input',{bubbles:true}));
     let note=f.querySelector('.calc-att');if(!note){note=document.createElement('p');note.className='calc-att';f.prepend(note)}
     note.textContent=h.value?'К заявке приложен расчёт: '+h.value+'.':'';
     shut();
@@ -744,6 +753,6 @@ html.calc-open .hdr .hlink.hcalc.hcalc{text-decoration:none;color:var(--red,#FF1
   calc();
 })();
 </script>
-<script src="../nav.js?v=20261231-0830"></script>
+<script src="../nav.js?v=20261231-0915"></script>
 </body>
 </html>

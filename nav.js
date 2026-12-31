@@ -1,4 +1,46 @@
-window.ASCREEN_BUILD='20261231-0830'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+window.ASCREEN_BUILD='20261231-0915'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+/* На dev заявка проверяется только внутри браузера. */
+(()=>{
+  const form=document.querySelector('#ctaBlock form#mzForm[method="dialog"]');
+  if(!form)return;
+  const {name,email,tel,ok}=form.elements;
+  const msg=form.querySelector('#mzMsg'),initial=msg.textContent;
+  let checked=false;
+  const digits=()=>tel.value.replace(/\D/g,'').replace(/^[78](?=\d{10}$)/,'');
+  const validPhone=()=>/^\+?[\d ()-]+$/.test(tel.value.trim())&&digits().length===10;
+  tel.addEventListener('blur',()=>{
+    if(validPhone())tel.value=digits().replace(/^(\d{3})(\d{3})(\d{2})(\d{2})$/,'+7 ($1) $2-$3-$4');
+  });
+  const reset=()=>{
+    checked=false;
+    form.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-errormessage')});
+    msg.classList.remove('err');
+    if(msg.textContent!==initial)msg.textContent=initial;
+  };
+  form.addEventListener('input',reset);
+  form.addEventListener('reset',reset);
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(checked)return;
+    const error=(field,text)=>{
+      msg.classList.add('err');
+      msg.textContent=text;
+      field.setAttribute('aria-invalid','true');
+      field.setAttribute('aria-errormessage',msg.id);
+      field.focus();
+    };
+    if(!name.value.trim())return error(name,'Укажите имя.');
+    if(!email.value&&!tel.value.trim())return error(email,'Укажите почту или телефон.');
+    if(email.value&&(!email.validity.valid||!/@[^@]+\.[^@.]+$/.test(email.value)))return error(email,'Проверьте адрес почты.');
+    if(tel.value.trim()&&!validPhone())return error(tel,'Проверьте номер телефона. После +7 должно быть 10 цифр.');
+    if(!ok.checked)return error(ok,'Отметьте согласие на обработку данных.');
+    checked=true;
+    msg.classList.remove('err');
+    msg.textContent='Проверка пройдена. Тестовая заявка не отправлена.';
+    document.dispatchEvent(new CustomEvent('ascreen:form-checked'));
+  });
+  form.querySelector('button[type="submit"]').disabled=false;
+})();
 /* навигация между страницами прототипа: ссылки шапки и подвала + переключатель страниц */
 (()=>{
   const me=document.currentScript;
@@ -86,6 +128,7 @@ html.mopen .mnu li a{transform:none;transition-delay:calc(.25s + var(--i) * 50ms
 .mnu .ms a{color:#fff;text-decoration:none;transition:opacity .3s}.mnu .ms a:hover{opacity:.55}
 html.mopen .mnu .mc,html.mopen .mnu .ms{opacity:1}
 html.mopen{overflow:hidden}
+@media(max-width:375px){html.hb .hdr .logo svg{width:clamp(94px,calc(100vw - 228px),142px)!important;height:auto!important}}
 @media(max-width:900px){html.hb .cta{left:auto!important;right:calc(var(--g,20px) + 52px + 8px)!important;top:29px!important;height:22px!important;padding:0!important;background:none!important;color:#fff!important;mix-blend-mode:difference!important}html.hb .cta span{mix-blend-mode:normal!important}html.mopen.hb .cta{mix-blend-mode:normal!important}.hlink{display:none!important}.mnu ol{left:20px;top:110px}.mnu .mc{display:none}.mnu .ms{left:20px}}
 `;
   document.head.appendChild(css);
@@ -105,12 +148,17 @@ html.mopen{overflow:hidden}
 <div class="ms"><a href="https://t.me/ascreengroup" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/ascreen" target="_blank" rel="noopener">VK</a><a href="https://rutube.ru/channel/49380340/" target="_blank" rel="noopener">Rutube</a></div>`;
   document.body.appendChild(m);
   const L=()=>{try{return typeof lenis!=='undefined'?lenis:null}catch(e){return null}};
-  const set=on=>{document.documentElement.classList.toggle('mopen',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Закрыть меню':'Меню');const l=L();l&&(on?l.stop&&l.stop():l.start&&l.start());if(on)setTimeout(()=>m.querySelector('a').focus({preventScroll:true}),400);};
+  const set=on=>{document.documentElement.classList.toggle('mopen',on);b.setAttribute('aria-expanded',on);b.setAttribute('aria-label',on?'Закрыть меню':'Меню');const l=L();l&&(on?l.stop&&l.stop():l.start&&l.start());if(on)setTimeout(()=>{if(document.documentElement.classList.contains('mopen'))m.querySelector('a').focus({preventScroll:true})},400);};
   window.__closeMenu=()=>set(false);
   /* один попап за раз: открытие меню закрывает калькулятор */
   b.addEventListener('click',()=>{const H=document.documentElement;if(!H.classList.contains('mopen')&&H.classList.contains('calc-open'))document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));set(!H.classList.contains('mopen'))});
-  /* любая другая кнопка калькулятора (футер, страницы) закрывает меню */
-  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-calc]');if(a&&!m.contains(a)&&document.documentElement.classList.contains('mopen'))set(false)},true);
+  /* Переход к заявке закрывает перекрывающие её панели. */
+  document.addEventListener('click',e=>{
+    const a=e.target.closest?.('[data-calc], #ctaTop');
+    if(!a||m.contains(a))return;
+    if(document.documentElement.classList.contains('mopen'))set(false);
+    if(a.id==='ctaTop'&&document.documentElement.classList.contains('calc-open'))document.querySelector('#calc [data-calc-close]')?.click();
+  },true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('mopen')){set(false);b.focus()}});
   m.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
     if(a.hasAttribute('data-mcalc')){e.preventDefault();e.stopImmediatePropagation();set(false);const c=nav.querySelector('[data-calc]');setTimeout(()=>c&&c.click(),350);return}

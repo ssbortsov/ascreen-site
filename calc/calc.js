@@ -1,9 +1,34 @@
 /* калькулятор: подгружает разметку calc.html и включает панель */
 (async()=>{
+  let pending=false;
   if(!document.getElementById('calc')){
-    const base=document.currentScript?document.currentScript.src:'';
-    const r=await fetch(new URL('calc.html',base||location.href));
-    document.body.insertAdjacentHTML('beforeend',await r.text());
+    const script=new URL(document.currentScript?.src||location.href);
+    const template=new URL('calc.html',script);
+    const version=script.searchParams.get('v');
+    if(version)template.searchParams.set('v',version);
+    // На медленном соединении не теряем первый клик, пока загружается разметка.
+    const triggers=document.querySelectorAll('[data-calc]');
+    const loading=e=>{e.preventDefault();pending=true};
+    triggers.forEach(a=>a.addEventListener('click',loading));
+    try{
+      const response=await fetch(template);
+      if(!response.ok)throw new Error('calc.html');
+      const html=await response.text();
+      if(!html.includes('id="calc"'))throw new Error('calc.html');
+      document.body.insertAdjacentHTML('beforeend',html);
+    }catch{
+      const unavailable=e=>{
+        e.preventDefault();
+        const msg=document.getElementById('mzMsg');
+        if(msg)msg.textContent='Калькулятор не загрузился. Обновите страницу или проверьте заявку без расчёта.';
+        document.getElementById('ctaBlock')?.scrollIntoView();
+      };
+      triggers.forEach(a=>a.addEventListener('click',unavailable));
+      if(pending)triggers[0]?.click();
+      return;
+    }finally{
+      triggers.forEach(a=>a.removeEventListener('click',loading));
+    }
   }
 
   const box=document.getElementById('calc'),scrim=document.getElementById('calcScrim');
@@ -17,7 +42,7 @@
   const shut=()=>{if(!box.classList.contains('on'))return;
     scrim.classList.remove('on');box.classList.remove('on');box.setAttribute('aria-hidden','true');
     document.documentElement.classList.remove('calc-open');const l=L();l&&l.start&&l.start();
-    setTimeout(()=>{scrim.hidden=true},500);back&&back.focus&&back.focus()};
+    setTimeout(()=>{if(!box.classList.contains('on'))scrim.hidden=true},500);back&&back.focus&&back.focus()};
   document.querySelectorAll('[data-calc]').forEach(a=>a.addEventListener('click',open));
   box.querySelector('[data-calc-close]').addEventListener('click',shut);
   scrim.addEventListener('click',shut);
@@ -40,19 +65,28 @@
     box.querySelector('#calcDnote').innerHTML=DEPTH[cd];
     box.querySelectorAll('.calc-prod').forEach((p,i)=>{const s=p.querySelector('.calc-pr');if(!s||!PR[i])return;const v=i===0?PR[0][cd][ct]:PR[i][ct];s.textContent=fmt(v)+' ₽/м²'+(i===3?' в год':'')});
     depth.forEach((b,i)=>b.classList.toggle('on',i===cd));
-    const a=parseInt(area.value,10)||0;
+    const a=area.valueAsNumber;
     pres.forEach(b=>b.classList.toggle('on',+b.dataset.a===a));
     const n=prods.filter(p=>p.classList.contains('on')).length;
     /* итог: разовые разделы (концепция, проектирование, реализация) × площадь, диапазон −15% / +20%; сервис отдельно, в год */
     const on=prods.map(p=>p.classList.contains('on')),pr=i=>i===0?PR[0][cd][ct]:PR[i][ct];
     const once=[0,1,2].filter(i=>on[i]).reduce((s,i)=>s+pr(i)*a,0),svc=on[3]?pr(3)*a:0;
     const M=v=>v>=1e6?String(Math.round(v/1e5)/10).replace('.',',')+'\u00a0млн':Math.round(v/1e3)+'\u00a0тыс.';
-    const val=box.querySelector('.calc-val');
+    const val=box.querySelector('.calc-val'),hint=box.querySelector('#calcHint');
+    const valid=area.validity.valid&&Number.isFinite(a)&&a>0&&Number.isSafeInteger(Math.ceil(once*1.2+svc));
+    area.setAttribute('aria-invalid',String(!valid));
+    if(!valid){
+      if(val)val.textContent='—';
+      hint.classList.remove('calc-tags');
+      hint.textContent=area.validity.stepMismatch?'Укажите площадь с шагом '+area.step+' м².':'Проверьте площадь. Минимум '+area.min+' м².';
+      box.dataset.sum='';
+      return;
+    }
     if(val)val.textContent=once?`от ${M(once*.85)} до ${M(once*1.2)} ₽`:(svc?`${M(svc)} ₽ в год`:'—');
     const names=['концепция ('+(cd?'полная':'эскизная')+')','проектирование','реализация','сервис'].filter((_,i)=>on[i]&&!(i===3&&once));
-    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(once&&svc?`; сервис — ${M(svc)} ₽ в год`:'');
+    const sum=`площадь ${a} м², класс ${['S','M','L','XL'][ct]}`+(names.length?': '+names.join(', '):'')+(svc?(once?'; сервис':'')+` — ${M(svc)} ₽ в год`:'');
     const tags=[`${a} м²`,`класс ${['S','M','L','XL'][ct]}`,...names,...(once&&svc?[`сервис — ${M(svc)} ₽ в год`]:[])];
-    const hint=box.querySelector('#calcHint');hint.classList.toggle('calc-tags',!!n);
+    hint.classList.toggle('calc-tags',!!n);
     if(n)hint.innerHTML=tags.map(t=>'<span>'+t+'</span>').join('');else hint.textContent='Выберите хотя бы один раздел.';
     box.dataset.sum=n?sum+(once?`. Порядок бюджета: от ${M(once*.85)} до ${M(once*1.2)} ₽`:''):'';
   };
@@ -61,13 +95,20 @@
   pres.forEach(b=>b.addEventListener('click',()=>{area.value=b.dataset.a;calc()}));
   area.addEventListener('input',calc);
 
-  /* «отправить заявку»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
+  /* «приложить расчёт»: закрыть калькулятор, приложить расчёт к форме внизу страницы и прокрутить к ней */
   const sendBtn=box.querySelector('[data-calc-send]');
   sendBtn&&sendBtn.addEventListener('click',e=>{
     const f=document.getElementById('mzForm')||document.querySelector('#ctaBlock form'),blk=document.getElementById('ctaBlock');
     if(!f||!blk)return;e.preventDefault();
+    calc();
+    if(!box.dataset.sum){
+      const target=area.getAttribute('aria-invalid')==='true'?area:box.querySelector('.calc-chk');
+      target.focus();
+      return;
+    }
     let h=f.querySelector('input[name=calc]');if(!h){h=document.createElement('input');h.type='hidden';h.name='calc';f.prepend(h)}
     h.value=box.dataset.sum||'';
+    h.dispatchEvent(new Event('input',{bubbles:true}));
     let note=f.querySelector('.calc-att');if(!note){note=document.createElement('p');note.className='calc-att';f.prepend(note)}
     note.textContent=h.value?'К заявке приложен расчёт: '+h.value+'.':'';
     shut();
@@ -80,4 +121,5 @@
     m.addEventListener('click',()=>m.setAttribute('aria-expanded',p.classList.toggle('open')));
   });
   calc();
+  if(pending)open();
 })();
