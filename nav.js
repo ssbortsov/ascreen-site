@@ -1,4 +1,4 @@
-window.ASCREEN_BUILD='20261231-1025'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+window.ASCREEN_BUILD='20261231-1030'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
 /* На dev заявка проверяется только внутри браузера. */
 (()=>{
   const form=document.querySelector('#ctaBlock form#mzForm[method="dialog"]');
@@ -334,6 +334,9 @@ html.mopen{overflow:hidden}
     'html body .tp-r .pv::after,html body .tch-cs a::after{content:"";width:.86em;height:.86em;vertical-align:-.08em;background:currentColor;'+
     '-webkit-mask:var(--ar) center/contain no-repeat;mask:var(--ar) center/contain no-repeat}'+
     'html body .tp-r .pv::after{--ar:'+svgURL(0)+';display:inline-block}html body .tch-cs a::after{--ar:'+svgURL(0)+';display:inline-block;transform:rotate(-45deg);transition:transform .3s,color .3s}'+
+    /* текстовые ссылки (контакты, подвал, меню, «все новости», «← главная»): ховер/фокус/нажатие — красный вместо полупрозрачности; логотипы не трогаем */
+    'html body :is(.kv a,a.big,a.lnk,.mgr .acts a,.f9 a,.ft-col a,.head .back,.crumb,.share a,.share button,.nlist a,.more-h a,.mnu .ms a,.mnu .mc a,.hlink,.f9-made a,a.all):not(.f9-logo,.ft-logo){transition:color .3s,opacity .3s}'+
+    'html body :is(.kv a,a.big,a.lnk,.mgr .acts a,.f9 a,.ft-col a,.head .back,.crumb,.share a,.share button,.nlist a,.more-h a,.mnu .ms a,.mnu .mc a,.hlink,.f9-made a,a.all):not(.f9-logo,.ft-logo):is(:hover,:focus-visible,:active){color:var(--red,#FF1D2E);opacity:1}'+
     /* ссылки со стрелкой ↗: ховер/фокус/нажатие — текст красный, стрелка поворачивается в → */
     '.ar-ne{transform:rotate(-45deg);transition:transform .3s}.ar-c,html body .tch-cs a{transition:color .3s,opacity .3s}'+
     'html body :is(a,button):is(:hover,:focus-visible,:active) .ar-c,html body :is(a,button).ar-c:is(:hover,:focus-visible,:active),html body .tch-cs a:is(:hover,:focus-visible,:active),html body .tch-cs a:is(:hover,:focus-visible,:active)::after{color:var(--red,#FF1D2E)}'+
