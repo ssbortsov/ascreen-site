@@ -1,4 +1,4 @@
-window.ASCREEN_BUILD='20261231-1000'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
+window.ASCREEN_BUILD='20261231-1005'; // версия сборки: совпадает с <meta name="build"> и ?v= у общих файлов
 /* На dev заявка проверяется только внутри браузера. */
 (()=>{
   const form=document.querySelector('#ctaBlock form#mzForm[method="dialog"]');
